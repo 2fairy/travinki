@@ -166,6 +166,13 @@ export function createSpectrumField(registry) {
   return {
     reset(restartColour=false){if(restartColour){toneOffset=0;palettePhase=0;}bloomAge=Infinity;bloomNote=null;activeMode=null;age=Infinity;serial=0;seed=null;waveLevels.fill(0);solos.clear();lastSolo=-Infinity;lastBeat=-1;for(const h of history){h.energy=0;h.bands.fill(0);}cursor=0;remainder=0;previous=quiet();},
     centres,litNoteAnchor,
+    bandMask(mask,offset,mapping,band,soloMode,stripSettings){
+      for(const point of points){
+        const solo=soloMode && !stripSettings?.[point.p.stripId]?.mode && solos.get(point.p.stripId);
+        const assigned=solo?.band ?? point.coords[mapping]*(bandCount-1);
+        mask[offset+point.i]=Math.max(0,1-Math.abs(assigned-band));
+      }
+    },
     hasLedBank(bank){return Boolean(cameraSockets[bank]?.length);},
     render(input,dt,settings,accent,features,notes=null,stripSettings) {
       push(input,dt);

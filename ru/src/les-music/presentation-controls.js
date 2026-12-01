@@ -108,4 +108,5 @@ function passiveWake(){
 window.addEventListener('les:show-controls',passiveWake);
 for(const panel of [settings,document.getElementById('audio-sources'),document.getElementById('show-log')])panel.addEventListener('toggle',passiveWake);
 document.getElementById('td-dialog').addEventListener('close',passiveWake);
+document.getElementById('line-scope').addEventListener('close',reveal);
 reveal();

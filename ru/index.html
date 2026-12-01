@@ -5,7 +5,7 @@
   <title>ЛЕС · Музыкальная студия</title><link rel="icon" href="assets/les-music/favicon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0c1b22">
-  <link rel="stylesheet" href="src/les-music/studio.css?v=variations">
+  <link rel="stylesheet" href="src/les-music/studio.css?v=scope-map">
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body class="opening">
@@ -16,12 +16,13 @@
     <canvas id="forest" tabindex="0" inert title="Осмотреться — стрелки, WASD или перетаскивание" aria-label="Лес с оптоволоконной инсталляцией. Чтобы осмотреться, используйте стрелки, WASD или потяните сцену."></canvas>
     <button class="scene-edge prev" id="scene-prev" aria-label="Предыдущая поляна"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
     <button class="scene-edge next" id="scene-next" aria-label="Следующая поляна"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    <button class="row-action" type="button" id="reference-exit" hidden>Выйти из эталона</button>
     <span id="loading" role="status">Открываем сцену…</span>
   </section>
-  <button type="button" id="graphics-quality" class="stage-control" title="Переключить разрешение сцены" aria-label="Переключить качество графики. Сейчас автоматически" aria-describedby="graphics-fps"><span id="graphics-mode">Графика · авто</span> <span id="graphics-fps">— FPS</span></button>
+  <button type="button" id="graphics-quality" class="stage-control" title="Переключить разрешение сцены" aria-label="Переключить качество графики. Сейчас автоматически" aria-describedby="graphics-fps"><svg class="graphics-symbol" aria-hidden="true"><use href="#i-landscape"/></svg><span class="graphics-setting"><span class="graphics-caption">Графика</span><strong id="graphics-mode">Авто</strong></span><span id="graphics-fps">— FPS</span></button>
+  <button type="button" id="line-scope-toggle" class="stage-control icon" aria-label="Открыть осциллограф" title="Открыть осциллограф" aria-haspopup="dialog" aria-controls="line-scope" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h4l2-6 3 13 3-16 3 12 2-3h3"/></svg></button>
+
   <button type="button" id="holiday-mode" class="stage-control icon" aria-label="Новогодний режим" aria-pressed="false" title="Включить новогодний режим" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path class="holiday-fir" d="m12 5-5 6h2.5L5 16h3l-2 2h12l-2-2h3l-4.5-5H17z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="holiday-star" d="m12 1 .7 1.4 1.6.2-1.1 1.1.3 1.6-1.5-.8-1.5.8.3-1.6-1.1-1.1 1.6-.2z" fill="currentColor"/></svg></button>
-  <button type="button" id="mantra-open" class="stage-control icon" aria-label="Орбита кубиков" aria-haspopup="dialog" title="Орбита кубиков"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><rect x="14" y="12" width="6" height="8" rx="3"/></svg></button>
+  <button id="stage-full" class="stage-control icon" type="button" aria-label="На весь экран" title="На весь экран" aria-pressed="false"><svg class="glyph-standard" aria-hidden="true"><use href="#i-expand"/></svg></button>
   <button id="show-summary" popovertarget="show-log" title="Открыть журнал показа">
     <span id="summary-track">Загрузка</span><span hidden id="summary-time">0:00 / —</span>
     <span id="summary-effect">—</span>
@@ -36,12 +37,9 @@
     <div class="transport-left">
       <button id="play-orchestra" type="button" aria-label="Включить эмбиент" title="Включить эмбиент"><svg class="glyph-primary" aria-hidden="true"><use href="#i-play"/></svg></button>
       <button id="mute" type="button" aria-label="Выключить звук" aria-pressed="false" title="Выключить звук"><svg class="glyph-small" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-volume"/><path class="mute-mark" d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/><path class="mute-mark" d="m16 10 5 5m0-5-5 5"/></svg></button>
-      <label class="sr" for="volume">Громкость</label><input id="volume" type="range" min="0" max="100" step="1" value="70" title="Громкость"><output id="volume-value" for="volume" aria-hidden="true">70%</output>
+      <label class="sr" for="volume">Громкость</label><span class="volume-control"><input id="volume" type="range" min="0" max="100" step="1" value="70" title="Громкость"><output id="volume-value" for="volume" aria-hidden="true">70%</output></span>
 
-      <div class="source-trigger">
-        <canvas id="mini-wave" width="56" height="18" aria-hidden="true" hidden></canvas>
-        <button id="sources-open" type="button" popovertarget="audio-sources" aria-label="Подключения" aria-expanded="false" aria-controls="audio-sources" title="Подключения"><svg class="glyph-small" aria-hidden="true"><path d="M9 3v5m6-5v5M7 8h10v4a5 5 0 0 1-10 0zm5 9v4"/></svg></button>
-      </div>
+      <button id="sources-open" type="button" popovertarget="audio-sources" aria-label="Подключения" aria-expanded="false" aria-controls="audio-sources" title="Подключения"><svg class="glyph-small" aria-hidden="true"><path d="M9 3v5m6-5v5M7 8h10v4a5 5 0 0 1-10 0zm5 9v4"/></svg></button>
     </div>
     <div class="transport-variations" role="group" aria-label="Вариации показа">
       <button id="vary-camera" type="button" aria-label="Сменить ракурс и поляну" title="Сменить ракурс и поляну"><svg class="glyph-standard" aria-hidden="true"><use href="#i-camera"/></svg></button>
@@ -49,21 +47,21 @@
       <button id="vary-light" type="button" aria-label="Сменить световой рисунок" title="Сменить световой рисунок"><svg class="glyph-standard" aria-hidden="true"><use href="#i-sun"/></svg></button>
     </div>
     <div class="transport-tools"><button id="settings-open" type="button" popovertarget="settings" aria-label="Настройки студии" title="Настройки студии" aria-controls="settings" aria-expanded="false"><svg class="glyph-primary" aria-hidden="true"><use href="#i-more"/></svg></button>
-      <button id="stage-full" type="button" aria-label="На весь экран" title="На весь экран" aria-pressed="false"><svg class="glyph-standard" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+      </div>
   </section>
   <section id="audio-sources" popover aria-labelledby="audio-sources-title">
     <div class="pop-title"><h2 id="audio-sources-title">Подключения</h2><button class="icon small" type="button" popovertarget="audio-sources" popovertargetaction="hide" aria-label="Закрыть подключения"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
-    <button id="mic" class="row-action" aria-label="Микрофон" title="Микрофон" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mic"/></svg><span>Микрофон</span></button>
+    <div class="source-actions">
+      <button id="td-source-open" class="row-action" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-link"/></svg><span>TouchDesigner</span><span id="td-connection"></span></button>
+      <button id="tab-audio" class="row-action" aria-label="Звук вкладки" title="Звук вкладки" aria-pressed="false"><svg aria-hidden="true"><use href="#i-tab"/></svg></button>
+      <button id="mic" class="row-action" aria-label="Микрофон" title="Микрофон" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mic"/></svg></button>
+    </div>
     <label id="mic-device-row" hidden>Вход <select id="mic-device" aria-label="Микрофон для анализа"></select></label>
-    <button id="tab-audio" class="row-action" aria-label="Звук вкладки" title="Звук вкладки" aria-pressed="false"><svg aria-hidden="true"><use href="#i-tab"/></svg><span>Звук вкладки</span></button>
-    <button id="td-source-open" class="row-action" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-link"/></svg><span>TouchDesigner</span><span id="td-connection"></span></button>
-    <details class="settings-disclosure"><summary>Колонки</summary>
-      <label class="setting"><span>Четыре канала</span><input id="grass-quad" type="checkbox"></label>
-      <button class="row-action" type="button" id="grass-test">Проверить колонки по очереди</button>
-    </details>
-    <meter id="audio-level" aria-label="Уровень звука" min="0" max="1" value="0"></meter>
     <output id="capture-status" aria-live="polite">Эмбиент · пауза</output>
-    <details class="settings-disclosure" id="band-map"><summary>Уровень сигнала и частоты</summary><figure class="source-wave"><figcaption><span>Осциллограмма · 20 мс</span><span id="scope-reading">Вход −∞ дБFS · ×1</span></figcaption><canvas id="source-wave" width="300" height="108" role="img" aria-label="Форма звукового сигнала после обработки, окно 20 миллисекунд" aria-describedby="scope-reading"></canvas></figure><button type="button" class="row-action" id="reference-bands" aria-pressed="false">Эталон · фиксировать карту и ракурс</button><ul id="band-rows"></ul><button type="button" id="shuffle-bands" class="row-action"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Перемешать назначения</button></details>
+    <section class="source-section" aria-labelledby="speakers-title">
+      <h3 id="speakers-title">Стереовыход</h3>
+      <button class="row-action" type="button" id="grass-test">Проверить левый и правый каналы</button>
+    </section>
   </section>
   <p id="notice" role="status"></p>
   <section class="studio-panel show-drawer" id="settings" popover="manual" aria-label="Настройки студии">
@@ -168,7 +166,7 @@
           </div>
         </details>
       </div>
-    <details class="settings-disclosure"><summary>Экспорт WAV</summary><div class="group-rows"><div id="grass-export-options"><label class="setting"><span>Дорожка</span><select id="grass-stem"><option value="mix">Стереомикс</option><option value="quad">4 канала · прямой звук и отражения</option><option value="bass">Бас</option><option value="voices">Хор и протяжённые голоса</option><option value="keys">Клавиши и кристаллы</option><option value="noise">Шум</option><option value="room">Отражения</option></select></label></div>
+    <details class="settings-disclosure"><summary>Экспорт WAV</summary><div class="group-rows"><div id="grass-export-options"><label class="setting"><span>Дорожка</span><select id="grass-stem"><option value="mix">Стереомикс</option><option value="bass">Бас</option><option value="voices">Хор и протяжённые голоса</option><option value="keys">Клавиши и кристаллы</option><option value="noise">Шум</option><option value="room">Отражения</option></select></label></div>
       <button class="row-action" id="export">Скачать WAV</button></div></details>
 </section><section class="drawer-page" data-page="scene" aria-label="Сцена" hidden>
       <div class="group-rows">
@@ -210,6 +208,17 @@
       </div>
     </section></div><span id="saved" class="sr" role="status"></span></section>
 </main>
+<dialog id="line-scope" aria-labelledby="scope-source">
+  <header class="scope-head">
+    <div class="scope-status"><h2 id="scope-source">Пауза</h2><output id="scope-level" aria-label="Уровень входа" aria-live="off">−∞ дБFS</output></div>
+    <button id="scope-close" type="button" class="icon" aria-label="Закрыть осциллограф" title="Закрыть" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
+  <div id="scope-bands" role="group" aria-label="Уровни по частотам"></div>
+  <div class="scope-actions" role="group" aria-label="Карта частот">
+    <button type="button" id="reference-bands" aria-pressed="false" title="Зафиксировать карту и ракурс">Зафиксировать</button>
+    <button type="button" id="shuffle-bands" title="Перемешать назначения частот"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Перемешать</button>
+  </div>
+</dialog>
 <dialog id="td-dialog" aria-labelledby="td-title"><form method="dialog"><h2 id="td-title">TouchDesigner</h2><button aria-label="Закрыть">×</button></form>
   <p>Студия передаёт RGB каждого адреса, бас, уровень звука и положение камеры по WebSocket.</p>
   <p>Скачайте и распакуйте <a href="touchdesigner.zip" download>файлы для TouchDesigner</a>. В Textport пустого проекта укажите путь к распакованной папке и выполните:</p>
@@ -222,6 +231,6 @@ build(str(folder))</pre>
   <p>Последний подтверждённый кадр доступен в Textport через <code>op('/project1/les_td_webserver').fetch('les_music')</code>.</p>
 </dialog>
 
-<script type="module" src="src/les-music/presentation-controls.js"></script>
-<script type="module" src="src/les-music/studio.js?v=winter-weather" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
+<script type="module" src="src/les-music/presentation-controls.js?v=scope-map"></script>
+<script type="module" src="src/les-music/studio.js?v=scope-map" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
 </body></html>

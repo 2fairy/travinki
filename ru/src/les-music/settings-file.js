@@ -34,6 +34,10 @@ export function decodeSettingsFile(text,scenes){
   for(const key of Object.keys(cosmic))check(JSON.stringify(cosmic[key])===JSON.stringify(s.cosmic[key]));
   check(accent(show.accent)&&strips(show.strips)&&object(studio.accents)&&object(studio.strips));
   check(Object.entries(studio.accents).every(([k,v])=>/^WR-(0[1-9]|10)$/.test(k)&&accent(v))&&Object.entries(studio.strips).every(([k,v])=>/^WR-(0[1-9]|10)$/.test(k)&&strips(v)));
+  if(studio.lineRouting!==undefined){
+    check(object(studio.lineRouting)&&Object.entries(studio.lineRouting).every(([id,order])=>
+      scene(id)&&Array.isArray(order)&&new Set(order).size===order.length&&order.every(i=>number(i,0,order.length-1))));
+  }
   check(number(studio.volume,0,100)&&number(studio.lastVolume,1,100)&&['muted','summary','quad','reference'].every(k=>typeof studio[k]==='boolean'));
   check([0,320,640,960,1280].includes(studio.pixels)&&['mix','quad','bass','voices','keys','noise','room'].includes(studio.stem)&&typeof studio.endpoint==='string');
   check(object(studio.touch)&&Array.isArray(studio.touch.sections));

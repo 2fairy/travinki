@@ -1,15 +1,16 @@
+import {createSavedLineRouting,createFrequencyScope} from './line-scope.js?v=scope-map';
 import {createClearingRotation} from './clearing-rotation.js';
-import {encodeSettingsFile,decodeSettingsFile} from './settings-file.js';
+import {encodeSettingsFile,decodeSettingsFile} from './settings-file.js?v=scope-map';
 import {scenes as cosmicScenes,parts as cosmicParts,readAmbient,winterBeatSeconds} from './cosmic-score.js?v=waltz3';
 import {showLightCue,patternFamily} from './show-light.js';
 import {chooseProgram} from './show-programs.js';
 import {createProgramStage} from './program-stage.js';
 import {createWalkResponse} from './walk-response.js';
 import {createBandScore} from './band-score.js';
-import {createOscilloscope} from './oscilloscope.js?v=audio-transport';
 import {createVision} from './vision.js';
 import {installMenuHints} from './menu-tabs.js';
-import {createCubeGame} from './cube-game.js';
+import {mantraStorageKey,restoreMantraComposition} from './mantra-composition.js';
+import {readCubeLoop} from './cube-score.js';
 import {createPinchLens} from './camera-route.js';
 import {createRibbonCoverage,advanceRibbon,planRibbonEdit,programShotAtBeat} from './camera-ribbon.js';
 import {bindSceneGestures} from './scene-gestures.js';
@@ -37,7 +38,7 @@ import {configureMusicFibres} from './fibres.js?v=bright-tips-2';
 import {createPlayer,createMic,encodeWav} from './audio.js?v=external-input-2';
 import {cameraSpeed} from './score.js?v=hollow-1';
 import {loadSettings,saveSettings,presentationPreset} from './storage.js?v=holiday';
-import {createSpectrumField,quiet,edges} from './spectrum.js?v=native-waves';
+import {createSpectrumField,quiet,edges} from './spectrum.js?v=active-bands';
 import {createConductor,lightRandom,modes} from './light-modes.js?v=premiere-1';
 import {woodlandBackdrop} from './woodland.js?v=scene-start';
 import {musicOutput} from './td-output.js';
@@ -153,8 +154,10 @@ const comparison=study==='tracks' || study==='all';
 const presentation=!comparison && new URL(location.href).searchParams.get('show')==='demo';
 if(presentation)Object.assign(state,presentationPreset,{scene:'WR-01',volume:70,palette:'spectrum',accents:{}});
 let fixedCamera=comparison;
-const drawScope=createOscilloscope($('source-wave'),$('scope-reading'));
-const miniWave=$('mini-wave'),drawMiniScope=createOscilloscope(miniWave);
+const lineRouting=createSavedLineRouting();
+let focusedBand=null,focusMask,focusRGB;
+const drawFrequencyScope=createFrequencyScope({toggle:$('line-scope-toggle'),panel:$('line-scope'),close:$('scope-close'),
+  caption:$('scope-source'),list:$('scope-bands'),level:$('scope-level'),destination:i=>currentScore().destination(i)[1],edges,onFocusBand:index=>{focusedBand=index;dirty=true;}});
 let lastMeterTime=-Infinity;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 if(comparison)Object.assign(state,{scene:'WR-01',camera:'flight',solo:false,shuffle:true});
@@ -253,7 +256,7 @@ function chooseWinter(allowReturn){
   applyWinterControls(winterPreset);
   setCosmic({...state.cosmic,mode:9,after:state.cosmic.after===2?1:state.cosmic.after,weights:null,locks:[0,0,0,0]});
   notice(mic.active?'Новогодняя поляна':holidayTitle,1600);
-  if(!player.playing && !player.playedSeconds && !mic.active && !micPending && !mantra.active)void startPlayback();
+  if(!player.playing && !player.playedSeconds && !mic.active && !micPending)void startPlayback();
 }
 $('holiday-mode').onclick=()=>chooseWinter(true);
 $('snow').onchange=()=>{
@@ -313,22 +316,17 @@ function applyGraphicsQuality(){
 }
 qualityButton.onclick=()=>{
   renderQuality.cycle();applyGraphicsQuality();dirty=true;
-  $('graphics-mode').textContent='Графика · '+(renderQuality.pixels||'авто');
+  $('graphics-mode').textContent=renderQuality.pixels?renderQuality.pixels+' px':'Авто';
   qualityButton.setAttribute('aria-label','Переключить качество графики. Сейчас '+(renderQuality.pixels?renderQuality.pixels+' пикселей по длинной стороне':'автоматически'));
 };
 new ResizeObserver(applyGraphicsQuality).observe(stageCanvas);
-const mantra=createCubeGame({
-  getSettings:()=>industrial.settings,
-  getVolume:monitorVolume,
-  onEnter(){
-    document.querySelector('.mantra-head').prepend(qualityButton);
-    pinchLens.reset();beginReframe();
-    stopPlayback();stopMic();
-    if($('settings').matches(':popover-open'))$('settings').hidePopover();
-    document.body.classList.remove('sound-prompt');
-  },
-  onExit(){$('mantra-open').before(qualityButton);beginReframe();resetSignal();syncTransport();reveal();}
-});
+// Keep compositions from older settings files when importing and exporting a show.
+const cubeLoopKey='les-cube-loop-v1';
+function readLegacySetting(key){
+  try{return JSON.parse(localStorage.getItem(key));}catch{return null;}
+}
+let legacyTouch=restoreMantraComposition(readLegacySetting(mantraStorageKey),industrial.settings);
+let legacyLoop=readCubeLoop(readLegacySetting(cubeLoopKey));
 function setIcon(id,name){
   $(id).querySelector('use').setAttribute('href','#i-'+name);
 }
@@ -361,9 +359,7 @@ function syncTransport() {
   play.setAttribute('aria-label',label);play.title=label;
   play.toggleAttribute('data-playing',player.playing);
   setIcon('play-orchestra',player.playing?'pause':'play');
-  miniWave.hidden=!active;
   $('mic-device-row').hidden=inputKind!=='mic' || !mic.active || !$('mic-device').options.length;
-  if(!active)$('audio-level').value=0;
   if(player.playing && !mic.active && !micPending)captureMessage('Эмбиент · играет');
   for(const id of ['mic','tab-audio']){
     const button=$(id);
@@ -385,7 +381,7 @@ function syncTransport() {
   $('home-variants').hidden=mic.active;
 }
 function illuminate(dt,active) {
-  if(followingLight && player.playing && !mic.active && !mantra.active && player.playedSeconds>=followingLight.at){
+  if(followingLight && player.playing && !mic.active && player.playedSeconds>=followingLight.at){
     const mode=followingLight.mode;
     followingLight=null;
     if(!referenceScore)applyVariationLight(mode);
@@ -400,7 +396,7 @@ function illuminate(dt,active) {
     lastFeatures=(referenceConductor??conductor).tick(levels,dt,!referenceScore && state.shuffle,cue,false,state.cadence);
     lastFeatures.hueOffset=0;
     lastFeatures.program=referenceScore?null:program?.program;
-    lastFeatures.arrangement=mantra.active?industrial.settings.arrangement:player===industrial && !mic.active?industrial.scoreArrangement:undefined;
+    lastFeatures.arrangement=player===industrial && !mic.active?industrial.scoreArrangement:undefined;
     const previousPhrase=lastFeatures.vision?.phrase??0;
     lastFeatures.vision=vision(levels,dt);
     const roles=currentScore().tick(levels,dt,!referenceScore && state.shuffle,state.cadence,lastFeatures.vision.phrase!==previousPhrase,lastFeatures.onset);
@@ -414,18 +410,18 @@ function illuminate(dt,active) {
     }
     if(!referenceScore && state.mode!==conductor.mode){state.mode=conductor.mode;syncEffectChoice();}
   }
-  const waltzClock=state.cosmic.mode===9 && state.melody==='waltz' && !mic.active && !mantra.active
+  const waltzClock=state.cosmic.mode===9 && state.melody==='waltz' && !mic.active
     ?Math.max(0,player.position()-.08)/winterBeatSeconds(state.cosmic.motion):null;
   const features=idle?{mode:conductor.mode,gain:1,level:.3,bass:.3,high:.3,clock:1.7,beat:2,age:.26,interval:.6}:lastFeatures;
   let notes=null;
-  if(active && player===industrial && !mic.active && !mantra.active){
+  if(active && player===industrial && !mic.active){
     const ctx=player.context();
     notes=ledPhrases.frame(ctx.getOutputTimestamp?.().contextTime || ctx.currentTime);
   }
   // An unopened audio context still gets the opening composition. External
   // sound, touch instruments and manual patterns keep their own onset clock.
   if(features){
-    const authored=program && state.shuffle && !state.solo && !referenceScore && !mic.active && !mantra.active
+    const authored=program && state.shuffle && !state.solo && !referenceScore && !mic.active
       && program.effects.includes(features.mode);
     const family=authored?program.program:notes && !state.solo && !referenceScore?patternFamily[features.mode]:null;
     features.showLight=family?showLightCue(family,waltzClock??player.scoreBeat,features.mode,state.cosmic.seed,
@@ -452,10 +448,11 @@ function illuminate(dt,active) {
   if(state.neighbours && waveFeatures && !referenceScore){
     neighbourWave??=createNeighbourWave(world.registry);
     if(!receiveLevels)refreshReceiveLevels();
-    const phase=preview?0:mic.active || mantra.active?waveFeatures.beat+Math.min(1,waveFeatures.age/waveFeatures.interval):waltzClock??player.melodyBeat??player.scoreBeat;
+    const phase=preview?0:mic.active?waveFeatures.beat+Math.min(1,waveFeatures.age/waveFeatures.interval):waltzClock??player.melodyBeat??player.scoreBeat;
     neighbourWave.apply(worldRGB,worldProfile,waveFeatures,{timeSeconds:performance.now()/1000,amount:state.contourMix/100,phraseBeat:phase%64,
       reducedMotion:reducedMotion.matches,receiveLevels});
   }
+  lineRouting.apply(worldRGB,worldProfile);
   if(lightFade){
     const t=Math.min(1,(performance.now()-lightFade.start)/1800);
     const mix=t*t*(3-2*t);
@@ -464,7 +461,19 @@ function illuminate(dt,active) {
     if(t===1)lightFade=null;
   }
   for(const write of profileWriters)write(worldProfile);
-  lease.submit(worldRGB);const full=owner.getFrameBytes();view.setFrame(full);snowCover?.frameChanged();
+  lease.submit(worldRGB);const full=owner.getFrameBytes();if(focusedBand===null)view.setFrame(full);
+  else{
+    if(focusRGB?.length!==full.length){focusRGB=new Uint8Array(full.length);focusMask=new Float32Array(full.length/3);}
+    const settings=referenceScore?referenceLight:state;
+    for(const site of world.sites.values())site.score.bandMask(focusMask,site.offset,settings.mapping,focusedBand,settings.solo,state.stripSettings[site.id]);
+    lineRouting.routeMask(focusMask);
+    for(let i=0;i<focusMask.length;i++){
+      const gain=.09+.91*focusMask[i];
+      for(let c=0;c<3;c++)focusRGB[3*i+c]=full[3*i+c]*gain;
+    }
+    view.setFrame(focusRGB);
+  }
+  snowCover?.frameChanged();
   bytes=full.subarray(activeSite.offset*3,(activeSite.offset+registry.length)*3);
 }
 // A repeatable editing cue on the current installation. Playback keeps its place.
@@ -477,7 +486,7 @@ function renderLightPreview(dt){
   const features={mode:cue.mode,clock:t,onset:cue.first,accent:cue.first,beat:1,interval:.55,
     age:t,notePosition:.45,attackLevel:1,gain:1,level,bass:input.bass,high:level*.4};
   const family=patternFamily[cue.mode];
-  if(family && !mic.active && !mantra.active){
+  if(family && !mic.active){
     features.showLight=showLightCue(family,t*56/60,cue.mode,state.cosmic.seed,reducedMotion.matches,null,state.cosmic.mode);
   }
   cue.first=false;cue.features=features;
@@ -543,7 +552,7 @@ function selectScene(id,restart=false){
   beginReframe();if(restart)shotIndex=0;
   aimNextShot();pinchLens.reset();melodicLead=0;
   lightPreview=null;previewField=null;
-  inspector.load(project,registry);orbitPose=null;
+  lineRouting.load(next);inspector.load(project,registry);orbitPose=null;
   dwell=0;flightSeconds=0;state.scene=id;$('scene').value=id;
   $('region').replaceChildren(new Option('Без акцента',''),...project.objects.map(o=>new Option(o.name,o.id)));
   if(!project.objects.some(o=>o.id===accent().region))accent().region='';
@@ -585,21 +594,16 @@ async function startPlayback(automatic=false) {
 }
 function readInputAndMeters(now,playing,elapsed){
   if(playing){
-    levels=mantra.active?mantra.analyse():mic.active?mic.analyse():player.analyse();signalTime+=elapsed;
+    levels=mic.active?mic.analyse():player.analyse();signalTime+=elapsed;
   }
   if(now-lastMeterTime>=45){
     lastMeterTime=now;
-    if(!miniWave.hidden && !document.body.classList.contains('ui-idle'))drawMiniScope(levels,now);
-    if(sourcePanel.matches(':popover-open')){
-      if($('band-map').open)drawScope(playing?levels:null,now);
-      $('audio-level').value=playing?levels.energy:0;
-      if($('band-map').open)paintBandMap(playing);
-    }
+    drawFrequencyScope(playing?levels:null,now,playing?(mic.active?(inputKind==='mic'?'Микрофон':'Звук вкладки'):cosmicScenes[state.cosmic.mode]):'Пауза');
   }
 }
 function update(now) {
   try {
-    const t=player.position(),playing=mantra.active || player.playing || mic.active;
+    const t=player.position(),playing=player.playing || mic.active;
     if(route && (dirty || now>=nextFrameAt-1)){
       const elapsed=Number.isFinite(lastFrame)?Math.max(0,(now-lastFrame)/1000):0;
       const dt=Math.min(.12,elapsed);
@@ -612,7 +616,7 @@ function update(now) {
       const pace=flightPace(state.flightIntensity);
       const music=playing?lastFeatures?.vision:null;
       const mix=reducedMotion.matches?0:state.motion/100;
-      const scored=playing && !mic.active && !mantra.active && player===industrial;
+      const scored=playing && !mic.active && player===industrial;
       const beat=scored?player.scoreBeat:0;
       const programAuto=Boolean(scored && program && state.camera==='auto' && !state.shotSeconds && !reducedMotion.matches);
       const phrase=scored?Math.floor(beat/8):music?.phrase??0;
@@ -625,7 +629,7 @@ function update(now) {
           if(dwell>=dwellSeconds)selectScene(nextLocation());
         }
         flightSeconds+=playing?travelTime:0;
-        const orchestraClock=player===industrial && !mic.active && !mantra.active;
+        const orchestraClock=player===industrial && !mic.active;
         const seconds=orchestraClock?Math.max(0,player.melodyBeat??(player.scoreBeat-clearingBeatOrigin))*60/64:flightSeconds;
         pose=clearingCamera.at(seconds,bytes,{speed:state.travelRate/100,smoothness:state.smoothness/100,
           shotSeconds:state.shotSeconds,reducedMotion:reducedMotion.matches,familyShift:clearingFamilyShift});
@@ -690,7 +694,7 @@ function update(now) {
       const fraction=Math.min(.75,drawerWidth/Math.max(1,window.innerWidth));
       frameShift+=(fraction*.5*(editingCamera?1:inspectionBlend)-frameShift)*(-Math.expm1(-dt/.3));
       displayPose=steer(pose,dt);
-      if(!mantra.active && !inspectingLight)displayPose=pinchLens.apply(displayPose,dt,view.camera.aspect);
+      if(!inspectingLight)displayPose=pinchLens.apply(displayPose,dt,view.camera.aspect);
       if(inspectingLight && inspector.selected){
         const nextOrbit=inspector.pose(ground,view.camera.aspect,1-fraction,dt,!reducedMotion.matches);
         orbitPose=orbitPose?blendPose(orbitPose,nextOrbit,-Math.expm1(-dt/.25)):nextOrbit;
@@ -714,7 +718,7 @@ function update(now) {
       const turn=Math.min(1,Math.max(0,(rollSeconds-3)/15));
       view.setDemoPose(referencePose??{...displayPose,frameShift,smoothing:state.smoothness/100,roll:Math.PI*2*turn*turn*(3-2*turn),motionStep:cutPending?undefined:dt,focus:reducedMotion.matches?0:focusAmount,fov:fixedCamera && study==='all'?pose.fov*.74:displayPose.fov});
       cutPending=false;
-      if(player===industrial && !mic.active && !mantra.active && now-lastSpatialSync>=65){
+      if(player===industrial && !mic.active && now-lastSpatialSync>=65){
         const camera=view.camera,eye=camera.position;
         camera.updateWorldMatrix(true,false);
         const m=camera.matrixWorld.elements;
@@ -757,8 +761,8 @@ function frame(now) {
   else if(now-lastInputFrame>=45){
     const elapsed=Number.isFinite(lastInputFrame)?(now-lastInputFrame)/1000:0;
     lastInputFrame=now;
-    const playing=mantra.active || mic.active || player.playing;
-    if(playing || sourcePanel.matches(':popover-open'))readInputAndMeters(now,playing,elapsed);
+    const playing=mic.active || player.playing;
+    if(playing || $('line-scope').open)readInputAndMeters(now,playing,elapsed);
   }
   requestAnimationFrame(frame);
 }
@@ -917,27 +921,10 @@ $('play-orchestra').onclick=async()=>{
     stopPlayback();syncTransport();captureMessage('Эмбиент · пауза');
   }else await startPlayback();
 };
-$('mantra-open').addEventListener('click',cancelAutomaticStart,{capture:true});
-const bandRows=edges.slice(0,-1).map((hz,i)=>{
-  const row=document.createElement('li'),range=document.createElement('span');
-  const name=document.createElement('span'),meter=document.createElement('meter');
-  range.textContent=hz+'–'+edges[i+1]+' Гц';
-  meter.max=1;meter.setAttribute('aria-label',range.textContent);
-  row.append(range,meter,name);$('band-rows').append(row);return {name,meter};
-});
-function paintBandMap(playing){
-  bandRows.forEach(({name,meter},i)=>{
-    const label=currentScore().destination(i)[1];
-    if(name.textContent!==label)name.textContent=label;
-    meter.value=playing?currentScore().levels[i]:0;
-  });
-}
 function shuffleBandMap(){
   state.bandSeed=rollInt(1,999999);conductor=createConductor(conductor.mode,lightRandom(state.bandSeed),program?.effects);bandScore=createBandScore(state.bandSeed,0,bandScore.field);
-  paintBandMap(false);
 }
 $('shuffle-bands').onclick=shuffleBandMap;
-$('reference-exit').onclick=()=>$('reference-bands').click();
 $('reference-bands').onclick=()=>{
   if(!world)return;
   if(referenceScore){
@@ -948,18 +935,17 @@ $('reference-bands').onclick=()=>{
     referencePose={...referencePose,frameShift:0,focus:0};
     restartReference();
   }
-  $('reference-exit').hidden=!referenceScore;
   $('reference-bands').setAttribute('aria-pressed',String(Boolean(referenceScore)));
-  $('reference-bands').textContent=referenceScore?'Эталон включён · вернуться к своим настройкам':'Эталон · фиксировать карту и ракурс';
+  $('reference-bands').title=referenceScore?'Вернуться к своим настройкам':'Зафиксировать карту и ракурс';
+  $('reference-bands').textContent=referenceScore?'Снять фиксацию':'Зафиксировать';
   $('shuffle-bands').disabled=Boolean(referenceScore);
-  paintBandMap(false);dirty=true;
+  dirty=true;
 };
-$('band-map').ontoggle=()=>paintBandMap(mic.active || player.playing || mantra.active);
 const sourcePanel=$('audio-sources'),sourceButton=$('sources-open');
 function positionSourcePanel(){
   const rect=sourceButton.getBoundingClientRect();
   sourcePanel.style.setProperty('--source-x',(rect.left+rect.width/2)+'px');
-  sourcePanel.style.setProperty('--source-bottom',(innerHeight-rect.top+8)+'px');
+  sourcePanel.style.setProperty('--source-bottom',(innerHeight-document.querySelector('.transport').getBoundingClientRect().top+8)+'px');
 }
 window.addEventListener('resize',()=>{
   if(sourcePanel.matches(':popover-open'))positionSourcePanel();
@@ -967,7 +953,6 @@ window.addEventListener('resize',()=>{
 sourcePanel.addEventListener('toggle',()=>{
   const open=sourcePanel.matches(':popover-open');
   sourceButton.setAttribute('aria-expanded',String(open));
-  if(open)drawScope(mic.active || player.playing?levels:null,performance.now());
 });
 sourcePanel.addEventListener('beforetoggle',event=>{
   if(event.newState!=='open')return;
@@ -1313,7 +1298,7 @@ function applyVariationLight(mode){
   state.solo=false;state.shuffle=false;
   selectEffect(state.neighbours?'taps':mode);
   $('solo').checked=false;
-  if(!player.playing && !mic.active && !mantra.active)$('preview-light').click();
+  if(!player.playing && !mic.active)$('preview-light').click();
 }
 $('vary-camera').onclick=()=>{
   if(!activeSite || referencePose)return;
@@ -1427,7 +1412,6 @@ function restoreShow(pin,done){
     state.bandSeed=light.bandSeed??pin.sound.seed;
     conductor=createConductor(light.mode,lightRandom(state.bandSeed),program?.effects);
     bandScore=createBandScore(state.bandSeed,bandOffset,bandScore.field);
-    paintBandMap(false);
     state.accents[state.scene]=structuredClone(pin.accent);
     state.stripSettings[state.scene]=structuredClone(pin.strips);refreshReceiveLevels();neighbourWave?.reset();
     $('region').value=pin.accent.region;$('tint').value=pin.accent.color;$('tint').disabled=!pin.accent.region;
@@ -1450,9 +1434,9 @@ $('pin-experiment').onclick=()=>{
 const settingsFile=$('settings-file'), fileStatus=$('settings-file-status');
 $('settings-download').onclick=()=>{
   const show=captureShow();
-  const studio={accents:state.accents,strips:{...state.stripSettings,[show.scene]:show.strips},volume:state.volume,muted,lastVolume,
-    pixels:renderQuality.pixels,reference:Boolean(referenceScore),summary:$('summary-toggle').checked,quad:$('grass-quad').checked,
-    stem:$('grass-stem').value,endpoint:$('endpoint').value,touch:mantra.snapshot()};
+  const studio={lineRouting:lineRouting.saved,accents:state.accents,strips:{...state.stripSettings,[show.scene]:show.strips},volume:state.volume,muted,lastVolume,
+    pixels:renderQuality.pixels,reference:Boolean(referenceScore),summary:$('summary-toggle').checked,quad:false,
+    stem:$('grass-stem').value,endpoint:$('endpoint').value,touch:{...legacyTouch,cubeLoop:legacyLoop}};
   const data=new Blob([encodeSettingsFile(show,studio)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(data);
   a.download='Травинки — '+cosmicScenes[state.cosmic.mode]+' — '+state.cosmic.seed+'.json';
@@ -1464,6 +1448,7 @@ settingsFile.onchange=async()=>{
   const file=settingsFile.files[0];settingsFile.value='';if(!file)return;
   try{
     const {show,studio}=decodeSettingsFile(await file.text(),locations);
+    lineRouting.restore(studio.lineRouting);
     state.accents=studio.accents;state.stripSettings=studio.strips;
     returnSettings=null;
     restoreShow(show,()=>{
@@ -1472,27 +1457,22 @@ settingsFile.onchange=async()=>{
       if(studio.reference!==Boolean(referenceScore))$('reference-bands').click();
       $('summary-toggle').checked=studio.summary;$('summary-toggle').onchange();
       while(renderQuality.pixels!==studio.pixels)qualityButton.onclick();
-      $('grass-stem').value=studio.stem;$('endpoint').value=studio.endpoint;
-      if($('grass-quad').checked!==studio.quad){
-        $('grass-quad').checked=studio.quad;$('grass-quad').onchange();
-      }
-      mantra.restore(studio.touch);save();
-      fileStatus.value=studio.quad&&!$('grass-quad').checked?'Настройки загружены · доступно стерео':'Настройки загружены';
+      $('grass-stem').value=studio.stem==='quad'?'mix':studio.stem;$('endpoint').value=studio.endpoint;
+      legacyTouch=restoreMantraComposition(studio.touch,industrial.settings);
+      legacyLoop=readCubeLoop(studio.touch?.cubeLoop);
+      try{
+        localStorage.setItem(mantraStorageKey,JSON.stringify(legacyTouch));
+        localStorage.setItem(cubeLoopKey,JSON.stringify(legacyLoop));
+      }catch{}
+      save();
+      fileStatus.value='Настройки загружены';
     });
   }catch(error){fileStatus.value=error instanceof SyntaxError?'Не удалось прочитать JSON.':error.message;}
 };
 renderPins();
-$('grass-quad').onchange=()=>{
-  const input=$('grass-quad');
-  try {
-    if(!industrial.configureOutput(input.checked)){
-      input.checked=false;notice('Браузер сообщает, что у устройства меньше четырёх выходов.');
-    }
-  } catch {input.checked=false;notice('Не удалось переключить аудиовыход.');}
-};
 $('grass-test').onclick=async()=>{
   cancelAutomaticStart();
-  notice($('grass-quad').checked?'Слева спереди → справа спереди → слева сзади → справа сзади':'Левая колонка → правая колонка');
+  notice('Сначала левый канал, затем правый');
   try{await industrial.identifyChannels();}catch{notice('Не удалось запустить проверку колонок.');}
 };
 $('grass-next').onclick=()=>{industrial.next();$('grass-chapter').value='Переход со следующего такта';};
@@ -1700,7 +1680,7 @@ async function openScene(){
     }
     world.speakers=placeForestSpeakers(world);
     performance.mark('music:scene-start');
-    view=createScene($('forest'),{beforeSceneRender:()=>snowCover?.updateLight(),onDispose:()=>snowCover?.dispose(),compactRender:phoneRender,initialPixelRatio:renderQuality.initialRatio,immersiveLens:true,focusLens:true,softCrowns:true,ambientScale,sampleGround:ground,createBackdrop:(scene,sampleGround,skylight)=>{return woodland=woodlandBackdrop(scene,sampleGround,world.sites,world.index,()=>mantra.active || player.playing || mic.active?levels.energy:0,skylight,()=>state.nightTone/100,world.descriptors,()=>mantra.active || player.playing || mic.active?lastFeatures?.vision?.roles:null,phoneRender);},spillScale:.05,spillReach:.4,
+    view=createScene($('forest'),{beforeSceneRender:()=>snowCover?.updateLight(),onDispose:()=>snowCover?.dispose(),compactRender:phoneRender,initialPixelRatio:renderQuality.initialRatio,immersiveLens:true,focusLens:true,softCrowns:true,ambientScale,sampleGround:ground,createBackdrop:(scene,sampleGround,skylight)=>{return woodland=woodlandBackdrop(scene,sampleGround,world.sites,world.index,()=>player.playing || mic.active?levels.energy:0,skylight,()=>state.nightTone/100,world.descriptors,()=>player.playing || mic.active?lastFeatures?.vision?.roles:null,phoneRender);},spillScale:.05,spillReach:.4,
       configureFibres:params=>configureMusicFibres(params,{live:true,emissionGain:fibreEmissionGain,bounce:woodland.bounce,bind:writer=>profileWriters.push(writer)})});
     performance.mark('music:scene-end');
     applyGraphicsQuality();
