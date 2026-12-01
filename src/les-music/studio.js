@@ -42,7 +42,7 @@ import {musicOutput} from './td-output.js';
 const $=id=>document.getElementById(id);
 const phoneRender=matchMedia('(pointer: coarse) and (max-width: 950px), (pointer: coarse) and (max-height: 540px)').matches;
 const renderQuality=createRenderQuality(window.devicePixelRatio,phoneRender);
-const holidayTitle='Зимний вальс';
+const holidayTitle='Winter Waltz';
 const fibreEmissionGain={value:1};
 let woodland,snowCover,seasonalInks,clearingCamera,neighbourWave,receiveLevels;
 let returnSettings,applyingPreset=false,clearingBeatOrigin=0,previousClearingTake=-1;
@@ -99,12 +99,12 @@ document.addEventListener('keydown',event=>{
   else openSettingsPage('home');
 });
 const effectHint={
-  bloom:'Удар рождается на одном диоде, распространяется вдоль ленты и передаётся соседней фигуре.',
-  spectrum:'Частотные полосы зажигают разные участки.',tide:'Свет заполняет ленту и отступает.',
-  rings:'От удара расходятся кольца света.',chase:'Световой импульс бежит вдоль изгибов.',
-  fireflies:'На атаках вспыхивают отдельные диоды.',banks:'Группы лент отвечают друг другу.',
-  peaks:'Чем сильнее частота, тем выше поднимается свет.',trail:'После атаки свечение тянется по волокну.',
-  voices:'За первой световой волной следует ответ.',taps:'Короткие вспышки отмечают удары.'
+  bloom:'A beat lights one LED, travels along the strip and passes to a nearby group.',
+  spectrum:'Different frequency bands light different sections.',tide:'Light fills the strip and recedes.',
+  rings:'Rings of light spread from each beat.',chase:'A pulse follows the curves of the strip.',
+  fireflies:'Individual LEDs flash at the start of a note.',banks:'Groups of strips answer one another.',
+  peaks:'Stronger frequencies carry the light higher.',trail:'Each note leaves a trail along the fibre.',
+  voices:'A second wave answers the first.',taps:'Brief flashes mark each beat.'
 };
 function syncInspection(){
   const open=$('settings').matches(':popover-open');
@@ -119,7 +119,7 @@ function syncInspection(){
   if(menuToggle.parentElement!==host)host.prepend(menuToggle);
   const toggle=$('settings-open');
   toggle.setAttribute('aria-expanded',String(open));
-  toggle.setAttribute('aria-label',toggle.title=open?'Закрыть настройки':'Настройки студии');
+  toggle.setAttribute('aria-label',toggle.title=open?'Close settings':'Studio settings');
   setIcon('settings-open',open?'close':'more');
   dirty=true;
 }
@@ -158,10 +158,10 @@ function captureMessage(text){
   $('capture-status').textContent=text;
 }
 const mic=createMic(player.context,()=>{
-  resetSignal();syncTransport();captureMessage('Общий доступ завершён.');notice('Внешний звук отключён.');
+  resetSignal();syncTransport();captureMessage('Sharing ended.');notice('External audio disconnected.');
 },status=>{
-  const source=inputKind==='mic'?'Микрофон':'Вкладка';
-  const messages={silent:'тишина','zero-input':'нулевой вход. Проверьте выбор микрофона и кнопку mute.', 'below-threshold':'звук на входе есть, акцент не выделен',signal:'есть сигнал',muted:'источник временно отключён',suspended:'аудиоконтекст приостановлен. Подключите ещё раз'};
+  const source=inputKind==='mic'?'Microphone':'Tab';
+  const messages={silent:'silence','zero-input':'no input. Check the selected microphone and its mute switch.', 'below-threshold':'input detected, no accent yet',signal:'signal detected',muted:'source temporarily muted',suspended:'audio suspended. Reconnect to resume'};
   captureMessage(source+' · '+messages[status]);
 });
 let inputKind='mic';
@@ -183,7 +183,7 @@ function syncPresetIndicator(){
   const active=matchesWinterPreset(currentWinterControls());
   const button=$('holiday-mode');
   button.setAttribute('aria-pressed',String(active));
-  button.title=active?'Вернуть предыдущие настройки':'Новогодний вальс';
+  button.title=active?'Restore previous settings':'Holiday Waltz';
   const custom=state.melody==='waltz' || state.neighbours || state.camera==='clearing' || state.palette==='holiday';
   $('show-program').value=active?'winter':custom?'':program?.program??'';
   $('program-variation').hidden=active || custom || !program;
@@ -225,13 +225,13 @@ function chooseWinter(allowReturn){
   const current=currentWinterControls();
   if(allowReturn && matchesWinterPreset(current)){
     applyWinterControls(returnSettings??ordinaryControls);returnSettings=null;
-    notice('Предыдущие настройки',1400);return;
+    notice('Previous settings',1400);return;
   }
   if(matchesWinterPreset(current))return;
   returnSettings=Object.fromEntries(Object.keys(winterPreset).map(key=>[key,current[key]]));
   returnSettings.baseMode=conductor.mode;
   applyWinterControls(winterPreset);
-  notice(mic.active?'Новогодняя поляна':holidayTitle,1600);
+  notice(mic.active?'Holiday clearing':holidayTitle,1600);
   if(!player.playing && !player.playedSeconds && !mic.active && !micPending && !mantra.active)void startPlayback();
 }
 $('holiday-mode').onclick=()=>chooseWinter(true);
@@ -289,8 +289,8 @@ function applyGraphicsQuality(){
 }
 qualityButton.onclick=()=>{
   renderQuality.cycle();applyGraphicsQuality();dirty=true;
-  $('graphics-mode').textContent='Графика · '+(renderQuality.pixels||'авто');
-  qualityButton.setAttribute('aria-label','Переключить качество графики. Сейчас '+(renderQuality.pixels?renderQuality.pixels+' пикселей по длинной стороне':'автоматически'));
+  $('graphics-mode').textContent='Graphics · '+(renderQuality.pixels||'auto');
+  qualityButton.setAttribute('aria-label','Change graphics quality. Currently '+(renderQuality.pixels?renderQuality.pixels+' pixels on the longest side':'automatic'));
 };
 new ResizeObserver(applyGraphicsQuality).observe(stageCanvas);
 const mantra=createMantra({
@@ -321,8 +321,8 @@ function save() {
     ? {...state,camera:returnSettings.camera,flightIntensity:returnSettings.flightIntensity,
       travelRate:returnSettings.travelRate,shotSeconds:returnSettings.shotSeconds,
       sound:{...state.sound,...Object.fromEntries(['bpm','seed','characterBars',...soundKeys].map(key=>[key,returnSettings[key]]))}}:state;
-  try {saveSettings(stored); $('saved').textContent='Настройки показа обновлены';}
-  catch {notice('Хранилище недоступно. Настройки действуют до закрытия.');}
+  try {saveSettings(stored); $('saved').textContent='Show settings updated';}
+  catch {notice('Storage is unavailable. Settings apply to this session.');}
 }
 function showCurrent(id){
   if(id==='effect')syncEffectChoice();
@@ -333,14 +333,14 @@ function syncTransport() {
   const active=mic.active || player.playing;
   if(active)document.body.classList.remove('sound-prompt');
   const play=$('play-orchestra');
-  const label=player.playing?'Пауза оркестра':pendingPlayback==='manual'?'Отменить запуск оркестра':'Включить оркестр';
+  const label=player.playing?'Pause orchestra':pendingPlayback==='manual'?'Cancel orchestra playback':'Play orchestra';
   play.setAttribute('aria-label',label);play.title=label;
   play.toggleAttribute('data-playing',player.playing);
   setIcon('play-orchestra',player.playing?'pause':'play');
   miniWave.hidden=!active;
   $('mic-device-row').hidden=inputKind!=='mic' || !mic.active || !$('mic-device').options.length;
   if(!active)$('audio-level').value=0;
-  if(player.playing && !mic.active && !micPending)captureMessage('Оркестр · играет');
+  if(player.playing && !mic.active && !micPending)captureMessage('Orchestra · playing');
   for(const id of ['mic','tab-audio']){
     const button=$(id);
     button.setAttribute('aria-pressed',String(inputKind===id && mic.active));
@@ -348,12 +348,12 @@ function syncTransport() {
 
   }
   $('export').disabled=!player.buffer || mic.active || exporting;
-  $('export').title='WAV выбранной оркестровки с текущей громкостью';
+  $('export').title='Export the selected arrangement as WAV at the current volume';
   $('orchestra-random').disabled=micPending;
-  const rollLabel=mic.active?'Новый визуальный показ':'Рандом';
-  $('orchestra-random').querySelector('.transport-caption').textContent=mic.active?'Рандом · свет и камера':'Рандом';
+  const rollLabel=mic.active?'New visual show':'Shuffle';
+  $('orchestra-random').querySelector('.transport-caption').textContent=mic.active?'Shuffle lights and camera':'Shuffle';
   $('orchestra-random').setAttribute('aria-label',rollLabel);$('orchestra-random').title=rollLabel;
-  $('sources-open').setAttribute('aria-label','Подключения · '+(mic.active?(inputKind==='mic'?'Микрофон':'Вкладка'):'Оркестр'));
+  $('sources-open').setAttribute('aria-label','Connections · '+(mic.active?(inputKind==='mic'?'Microphone':'Tab'):'Orchestra'));
   $('external-sound-hint').hidden=!mic.active;
   $('program-variation').disabled=!program;syncPresetIndicator();
   $('grass-next').disabled=!player.playing;
@@ -454,7 +454,7 @@ function accent() {
 }
 function connectOutput() {
   if (!registry || !endpoint) return;
-  reportOutput('Ожидание приёмника…');
+  reportOutput('Waiting for receiver…');
   try {
     output=musicOutput(endpoint,registry,(message,live,closed)=>{
       reportOutput(message,live,closed);
@@ -464,9 +464,9 @@ function connectOutput() {
 }
 function reportOutput(message,live=false,closed=false){
   $('td-state').textContent=message;
-  $('td-connection').textContent=closed?'':live?'Подключён':'Подключение…';
+  $('td-connection').textContent=closed?'':live?'Connected':'Connecting…';
   $('td-source-open').classList.toggle('live',live);
-  $('connect').textContent=closed?'Подключить':'Отключить';
+  $('connect').textContent=closed?'Connect':'Disconnect';
 }
 const visitedClearings=new Set();
 function nearbyClearing(){
@@ -505,7 +505,7 @@ function selectScene(id,restart=false){
   lightPreview=null;previewField=null;
   inspector.load(project,registry);orbitPose=null;
   dwell=0;flightSeconds=0;state.scene=id;$('scene').value=id;
-  $('region').replaceChildren(new Option('Без акцента',''),...project.objects.map(o=>new Option(o.name,o.id)));
+  $('region').replaceChildren(new Option('No accent',''),...project.objects.map(o=>new Option(o.name,o.id)));
   if(!project.objects.some(o=>o.id===accent().region))accent().region='';
   $('region').value=accent().region;$('tint').value=accent().color;$('tint').disabled=!accent().region;
   syncCameraControls();
@@ -530,13 +530,13 @@ async function startPlayback(automatic=false) {
     if(request!==playbackRequest || !player.playing)return;
     if(!automatic){
       reveal();
-      if(!monitorVolume())notice('Звук выключен. Включите его на пульте.');
+      if(!monitorVolume())notice('Sound is muted. Unmute it in the controls.');
     }
   }
   catch {
     if(request===playbackRequest && !automatic){
-      notice('Браузер не запустил звук. Попробуйте включить ещё раз.');
-      captureMessage('Не удалось запустить оркестр.');
+      notice('Audio could not start. Press play again.');
+      captureMessage('The orchestra could not start.');
     }
   }
   finally {
@@ -728,7 +728,7 @@ $('scene').onchange=()=>{
 };
 const lastSideChoice=new Map();
 for(const [id,side] of [['scene-prev',-1],['scene-next',1]]){
-  $(id).setAttribute('aria-label',side<0?'Случайная поляна слева':'Случайная поляна справа');
+  $(id).setAttribute('aria-label',side<0?'Random clearing to the left':'Random clearing to the right');
   $(id).onclick=()=>{
     if(!activeSite || !pose)return;
     const eye=view.camera.position,m=view.camera.matrixWorld.elements;
@@ -750,14 +750,14 @@ function logState(){
   for(const key of ['trackInterval','flightIntensity','shotSeconds','smoothness','skyRoll','snow','melody','neighbours','travelRate','light','contourMix','motion','cadence','shuffle','solo','mapping','palette','color','camera','volume'])settings[key]=state[key];
   const auto=state.camera==='auto' || state.camera==='cuts';
   const camera=auto && !fixedCamera?currentShot().family:state.camera;
-  const cameraName=referencePose?'Эталон':inspectingLight && inspector.selected?'Осмотр группы':
-    camera==='arc'?'По дуге':camera==='overview'?'Общий план':
+  const cameraName=referencePose?'Reference':inspectingLight && inspector.selected?'Group view':
+    camera==='arc'?'Arc':camera==='overview'?'Wide shot':
     $('camera').querySelector('[value="'+camera+'"]')?.textContent??camera;
   const sound={...industrial.settings,arrangement:industrial.scoreArrangement,seed:industrial.scoreSeed};
-  return {source:live?null:'grass-resonance',sound,arrangement:sound.arrangement,track:live?(inputKind==='mic'?'Микрофон':'Звук вкладки'):state.melody==='waltz'?holidayTitle:arrangements[sound.arrangement].name,
+  return {source:live?null:'grass-resonance',sound,arrangement:sound.arrangement,track:live?(inputKind==='mic'?'Microphone':'Tab audio'):state.melody==='waltz'?holidayTitle:arrangements[sound.arrangement].name,
     live,playing:live || player.playing,position:live?signalTime:player.position(),duration:player.buffer?.duration??0,
     scene:activeSite.id,sceneName:compositionName(activeSite.id),effect:lastFeatures?.mode??conductor.mode,
-    effectName:state.neighbours?'От соседа к соседу':modes[lastFeatures?.mode??conductor.mode],cameraName,
+    effectName:state.neighbours?'Neighbour to neighbour':modes[lastFeatures?.mode??conductor.mode],cameraName,
     resolution:$('forest').width+'×'+$('forest').height,fps:renderFps,
     cameraFrame:{phase,flightSeconds,shotIndex,shotAge,dwell,pose,shotAnchor},program,settings};
 }
@@ -801,7 +801,7 @@ function syncPlayhead(){
   if(playhead.disabled){
     scrubbing=false;
     playhead.value=0;
-    positionTime.value=mic.active?'Эфир':'—';
+    positionTime.value=mic.active?'Live':'—';
     playhead.setAttribute('aria-valuetext',positionTime.value);
   }else if(!scrubbing){
     playhead.max=duration;
@@ -838,7 +838,7 @@ function syncVolume(){
   const silent=monitorVolume()===0;
   const mute=$('mute'),slider=$('volume');
   mute.setAttribute('aria-pressed',String(silent));
-  mute.title=silent?'Вернуть звук':'Выключить звук';
+  mute.title=silent?'Unmute':'Mute';
   slider.toggleAttribute('data-muted',muted);
   player.setVolume(monitorVolume());
 }
@@ -847,7 +847,7 @@ $('sky-roll').onchange=()=>{state.skyRoll=$('sky-roll').checked;save();};
 for (const id of ['smoothness','travelRate','light','contourMix','motion','volume','cadence','nightTone']) {
   const input=$(id), value=$(id+'-value');
   function syncRange() {
-    input.value=state[id]; value.value=id==='travelRate'?(state[id]/100).toLocaleString('ru')+'×':state[id]+(id==='cadence'?' с':'%'); input.setAttribute('aria-valuetext',value.value);
+    input.value=state[id]; value.value=id==='travelRate'?(state[id]/100).toLocaleString('en')+'×':state[id]+(id==='cadence'?' s':'%'); input.setAttribute('aria-valuetext',value.value);
     paintRange(input);
     if (id==='volume') syncVolume();
     dirty=true;
@@ -872,14 +872,14 @@ $('tint').onchange=save;
 $('play-orchestra').onclick=async()=>{
   if(mic.active || micPending)stopMic();
   if(player.playing || pendingPlayback==='manual'){
-    stopPlayback();syncTransport();captureMessage('Оркестр · пауза');
+    stopPlayback();syncTransport();captureMessage('Orchestra · paused');
   }else await startPlayback();
 };
 $('mantra-open').addEventListener('click',cancelAutomaticStart,{capture:true});
 const bandRows=edges.slice(0,-1).map((hz,i)=>{
   const row=document.createElement('li'),range=document.createElement('span');
   const name=document.createElement('span'),meter=document.createElement('meter');
-  range.textContent=hz+'–'+edges[i+1]+' Гц';
+  range.textContent=hz+'–'+edges[i+1]+' Hz';
   meter.max=1;meter.setAttribute('aria-label',range.textContent);
   row.append(range,meter,name);$('band-rows').append(row);return {name,meter};
 });
@@ -908,7 +908,7 @@ $('reference-bands').onclick=()=>{
   }
   $('reference-exit').hidden=!referenceScore;
   $('reference-bands').setAttribute('aria-pressed',String(Boolean(referenceScore)));
-  $('reference-bands').textContent=referenceScore?'Эталон включён · вернуться к своим настройкам':'Эталон · фиксировать карту и ракурс';
+  $('reference-bands').textContent=referenceScore?'Reference active · restore your settings':'Reference · lock the layout and view';
   $('shuffle-bands').disabled=Boolean(referenceScore);
   paintBandMap(false);dirty=true;
 };
@@ -955,8 +955,8 @@ function showCharacter(mix){
   select.value=current;
   $('mix-status').hidden=!sound.characterBars;
   if(sound.characterBars){
-    const label=mix?.label??'Смешивание характеров';
-    $('character-current').value=label+' · '+sound.characterBars+(sound.characterBars===8?' тактов':' такта');
+    const label=mix?.label??'Blending sound profiles';
+    $('character-current').value=label+' · '+sound.characterBars+' bars';
   }
 
 }
@@ -1003,7 +1003,7 @@ function syncSoundComparison(){
   const sound=industrial.settings;
   soundCompare.disabled=!editedSound && sound.seed===originalSound.seed &&
     soundKeys.every(key=>sound[key]===originalSound[key]);
-  soundCompare.textContent=editedSound?'Вернуть изменения':'Сравнить звук с исходным';
+  soundCompare.textContent=editedSound?'Restore edits':'Compare with original sound';
 }
 function soundEdited(){
   editedSound=undefined;
@@ -1045,13 +1045,13 @@ $('grass-seed').onchange=()=>{
   industrial.update('seed',input.valueAsNumber);
   soundEdited();rememberSound();
 };
-const flightLabels={calm:'60 с',lively:'24 с',energetic:'15 с',manual:'Вручную'};
+const flightLabels={calm:'60 s',lively:'24 s',energetic:'15 s',manual:'Manual'};
 function syncFlightControl(){
   $('shot-seconds').value=String(state.shotSeconds||0);
   $('flight-levels').value=state.flightIntensity;
 }
 function chooseFlightIntensity(value){
-  state.flightIntensity=value;dwell=0;syncFlightControl();save();notice(value==='manual'?'Поляна закреплена':'Смена поляны через '+flightLabels[value]);
+  state.flightIntensity=value;dwell=0;syncFlightControl();save();notice(value==='manual'?'Clearing locked':'Next clearing in '+flightLabels[value]);
 }
 $('shot-seconds').onchange=e=>{state.shotSeconds=Number(e.target.value);editCue=null;shotAge=0;save();};
 $('flight-levels').onchange=e=>chooseFlightIntensity(e.target.value);
@@ -1066,7 +1066,7 @@ function openSettingsPage(page,focus=true){
   for(const section of drawerPages)section.hidden=section.dataset.page!==page;
   const home=page==='home';
   $('settings-back').hidden=home;
-  $('settings-title').textContent=home?'Пульт показа':page==='music'?'Звук':page==='light'?'Свет':'Камера и поляна';
+  $('settings-title').textContent=home?'Show controls':page==='music'?'Sound':page==='light'?'Light':'Camera and clearing';
   $('settings').querySelector('.settings-sections').scrollTop=0;
   $('settings').dispatchEvent(new Event('settingspagechange'));
   syncInspection();
@@ -1125,7 +1125,7 @@ orchestraSelect.onchange=()=>{
 function syncOrchestra(){
   const pending=$('orchestra-current');
   pending.hidden=!industrial.scorePending;
-  pending.textContent=industrial.scorePending?'Со следующего такта · '+orchestraSelect.selectedOptions[0].textContent:'';
+  pending.textContent=industrial.scorePending?'Starting next bar · '+orchestraSelect.selectedOptions[0].textContent:'';
 }
 syncOrchestra();
 const rollInt=(low,high)=>Math.floor(low+Math.random()*(high-low+1));
@@ -1207,7 +1207,7 @@ try{
 }catch{}
 function commitPins(next){
   try{localStorage.setItem(pinKey,JSON.stringify(next));pins=next;renderPins();return true;}
-  catch{notice('Не удалось сохранить вариант на устройстве.');}
+  catch{notice('Could not save this variation on this device.');}
 }
 function renderPins(){
   const list=$('pinned-experiments');
@@ -1221,9 +1221,9 @@ function renderPins(){
     remainingBySeed.set(seed,number-1);
     const caption=number>1?seed+' · '+number:String(seed);
     const trackName=readSeasonSettings(pin.light,pin.sound).melody==='waltz'?holidayTitle:arrangements[pin.sound.arrangement].name;
-    const label='вариант '+caption+' · '+trackName+' · '+(pin.light.neighbours?'От соседа к соседу':modes[pin.light.mode]);
+    const label='variation '+caption+' · '+trackName+' · '+(pin.light.neighbours?'Neighbour to neighbour':modes[pin.light.mode]);
     open.type=remove.type='button';
-    open.setAttribute('aria-label','Восстановить '+label);
+    open.setAttribute('aria-label','Restore '+label);
     open.title=open.getAttribute('aria-label');
     open.innerHTML='<svg aria-hidden="true"><use href="#i-bookmark"/></svg>';
     open.append(trackName+' · '+caption);
@@ -1257,12 +1257,12 @@ function renderPins(){
         clearTimeout(restoreFeedbackTimer);
         list.querySelector('[data-restored]')?.removeAttribute('data-restored');
         open.setAttribute('data-restored','');
-        $('saved').textContent='Восстановлен вариант '+caption;
+        $('saved').textContent='Restored variation '+caption;
         restoreFeedbackTimer=setTimeout(()=>open.removeAttribute('data-restored'),1800);
       });
     };
     remove.innerHTML='<svg aria-hidden="true"><use href="#i-close"/></svg>';
-    remove.setAttribute('aria-label','Открепить '+label);
+    remove.setAttribute('aria-label','Unpin '+label);
     remove.onclick=()=>{
       if(!commitPins(pins.filter((_,index)=>i!==index)))return;
       const next=list.children[Math.min(i,pins.length-1)]?.firstElementChild;
@@ -1279,7 +1279,7 @@ $('pin-experiment').onclick=()=>{
   const signature=JSON.stringify(pin);
   if(commitPins([pin,...pins.filter(item=>JSON.stringify(item)!==signature)])){
     $('saved-shows').open=true;
-    $('saved').textContent='Вариант показа сохранён';
+    $('saved').textContent='Show variation saved';
   }
 };
 renderPins();
@@ -1287,16 +1287,16 @@ $('grass-quad').onchange=()=>{
   const input=$('grass-quad');
   try {
     if(!industrial.configureOutput(input.checked)){
-      input.checked=false;notice('Браузер сообщает, что у устройства меньше четырёх выходов.');
+      input.checked=false;notice('The browser reports fewer than four audio outputs.');
     }
-  } catch {input.checked=false;notice('Не удалось переключить аудиовыход.');}
+  } catch {input.checked=false;notice('Could not switch audio output.');}
 };
 $('grass-test').onclick=async()=>{
   cancelAutomaticStart();
-  notice($('grass-quad').checked?'Слева спереди → справа спереди → слева сзади → справа сзади':'Левая колонка → правая колонка');
-  try{await industrial.identifyChannels();}catch{notice('Не удалось запустить проверку колонок.');}
+  notice($('grass-quad').checked?'Front left → front right → rear left → rear right':'Left speaker → right speaker');
+  try{await industrial.identifyChannels();}catch{notice('Could not start the speaker test.');}
 };
-$('grass-next').onclick=()=>{industrial.next();$('grass-chapter').value='Переход со следующего такта';};
+$('grass-next').onclick=()=>{industrial.next();$('grass-chapter').value='Transition at the next bar';};
 function advanceOrchestra(){
   const pool=program?.arrangements??arrangements.map((_,i)=>i);
   orchestraSelect.selectedIndex=pool[(pool.indexOf(orchestraSelect.selectedIndex)+1)%pool.length];
@@ -1309,23 +1309,23 @@ $('export').onclick=async()=>{
   exporting=true;syncTransport();
   try {
     const settings=industrial.settings,stem=$('grass-stem').value,volume=state.volume/100;
-    const filename='Травинки-'+settings.seed+'-'+stem;
-    notice('Готовим WAV оркестра · '+clock(industrial.buffer.duration*56/(settings.bpm??56))+' и хвост отражений…');
+    const filename='Travinki-'+settings.seed+'-'+stem;
+    notice('Preparing orchestra WAV · '+clock(industrial.buffer.duration*56/(settings.bpm??56))+' plus the echo tail…');
     const buffer=await exportIndustrial(settings,stem);
     const blob=encodeWav(buffer,volume), url=URL.createObjectURL(blob), a=document.createElement('a');
     a.href=url; a.download=filename+'.wav'; a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),60000); notice('WAV подготовлен · '+clock(buffer.duration));
+    setTimeout(()=>URL.revokeObjectURL(url),60000); notice('WAV ready · '+clock(buffer.duration));
   } catch(error) {notice(error.message);} finally {exporting=false;syncTransport();}
 };
 function stopMic(){
-  micRequest++;micPending=false;mic.stop();captureMessage('Выберите источник');resetSignal();syncTransport();
+  micRequest++;micPending=false;mic.stop();captureMessage('Choose a source');resetSignal();syncTransport();
 }
 async function listMicrophones(request){
   const devices=await navigator.mediaDevices.enumerateDevices?.().catch(()=>[]);
   if(request!==micRequest || !mic.active)return;
   const inputs=(devices??[]).filter(d=>d.kind==='audioinput' && d.deviceId);
   const select=$('mic-device');
-  select.replaceChildren(...inputs.map((d,i)=>new Option(d.label || 'Микрофон '+(i+1),d.deviceId)));
+  select.replaceChildren(...inputs.map((d,i)=>new Option(d.label || 'Microphone '+(i+1),d.deviceId)));
   select.value=mic.deviceId;
   syncTransport();
 }
@@ -1333,13 +1333,13 @@ async function connectInput(id,deviceId=''){
   if(mic.active || micPending){
     const same=inputKind===id;
     stopMic();
-    if(same && !deviceId){captureMessage('Внешний звук отключён.');return;}
+    if(same && !deviceId){captureMessage('External audio disconnected.');return;}
   }
   inputKind=id;
   const request=++micRequest;
   industrial.cancelScoreAction();syncOrchestra();
   stopPlayback();micPending=true;syncTransport();
-  captureMessage(id==='mic'?'Подключаем микрофон…':'Выберите вкладку с музыкой и включите передачу звука.');
+  captureMessage(id==='mic'?'Connecting microphone…':'Choose a tab playing music and enable audio sharing.');
   try {
     if(await mic.start(id,deviceId) && request===micRequest){
       resetSignal();
@@ -1347,31 +1347,31 @@ async function connectInput(id,deviceId=''){
     }
   } catch(error) {
     if(request===micRequest){
-      const messages={NotAllowedError:'Подключение отменено или доступ закрыт.',InvalidStateError:'Вернитесь в студию и нажмите подключение ещё раз.'};
+      const messages={NotAllowedError:'Connection cancelled or permission denied.',InvalidStateError:'Return to the studio and try connecting again.'};
       const sourceFailed=id==='tab-audio' && (
         ['NotReadableError','AbortError'].includes(error.name) || /timeout starting video source/i.test(error.message)
       );
-      captureMessage(sourceFailed?'Захват не начался. Повторите выбор вкладки с музыкой.':messages[error.name]??error.message);
+      captureMessage(sourceFailed?'Capture did not start. Select the music tab again.':messages[error.name]??error.message);
     }
   } finally {if(request===micRequest){micPending=false;syncTransport();}}
 };
 for(const id of ['mic','tab-audio'])$(id).onclick=()=>connectInput(id);
 $('mic-device').onchange=e=>connectInput('mic',e.target.value);
 window.addEventListener('pagehide',()=>{stopPlayback();stopMic();});
-$('effect').add(new Option('От соседа к соседу','neighbours'));
+$('effect').add(new Option('Neighbour to neighbour','neighbours'));
 for(const [id,name] of Object.entries(modes))$('effect').add(new Option(name,id));
 function syncEffectChoice(){
   const control=$('effect'),mode=conductor.mode;
   const auto=control.querySelector('[value=auto]');
-  auto.textContent=state.shuffle?'Авто · '+modes[mode]:'Чередовать';
+  auto.textContent=state.shuffle?'Auto · '+modes[mode]:'Cycle';
   control.value=state.neighbours?'neighbours':state.shuffle?'auto':mode;
   const strength=$('contourMix').closest('.setting-range');
   const strengthLabel=strength.querySelector('label'),cadence=$('cadence').closest('.setting-range');
-  strengthLabel.textContent=state.neighbours?'Сила передачи':'Волны от нот';
+  strengthLabel.textContent=state.neighbours?'Transfer strength':'Note waves';
   cadence.hidden=!state.shuffle;
   if(state.neighbours && strength.parentElement!==cadence.parentElement)cadence.after(strength);
   if(!state.neighbours && strength.parentElement===cadence.parentElement)$('nightTone').closest('.setting-range').after(strength);
-  $('effect-hint').textContent=state.neighbours?'После ноты соседние травинки подхватывают цвет по очереди.':effectHint[mode]??'';
+  $('effect-hint').textContent=state.neighbours?'After each note, neighbouring fibres pick up its colour in turn.':effectHint[mode]??'';
   $('cadence').disabled=!state.shuffle;
 }
 syncEffectChoice();
@@ -1434,8 +1434,8 @@ $('reset-show').onclick=()=>{
   state.shotSeconds=0;state.flightIntensity='lively';$('travelRate').value=100;$('travelRate').oninput();syncFlightControl();
   speed=1;dwell=0;
   resetPresentation();
-  $('reset-show').textContent='Базовый показ восстановлен';
-  setTimeout(()=>{$('reset-show').textContent='Сбросить свет и камеру показа';},1800);
+  $('reset-show').textContent='Default show restored';
+  setTimeout(()=>{$('reset-show').textContent='Reset show lighting and camera';},1800);
 };
 for(const panel of panels){
   panel.addEventListener('change',()=>{syncSceneControls();syncPresetIndicator();});
@@ -1452,10 +1452,10 @@ $('td-source-open').onclick=()=>{
 tdDialog.addEventListener('close',()=>sourceButton.focus({preventScroll:true}));
 $('connect').onclick=()=>{
   if(output){output.close();return;}
-  if(!route){reportOutput('Дождитесь загрузки сцены.',false,true);return;}
+  if(!route){reportOutput('Wait for the scene to load.',false,true);return;}
   endpoint=$('endpoint').value.trim();
   if(endpoint)connectOutput();
-  else reportOutput('Введите адрес Web Server DAT.',false,true);
+  else reportOutput('Enter the Web Server DAT address.',false,true);
 };
 // The audio clock keeps running when the performer switches to TouchDesigner.
 let backgroundTimer;
@@ -1491,7 +1491,7 @@ async function openScene(){
     performance.mark('music:world-start');
     world=await prepareForestWorld(yieldStartup);ground=world.ground;
     performance.mark('music:world-end');
-    $('loading').textContent='Готовим свет…';
+    $('loading').textContent='Preparing the lights…';
     await nextPaint();
     performance.mark('music:setup-start');
     for(const site of world.sites.values()){
@@ -1529,7 +1529,7 @@ async function openScene(){
     illuminate(0,false);
     performance.mark('music:render-start');
     update(performance.now());
-    if(!route)throw Error('Не удалось показать сцену. Обновите страницу.');
+    if(!route)throw Error('Could not display the scene. Refresh the page.');
     if(document.hidden)view.render();
     performance.mark('music:render-end');
     await nextPaint();
@@ -1543,7 +1543,7 @@ async function openScene(){
     if(!comparison && !pendingPlayback && !player.playing && !mic.active && !micPending)void startPlayback(true);
   }catch(error){
     console.error(error);route=null;
-    $('loading').textContent='Не удалось открыть сцену. Обновите страницу.';
+    $('loading').textContent='Could not open the scene. Refresh the page.';
   }
 }
 if(!comparison && !presentation && !requestedScene && !requestedView)changeProgram(undefined,true);

@@ -18,21 +18,21 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
   document.head.append(css);
   const enter=document.getElementById('mantra-open');
   const panel=document.createElement('dialog');
-  panel.className='mantra-panel';panel.setAttribute('aria-label','Игра касаниями');
+  panel.className='mantra-panel';panel.setAttribute('aria-label','Touch instruments');
   panel.innerHTML=`
     <header class="mantra-head"></header>
-    <div class="mantra-field"><div class="mantra-grid" role="group" aria-label="Инструменты оркестра" aria-describedby="mantra-keys"></div><span class="mantra-guide" role="status"></span></div>
+    <div class="mantra-field"><div class="mantra-grid" role="group" aria-label="Orchestra instruments" aria-describedby="mantra-keys"></div><span class="mantra-guide" role="status"></span></div>
     <span class="mantra-rec-status" role="status"></span>
-    <footer class="mantra-controls" aria-label="Лупер">
+    <footer class="mantra-controls" aria-label="Looper">
       <div class="mantra-timeline" aria-hidden="true"><i></i></div>
       <div class="mantra-actions">
         <div class="mantra-tempo-group">
           <button type="button" class="mantra-tempo" aria-expanded="false" aria-controls="mantra-speeds"><span></span><small>BPM</small><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-          <div id="mantra-speeds" class="mantra-speeds" role="group" aria-label="Настройка темпа" hidden>
-            <label for="mantra-tempo-range">Темп</label>
-            <label class="mantra-exact"><input type="number" id="mantra-tempo-exact" min="${minTempo}" max="${maxTempo}" step="1" inputmode="numeric" aria-label="Точный темп, BPM"><small>BPM</small></label>
+          <div id="mantra-speeds" class="mantra-speeds" role="group" aria-label="Tempo settings" hidden>
+            <label for="mantra-tempo-range">Tempo</label>
+            <label class="mantra-exact"><input type="number" id="mantra-tempo-exact" min="${minTempo}" max="${maxTempo}" step="1" inputmode="numeric" aria-label="Exact tempo in BPM"><small>BPM</small></label>
             <input type="range" id="mantra-tempo-range" min="${minTempo}" max="${maxTempo}" step="1">
-            <div class="mantra-presets" role="group" aria-label="Быстрый выбор темпа">
+            <div class="mantra-presets" role="group" aria-label="Tempo presets">
               <button type="button" value="70" aria-label="70 BPM">70</button>
               <button type="button" value="100" aria-label="100 BPM">100</button>
               <button type="button" value="140" aria-label="140 BPM">140</button>
@@ -40,30 +40,30 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
           </div>
         </div>
         <div class="mantra-sections-group">
-          <button type="button" class="mantra-sections-toggle" aria-expanded="false" aria-controls="mantra-sections" data-hint="Секции и звук"><svg aria-hidden="true"><use href="#i-base"/></svg><small></small></button>
-          <div id="mantra-sections" class="mantra-sections" role="group" aria-label="Секции композиции" hidden>
+          <button type="button" class="mantra-sections-toggle" aria-expanded="false" aria-controls="mantra-sections" data-hint="Sections and sound"><svg aria-hidden="true"><use href="#i-base"/></svg><small></small></button>
+          <div id="mantra-sections" class="mantra-sections" role="group" aria-label="Composition sections" hidden>
             <div class="mantra-section-actions">
-              <select id="mantra-section-select" aria-label="Активная секция"></select>
-              <button type="button" class="icon" id="mantra-section-add" aria-label="Добавить секцию" data-hint="Добавить секцию"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
-              <button type="button" class="icon" id="mantra-section-up" aria-label="Поднять секцию в порядке" data-hint="Поднять секцию"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-              <button type="button" class="icon" id="mantra-section-down" aria-label="Опустить секцию в порядке" data-hint="Опустить секцию"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
-              <button type="button" class="icon" id="mantra-section-play" aria-label="Проигрывать секции по порядку" aria-pressed="false" data-hint="Проиграть по порядку"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+              <select id="mantra-section-select" aria-label="Active section"></select>
+              <button type="button" class="icon" id="mantra-section-add" aria-label="Add section" data-hint="Add section"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+              <button type="button" class="icon" id="mantra-section-up" aria-label="Move section up in sequence" data-hint="Move section up"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <button type="button" class="icon" id="mantra-section-down" aria-label="Move section down in sequence" data-hint="Move section down"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+              <button type="button" class="icon" id="mantra-section-play" aria-label="Play sections in order" aria-pressed="false" data-hint="Play in order"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
             </div>
-            <label class="mantra-section-setting" for="mantra-duration">Длина отрезка<select id="mantra-duration"><option value="0">По темпу</option>${sectionDurations.map(seconds=>`<option value="${seconds}">${seconds} с</option>`).join('')}</select></label>
-            <label class="mantra-section-setting" for="mantra-repeats">Повторов секции<input type="number" id="mantra-repeats" min="1" max="${maxRepeats}" step="1" inputmode="numeric"></label>
-            <label class="mantra-section-setting" for="mantra-arrangement">Оркестровка<select id="mantra-arrangement"></select></label>
-            <label class="mantra-section-setting mantra-echo" for="mantra-echo">Уровень эха<output for="mantra-echo" aria-hidden="true"></output><input type="range" id="mantra-echo" min="0" max="100" step="1"></label>
+            <label class="mantra-section-setting" for="mantra-duration">Section length<select id="mantra-duration"><option value="0">Follow tempo</option>${sectionDurations.map(seconds=>`<option value="${seconds}">${seconds} s</option>`).join('')}</select></label>
+            <label class="mantra-section-setting" for="mantra-repeats">Section repeats<input type="number" id="mantra-repeats" min="1" max="${maxRepeats}" step="1" inputmode="numeric"></label>
+            <label class="mantra-section-setting" for="mantra-arrangement">Arrangement<select id="mantra-arrangement"></select></label>
+            <label class="mantra-section-setting mantra-echo" for="mantra-echo">Echo level<output for="mantra-echo" aria-hidden="true"></output><input type="range" id="mantra-echo" min="0" max="100" step="1"></label>
           </div>
         </div>
         <div class="mantra-loop-actions">
-          <button type="button" class="mantra-record icon" aria-pressed="false" aria-label="Запись поверх лупа" data-hint="Запись поверх лупа"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor" stroke="none"/></svg></button>
-          <button type="button" class="mantra-undo icon" disabled aria-label="Отменить последний записанный удар" data-hint="Отменить удар"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button type="button" class="mantra-record icon" aria-pressed="false" aria-label="Overdub loop" data-hint="Overdub loop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor" stroke="none"/><rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor" stroke="none"/></svg></button>
+          <button type="button" class="mantra-undo icon" disabled aria-label="Undo the last recorded hit" data-hint="Undo hit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         </div>
-        <button type="button" class="mantra-shuffle icon" aria-label="Смешать инструменты оркестров" data-hint="Смешать инструменты"><svg aria-hidden="true"><use href="#i-shuffle"/></svg></button>
-        <button type="button" class="mantra-exit icon" aria-label="Выйти из игры касаниями" data-hint="Выйти"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+        <button type="button" class="mantra-shuffle icon" aria-label="Shuffle instruments across arrangements" data-hint="Shuffle instruments"><svg aria-hidden="true"><use href="#i-shuffle"/></svg></button>
+        <button type="button" class="mantra-exit icon" aria-label="Exit touch instruments" data-hint="Exit"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
       </div>
     </footer>
-    <span id="mantra-keys" class="sr">Enter играет ноту. Пробел закрепляет её или снимает повтор.</span>`;
+    <span id="mantra-keys" class="sr">Press Enter to play a note. Press Space to start or stop repeating it.</span>`;
   document.body.append(panel);
   const grid=panel.querySelector('.mantra-grid'),guide=panel.querySelector('.mantra-guide');
   const narrow=matchMedia('(max-width: 600px) and (orientation: portrait)');
@@ -134,7 +134,7 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
     tempoRange.value=tempoExact.value=String(tempo);
     tempoRange.setAttribute('aria-valuetext',tempo+' BPM');
     tempoButton.firstElementChild.textContent=tempo;
-    tempoButton.setAttribute('aria-label','Выбрать темп, '+tempo+' BPM');
+    tempoButton.setAttribute('aria-label','Set tempo, '+tempo+' BPM');
     for(const button of presets)button.setAttribute('aria-pressed',String(Number(button.value)===tempo));
   }
   setTempo(tempo);
@@ -153,7 +153,7 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
     if(!composition)return;
     composition.tempo=tempo;
     try{localStorage.setItem(mantraStorageKey,JSON.stringify(composition));}
-    catch{showGuide('Браузер не сохранил композицию',5200);}
+    catch{showGuide('The browser could not save this composition.',5200);}
   }
   function audibleTime(){return ctx.getOutputTimestamp?.().contextTime || ctx.currentTime;}
   function selectSection(section){
@@ -161,14 +161,14 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
     renderSection(section);syncRhythm();saveComposition();
   }
   function renderOrder(){
-    sectionSelect.replaceChildren(...composition.sections.map(item=>new Option('Секция '+item.id,item.id)));
+    sectionSelect.replaceChildren(...composition.sections.map(item=>new Option('Section '+item.id,item.id)));
   }
   function renderSection(section){
     visibleSection=section;
     const {sections}=composition,index=sections.indexOf(section),sequencing=loop.sequencing;
     const position=(index+1)+'/'+sections.length;
     sectionsButton.querySelector('small').textContent=position;
-    sectionsButton.setAttribute('aria-label','Секции и звук, '+position);
+    sectionsButton.setAttribute('aria-label','Sections and sound, '+position);
     sectionsButton.dataset.sequencing=String(sequencing);
     sectionSelect.value=section.id;
     addSection.disabled=sequencing || sections.length>=maxSections;
@@ -176,14 +176,14 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
     sectionDown.disabled=sequencing || index===sections.length-1;
     sequenceButton.disabled=sections.length<2;
     sequenceButton.setAttribute('aria-pressed',String(sequencing));
-    sequenceButton.dataset.hint=sequencing?'Остановить цепочку':'Проиграть по порядку';
+    sequenceButton.dataset.hint=sequencing?'Stop sequence':'Play in order';
     sequenceButton.querySelector('use').setAttribute('href',sequencing?'#i-pause':'#i-play');
     for(const editor of [duration,repeats,arrangement,echo,shuffleButton])editor.disabled=sequencing;
     duration.value=section.durationSeconds;
     const fixedLength=section.durationSeconds>0;
     tempoButton.firstElementChild.textContent=fixedLength?section.durationSeconds:tempo;
-    tempoButton.querySelector('small').textContent=fixedLength?'с':'BPM';
-    tempoButton.setAttribute('aria-label',fixedLength?'Длина секции, '+section.durationSeconds+' с':'Выбрать темп, '+tempo+' BPM');
+    tempoButton.querySelector('small').textContent=fixedLength?'s':'BPM';
+    tempoButton.setAttribute('aria-label',fixedLength?'Section length, '+section.durationSeconds+' s':'Set tempo, '+tempo+' BPM');
     tempoButton.onclick=()=>fixedLength?chooseSections(sectionsPanel.hidden):chooseSpeed(speeds.hidden);
     repeats.value=section.repeats;arrangement.value=section.sound.arrangement;echo.value=section.sound.space;
     renderEcho();
@@ -233,8 +233,8 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
   function setRecording(on){
     if(on && loop.sequencing)selectSection(loop.at(audibleTime()));
     recording=on;recordButton.setAttribute('aria-pressed',String(on));
-    recordButton.dataset.hint=on?'Остановить запись':'Запись поверх лупа';
-    recordingStatus.textContent=on?'Запись':'';
+    recordButton.dataset.hint=on?'Stop recording':'Overdub loop';
+    recordingStatus.textContent=on?'Recording':'';
     syncRhythm();
   }
   recordButton.onclick=()=>setRecording(!recording);
@@ -295,7 +295,7 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
   function setVoice(pad){
     const row=Number(pad.dataset.row),col=Number(pad.dataset.col);
     const {label}=mantraPadInfo(visibleSection.sound,row,col,Number(grid.dataset.rows));
-    pad.setAttribute('aria-label',label+', нота '+(col+1));
+    pad.setAttribute('aria-label',label+', note '+(col+1));
     if(col===0)pad.querySelector('.pad-name').textContent=label;
     return label;
   }
@@ -388,8 +388,8 @@ export function createMantra({onEnter,onExit,getSettings,getVolume=()=>.7}={}){
       renderOrder();renderSection(visibleSection);syncRhythm();
       revealControls();exitButton.focus({preventScroll:true});
       const keyboard=matchMedia('(pointer:fine)').matches;
-      showGuide(arrangements[visibleSection.sound.arrangement].name+' · '+(keyboard?'Играйте рядами клавиш или мышью':'Щипок меняет ноту, три пальца — аккорд')+' · Удерживайте для повтора',5200);
-    }catch{if(ticket===session){exit();document.querySelector('#notice').textContent='Не удалось включить звук касаний';}}
+      showGuide(arrangements[visibleSection.sound.arrangement].name+' · '+(keyboard?'Play with the keyboard rows or mouse':'Pinch to change the note. Use three fingers for a chord.')+' · Hold to repeat',5200);
+    }catch{if(ticket===session){exit();document.querySelector('#notice').textContent='Touch instrument audio could not start.';}}
   };
   exitButton.onclick=exit;
   panel.oncancel=e=>{e.preventDefault();exit();};

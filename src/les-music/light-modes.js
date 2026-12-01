@@ -1,8 +1,8 @@
 // The coordinates describe installation addresses, not texels on a rectangular screen.
 export const modes={
-  bloom:'Рассыпание', spectrum:'Спектр', tide:'Прилив', rings:'Круги', chase:'Бегущая лента',
-  fireflies:'Светляки', banks:'Перекличка', peaks:'Вершины', trail:'Шлейф по волокну',
-  voices:'Два голоса', taps:'Короткие штрихи',
+  bloom:'Scatter', spectrum:'Spectrum', tide:'Tide', rings:'Ripples', chase:'Running light',
+  fireflies:'Fireflies', banks:'Call and response', peaks:'Peaks', trail:'Fibre trails',
+  voices:'Two voices', taps:'Short strokes',
 };
 const ids=Object.keys(modes);
 const unit=x=>Math.max(0,Math.min(1,x));

@@ -95,7 +95,7 @@ function composeInstallation(project,id){
   const site=bounds(strips.flatMap(s=>s.pixels.map(({position:p})=>[p.x,p.z])));
   const preset=SCENE_PRESETS.find(p=>p.id===compositions[id]);
   // Leave room on the two long pulsar contours for a second physical strip.
-  const omitted=id==='WR-05'?['Вспышка 3','Вспышка 7','Передняя искра справа']:[];
+  const omitted=id==='WR-05'?['Flash 3','Flash 7','Front right spark']:[];
   const figures=preset.document.objects.filter(o=>!o.solid && !omitted.includes(o.name)).map(o=>({
     name:o.name,path:rawRoute(o).map(p=>localToWorld(o,p)),count:1
   }));

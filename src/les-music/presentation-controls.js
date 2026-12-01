@@ -14,7 +14,7 @@ function showHomeScreenTip(){
   if(!cleanOnly || !/iPhone|iPod/.test(navigator.userAgent) || document.getElementById('home-screen-tip'))return;
   const hint=document.createElement('p');
   hint.className='setting-hint';hint.id='home-screen-tip';
-  hint.textContent='Без панелей Safari: «Поделиться» → «На экран „Домой“». Откройте студию с её значка.';
+  hint.textContent='In Safari, choose Share → Add to Home Screen. Open the saved icon for a full-screen view.';
   document.getElementById('summary-toggle').closest('label').after(hint);
   fullscreenButton.setAttribute('aria-describedby',hint.id);
 }
@@ -34,8 +34,8 @@ function reveal(){
   },immersive?1600:2600);
 }
 function labelFullscreen(){
-  const label=immersive?(cleanOnly?'Выйти из чистого просмотра':'Выйти из полного экрана'):
-    (cleanOnly?'Чистый просмотр':'На весь экран');
+  const label=immersive?(cleanOnly?'Show controls':'Exit full screen'):
+    (cleanOnly?'Hide controls':'Full screen');
   fullscreenButton.setAttribute('aria-pressed',String(immersive));
   fullscreenButton.setAttribute('aria-label',label);fullscreenButton.title=label;
   fullscreenButton.querySelector('use').setAttribute('href',immersive?'#i-collapse':'#i-expand');

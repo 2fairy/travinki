@@ -76,17 +76,17 @@ function terraceLobe(x,depth,width,span,angle,phase){
 
 export const referenceScenesA={
  'WR-02':{
-  name:'Берёзовые световые острова',version:2,density:.32,biome:'reference-birch',forestProfile:'birch-islands-2',
+  name:'Islands of light among birches',version:2,density:.32,biome:'reference-birch',forestProfile:'birch-islands-2',
   camera:{mode:'edit',position:{x:-.1587,y:2.6589,z:8.8052},target:{x:.2329,y:1.9661,z:-17.1895},fov:54.1272},
   terrain:'wr02-islands',height:height02,previousTerrains:{wr02:height02Legacy},fibreGain:1.89,
   surfaceLook:{ground:'#32606b',skyLight:1.63,moonlight:1.64,fog:.031},
   clearings:[[[-8.4,5.8],[9.7,5.8],[10.4,-5.5],[6.2,-10],[2.7,-23],[-3.8,-23],[-6,-12],[-10.2,-10.3]]],
   regions:[
-   zones('Ближний тёплый остров',ivory,[[-3.67,1.38,2.96,1.60,-.25,.3]],()=>.29),
-   zones('Правый розовый остров',pink,[[5.85,-2.16,3.55,1.52,.24,1.8]],()=>.30),
-   zones('Левый розовый остров',pink,[[-8.18,-7.25,3.05,1.36,-.18,2.9]],()=>.27),
-   zones('Средний тёплый остров',ivory,[[3.02,-7.50,2.65,1.42,.28,1.4]],()=>.27),
-   zones('Дальний циановый остров',cyan,[[-.88,-19.7,2.02,1.3,-.18,2.3]],()=>.27),
+   zones('Near warm island',ivory,[[-3.67,1.38,2.96,1.60,-.25,.3]],()=>.29),
+   zones('Right pink island',pink,[[5.85,-2.16,3.55,1.52,.24,1.8]],()=>.30),
+   zones('Left pink island',pink,[[-8.18,-7.25,3.05,1.36,-.18,2.9]],()=>.27),
+   zones('Middle warm island',ivory,[[3.02,-7.50,2.65,1.42,.28,1.4]],()=>.27),
+   zones('Far cyan island',cyan,[[-.88,-19.7,2.02,1.3,-.18,2.3]],()=>.27),
   ],
   anchors:[
    ['birch-left','T13',-5.45,2.36,1.03,2.83],['birch-right','T13',5.49,1.82,1.04,.26],
@@ -101,15 +101,15 @@ export const referenceScenesA={
   ],
  },
  'WR-03':{
-  name:'Три полосы на диагональном склоне',version:2,density:.32,forestProfile:'diagonal-ridge-2',
+  name:'Three bands across a slope',version:2,density:.32,forestProfile:'diagonal-ridge-2',
   camera:{mode:'edit',position:{x:.5149,y:2.2102,z:9.3355},target:{x:-.9354,y:1.9395,z:-16.6438},fov:50.1113},
   terrain:'wr03-ridge',height:height03,previousTerrains:{wr03:height03Legacy},fibreGain:1.94,
   surfaceLook:{ground:'#3e6e78',skyLight:1.55,moonlight:1.74,fog:.033},
   clearings:[[[-9,6],[8,6],[14,-7],[15,-17],[8,-20],[-10,-16]]],
   regions:[
-   zones('Нижняя янтарная полоса',amber,[[-4.30,-1.65,2.62,1.10,.13,1.7],[.43,-.52,2.71,1.14,.14,.5],[5.08,.55,2.67,1.02,.19,4.6]],withDepth(.46,.27,15)),
-   zones('Средняя циановая полоса',cyan,[[-4.48,-7.85,2.90,1.10,.15,3.8],[1.38,-7.12,3.12,1.19,.18,.7],[7.45,-5.88,3.42,1.15,.19,2.3]],withDepth(.43,.26,17)),
-   zones('Верхняя янтарная полоса',amber,[[1.9,-14.37,2.72,1.06,.20,3.3],[7.97,-13.04,2.91,1.14,.24,.82],[14.55,-11.60,2.93,1.12,.25,1.9]],withDepth(.41,.27,17)),
+   zones('Lower amber band',amber,[[-4.30,-1.65,2.62,1.10,.13,1.7],[.43,-.52,2.71,1.14,.14,.5],[5.08,.55,2.67,1.02,.19,4.6]],withDepth(.46,.27,15)),
+   zones('Middle cyan band',cyan,[[-4.48,-7.85,2.90,1.10,.15,3.8],[1.38,-7.12,3.12,1.19,.18,.7],[7.45,-5.88,3.42,1.15,.19,2.3]],withDepth(.43,.26,17)),
+   zones('Upper amber band',amber,[[1.9,-14.37,2.72,1.06,.20,3.3],[7.97,-13.04,2.91,1.14,.24,.82],[14.55,-11.60,2.93,1.12,.25,1.9]],withDepth(.41,.27,17)),
   ],
   anchors:[
    ['pine-left','T11',-6.48,.15,1.04,.25],['birch-right','T13',4.15,2.57,.97,.20],
@@ -125,20 +125,20 @@ export const referenceScenesA={
   ],
  },
  'WR-04':{
-  name:'Каменный проход со световыми карманами',
+  name:'Stone passage with pockets of light',
   camera:{mode:'edit',position:{x:.9674,y:2.2549,z:9.89},target:{x:-1.0577,y:3.3317,z:-16.2498},fov:46.5},
   height:height04, terrain:'wr04-outcrops', previousTerrains:{wr04:height04Legacy,'wr04-pass':height04Pass},
   density:.29,forestProfile:'stone-3',version:3,fibreGain:1.90,spillGain:.65,
   surfaceLook:{ground:'#315d67',horizon:'#114c56',skyLight:1.61,moonlight:1.67,fog:.033,facetContrast:.64},
   clearings:[rect(-8,6,8,-26)],
   regions:[
-   pocket('Левый нижний янтарный карман',amber,-2.65,3.14,-1,-.57),
-   pocket('Правый нижний розовый карман',pink,2.69,3.21,1,.63),
-   pocket('Левый розовый карман',pink,-4.09,-2.75,-1,-.60),
-   pocket('Правый янтарный карман',amber,4.75,-3.95,1,.54),
-   pocket('Правый средний розовый карман',pink,2.75,-10.6,1,-.20),
-   pocket('Левый дальний янтарный карман',amber,-2.95,-12.7,-1,.12),
-   pocket('Дальний циановый просвет',cyan,-.45,-23.7,1,.89)
+   pocket('Lower left amber pocket',amber,-2.65,3.14,-1,-.57),
+   pocket('Lower right pink pocket',pink,2.69,3.21,1,.63),
+   pocket('Left pink pocket',pink,-4.09,-2.75,-1,-.60),
+   pocket('Right amber pocket',amber,4.75,-3.95,1,.54),
+   pocket('Middle right pink pocket',pink,2.75,-10.6,1,-.20),
+   pocket('Far left amber pocket',amber,-2.95,-12.7,-1,.12),
+   pocket('Far cyan opening',cyan,-.45,-23.7,1,.89)
   ],
   anchors:[
    ['rock-wall-left','R08',-5.25,.36,1.58,2.46],['rock-wall-left-back','R08',-6.14,-3.25,1.41,2.72],
@@ -162,21 +162,21 @@ export const referenceScenesA={
   ]
  },
  'WR-05':{
-  name:'Три световые террасы',version:2,density:.32,forestProfile:'terrace-banks-2',
+  name:'Three terraces of light',version:2,density:.32,forestProfile:'terrace-banks-2',
   camera:{mode:'edit',position:{x:1.1543,y:3.0335,z:9.5467},target:{x:-.6335,y:3.2844,z:-16.3984},fov:49.5},
   terrain:'wr05-benches',height:height05,previousTerrains:{wr05:height05Legacy},fibreGain:1.94,
   surfaceLook:{ground:'#34616e',horizon:'#114853',skyLight:1.59,moonlight:1.72,fog:.035},
   clearings:[[[-7.65,5.6],[10.3,5.6],[13.8,-13.2],[11,-21],[-5.8,-20.4],[-10,-8.7]]],
   regions:[
-   zones('Янтарная нижняя терраса',amber,[
+   zones('Lower amber terrace',amber,[
     [-2.12,1.20,1.98,1.24,.02,.4],[.99,1.64,2.19,1.14,.09,2.5],
     [3.97,2.12,2.17,1.11,.09,4.3],[6.62,2.58,2.09,.94,.05,1.7],
    ],withDepth(.46,.28,17),terraceLobe),
-   zones('Розовая средняя терраса',pink,[
+   zones('Middle pink terrace',pink,[
     [-4.64,6.30,2.10,1.08,.09,3.7],[-.15,6.96,2.16,1.08,.07,1.5],
     [3.5,7.45,2.21,1.08,.06,5.9],[7.10,7.88,2.17,1.08,.08,2.7],
    ],withDepth(.42,.28,17),terraceLobe),
-   zones('Циановая верхняя терраса',cyan,[
+   zones('Upper cyan terrace',cyan,[
     [-.87,12.52,2.03,.92,.04,2.4],[3.46,12.85,2.15,.98,.12,5.2],[8.45,13.31,2.18,1.08,.16,.8],
    ],withDepth(.40,.25,17),terraceLobe),
   ],

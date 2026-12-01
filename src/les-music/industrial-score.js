@@ -5,14 +5,14 @@ export const barDuration = beat * 4;
 export const sceneBars = 84;
 export const sceneDuration = sceneBars * barDuration;
 export const chapters = [0, 16, 32, 52, 64];
-export const names = ['Поле', 'Механизм', 'Грув', 'Отражения', 'Возвращение'];
+export const names = ['Field', 'Mechanism', 'Groove', 'Reflections', 'Return'];
 export const defaults = {depth:65, pulse:80, density:55, space:50, seed:217, arrangement:0};
 
 export const soundKeys=['depth','pulse','density','space'];
 export const characters=[
-  {name:'Воздух',values:[30,35,28,82],hint:'Редкие ноты, лёгкий низ и длинное эхо.'},
-  {name:'Пульс',values:[65,92,55,48],hint:'Чёткие ритмические акценты и короткие ответы.'},
-  {name:'Масса',values:[88,72,88,38],hint:'Густой низ, плотная мелодия и близкий звук.'}
+  {name:'Air',values:[30,35,28,82],hint:'Sparse notes, light bass and a long echo.'},
+  {name:'Pulse',values:[65,92,55,48],hint:'Crisp rhythmic accents and short replies.'},
+  {name:'Weight',values:[88,72,88,38],hint:'Deep bass and a dense melody with a close, intimate sound.'}
 ];
 
 // The same seed and bar produce the same blend in playback, seeking and WAV.
@@ -42,15 +42,15 @@ export function characterAt(bar,seed,bars){
 
 // Relative to the original score. Cells are onsets within one four-beat bar.
 export const arrangements=[
-  {name:'Основа',transpose:0,cells:[],voice:'plate',depth:65,pulse:80,density:55,space:50},
-  {name:'Подлесок',transpose:-5,cells:[0,2.75],voice:'bass',depth:83,pulse:48,density:36,space:65},
-  {name:'Стекло',transpose:7,cells:[.5,1.75,3.5],voice:'pin',depth:44,pulse:64,density:73,space:77},
-  {name:'Шаги',transpose:-2,cells:[0,.75,2,3.25],voice:'grain',depth:62,pulse:95,density:60,space:38},
-  {name:'Перезвон',transpose:5,cells:[0,4/3,8/3],voice:'rod',depth:53,pulse:68,density:66,space:85},
-  {name:'Дальний благовест',transpose:-7,voice:'bell',cells:[0,2.75],scale:[0,2,5,7,10],phrase:[0,2,1,3,2,4],depth:68,pulse:57,density:48,space:87},
-  {name:'Поющие чаши',transpose:0,voice:'bowl',cells:[0,3.33],scale:[0,5,7,12,14],phrase:[0,1,2,1,3,2],depth:36,pulse:24,density:32,space:93},
-  {name:'Ивовая роща',transpose:5,voice:'flute',cells:[0,.75,1.5,2.75],scale:[0,2,4,7,9,12],phrase:[0,2,1,3,5,4,2,3],depth:27,pulse:63,density:74,space:58},
-  {name:'Камерный ток',transpose:2,voice:'mallet',cells:[0,.75,1.5,2,2.75,3.5],scale:[0,2,3,7,9,10],phrase:[0,3,1,4,2,5,1],depth:45,pulse:95,density:72,space:28}
+  {name:'Ground',transpose:0,cells:[],voice:'plate',depth:65,pulse:80,density:55,space:50},
+  {name:'Underbrush',transpose:-5,cells:[0,2.75],voice:'bass',depth:83,pulse:48,density:36,space:65},
+  {name:'Glass',transpose:7,cells:[.5,1.75,3.5],voice:'pin',depth:44,pulse:64,density:73,space:77},
+  {name:'Footsteps',transpose:-2,cells:[0,.75,2,3.25],voice:'grain',depth:62,pulse:95,density:60,space:38},
+  {name:'Chimes',transpose:5,cells:[0,4/3,8/3],voice:'rod',depth:53,pulse:68,density:66,space:85},
+  {name:'Distant bells',transpose:-7,voice:'bell',cells:[0,2.75],scale:[0,2,5,7,10],phrase:[0,2,1,3,2,4],depth:68,pulse:57,density:48,space:87},
+  {name:'Singing bowls',transpose:0,voice:'bowl',cells:[0,3.33],scale:[0,5,7,12,14],phrase:[0,1,2,1,3,2],depth:36,pulse:24,density:32,space:93},
+  {name:'Willow grove',transpose:5,voice:'flute',cells:[0,.75,1.5,2.75],scale:[0,2,4,7,9,12],phrase:[0,2,1,3,5,4,2,3],depth:27,pulse:63,density:74,space:58},
+  {name:'Chamber current',transpose:2,voice:'mallet',cells:[0,.75,1.5,2,2.75,3.5],scale:[0,2,3,7,9,10],phrase:[0,3,1,4,2,5,1],depth:45,pulse:95,density:72,space:28}
 ];
 
 export function chapter(bar) {

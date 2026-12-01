@@ -61,7 +61,7 @@ export function createOscilloscope(canvas,reading){
     ctx.stroke();
     if(reading){
       const db=frame?.rawRms>0?Math.round(20*Math.log10(frame.rawRms)):'−∞';
-      const label='Вход '+db+' дБFS · ×'+zoom;
+      const label='Input '+db+' dBFS · ×'+zoom;
       if(reading.textContent!==label)reading.textContent=label;
     }
   };

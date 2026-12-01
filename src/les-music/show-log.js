@@ -4,13 +4,13 @@ export function setupShowLog(read,replay,clock){
   const bar=el('show-summary'),toggle=el('summary-toggle'),list=el('log-events');
   const message=el('log-message'),form=el('log-seek'),time=el('log-time');
   let previous=null,busy=false;
-  const settingsLabels={snow:'Снег',melody:'Мелодия',neighbours:'Передача соседям',contourMix:'Контуры',light:'Отклик света',motion:'Отклик камеры',cadence:'Интервал рисунка',shuffle:'Автосмена рисунка',
-    solo:'Независимые ленты',mapping:'Частоты',palette:'Палитра',color:'Цвет',trackInterval:'Смена оркестра',smoothness:'Плавность камеры',travelRate:'Скорость движения',skyRoll:'Бочка',volume:'Громкость'};
+  const settingsLabels={snow:'Snow',melody:'Melody',neighbours:'Neighbour response',contourMix:'Contours',light:'Light response',motion:'Camera response',cadence:'Pattern interval',shuffle:'Cycle patterns',
+    solo:'Independent strips',mapping:'Frequencies',palette:'Palette',color:'Colour',trackInterval:'Arrangement interval',smoothness:'Camera smoothing',travelRate:'Travel speed',skyRoll:'Camera roll',volume:'Volume'};
   function settingValue(key,value){
-    if(typeof value==='boolean')return value?'вкл.':'выкл.';
-    if(key==='trackInterval')return value?value+' с':'вручную';
+    if(typeof value==='boolean')return value?'on':'off';
+    if(key==='trackInterval')return value?value+' s':'manual';
     if(key==='travelRate')return (value/100).toLocaleString('ru')+'×';
-    if(key==='cadence')return value+' с';
+    if(key==='cadence')return value+' s';
     if(['volume','motion','light','contourMix','smoothness'].includes(key))return value+'%';
     return el(key)?.selectedOptions?.[0]?.textContent??String(value);
   }
@@ -26,7 +26,7 @@ export function setupShowLog(read,replay,clock){
   async function play(marker){
     if(busy || !marker.source)return;
     busy=true;message.textContent='';
-    try{await replay(marker);update('Переход по времени');}
+    try{await replay(marker);update('Jump to time');}
     catch(error){message.textContent=error.message;}
     finally{busy=false;}
   }
@@ -44,18 +44,18 @@ export function setupShowLog(read,replay,clock){
     if(!s)return;
     write('summary-track',s.track);
     write('summary-resolution',s.resolution);
-    write('summary-time',clock(s.position)+' / '+(s.live?'Эфир':clock(s.duration)));
+    write('summary-time',clock(s.position)+' / '+(s.live?'Live':clock(s.duration)));
     write('summary-effect',s.effectName);
     time.disabled=form.querySelector('button').disabled=s.live;
     if(!s.live && !s.source)return;
     const labels=[];
     if(reason)labels.push(reason);
-    if(!previous || s.source!==previous.source || s.track!==previous.track)labels.push('Источник звука');
-    if(!previous || s.playing!==previous.playing)labels.push(s.playing?'Играет':'Пауза');
-    if(previous && previous.resolution!==s.resolution)labels.push('Разрешение '+s.resolution);
-    if(previous && s.scene!==previous.scene)labels.push('Смена поляны');
-    if(previous && s.effect!==previous.effect)labels.push('Смена рисунка');
-    if(previous && s.cameraName!==previous.cameraName)labels.push('Смена ракурса');
+    if(!previous || s.source!==previous.source || s.track!==previous.track)labels.push('Audio source');
+    if(!previous || s.playing!==previous.playing)labels.push(s.playing?'Playing':'Paused');
+    if(previous && previous.resolution!==s.resolution)labels.push('Resolution '+s.resolution);
+    if(previous && s.scene!==previous.scene)labels.push('Clearing changed');
+    if(previous && s.effect!==previous.effect)labels.push('Pattern changed');
+    if(previous && s.cameraName!==previous.cameraName)labels.push('Camera angle changed');
     if(previous)for(const [key,name] of Object.entries(settingsLabels)){
       if(previous.settings[key]!==s.settings[key])labels.push(name+' '+settingValue(key,s.settings[key]));
     }
@@ -66,9 +66,9 @@ export function setupShowLog(read,replay,clock){
   form.onsubmit=event=>{
     event.preventDefault();
     const s=read(),match=/^(?:(\d+):([0-5]\d)|(\d+))$/.exec(time.value.trim());
-    if(!s || !match || s.live)return void(message.textContent='Введите секунды или время в формате м:сс.');
+    if(!s || !match || s.live)return void(message.textContent='Enter seconds or a time in m:ss.');
     const position=match[3]===undefined?Number(match[1])*60+Number(match[2]):Number(match[3]);
-    if(position>=s.duration)return void(message.textContent='Введите время до конца трека: '+clock(s.duration));
+    if(position>=s.duration)return void(message.textContent='Enter a time before the end of the track at '+clock(s.duration));
     play({...s,position,rotation:position,effect:null,cameraFrame:null});
   };
   return update;

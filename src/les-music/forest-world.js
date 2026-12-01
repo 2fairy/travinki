@@ -12,12 +12,12 @@ const step=TERRAIN_SIZE/TERRAIN_SEGMENTS,half=TERRAIN_SIZE/2;
 export const dwellSeconds=120;
 export const sceneStarts=['WR-01','WR-03','WR-08','WR-09','WR-06','WR-05'];
 const openingShots={
-  'WR-01':{contour:'Звёздное сердце',from:.35,to:.65,lift:.6,start:.625},
-  'WR-03':{contour:'Русло 2',from:.30,to:.69,lift:0,start:0},
-  'WR-05':{contour:'Пульсирующее ядро',from:.75,to:.85,lift:.8,start:.75},
-  'WR-06':{contour:'Семенная коробочка',from:.12,to:.20,lift:0,start:.875},
-  'WR-08':{contour:'Главный разлом',from:.57,to:.22,lift:1.6,start:0},
-  'WR-09':{contour:'Складка 1',from:.35,to:.20,lift:0,start:.75}
+  'WR-01':{contour:'Star heart',from:.35,to:.65,lift:.6,start:.625},
+  'WR-03':{contour:'Riverbed 2',from:.30,to:.69,lift:0,start:0},
+  'WR-05':{contour:'Pulsing core',from:.75,to:.85,lift:.8,start:.75},
+  'WR-06':{contour:'Seed pod',from:.12,to:.20,lift:0,start:.875},
+  'WR-08':{contour:'Main fault',from:.57,to:.22,lift:1.6,start:0},
+  'WR-09':{contour:'Fold 1',from:.35,to:.20,lift:0,start:.75}
 };
 // Metres on the shared forest floor. Four companion drawings flank the walking loop.
 const centres={
@@ -112,7 +112,7 @@ function* buildForestWorld(){
     const anchored=Object.values(local.world.overrides).map(o=>o.descriptor).filter(Boolean);
     const index=createSpatialIndex({objects:anchored,terrainSampler:localGround});
     const localRoute=createReferenceDemoRoute(local,index);
-    if(!localRoute)throw Error('Не удалось построить маршрут '+s.id);
+    if(!localRoute)throw Error('Could not create a route for '+s.id);
     const localRegistry=compilePixelRegistry(local);
     const framed=frameInstallation(localRoute,localRegistry,localGround);
     const close=closeFibreView(localRegistry,framed(0),index);
@@ -200,7 +200,7 @@ function* buildForestWorld(){
       }
       yield;
     }
-    if(!placed)throw Error('Не найдено свободное место для '+d.id);
+    if(!placed)throw Error('Could not find room for '+d.id);
   }
   const index=createSpatialIndex({objects:descriptors,terrainSampler:ground});
   const project={...sites.get('WR-05').local,objects,seed:'music-forest',musicWorld:true};
@@ -230,7 +230,7 @@ export function walkingPath(world,start,end){
       costs.set(key,cost);open.push({...q,cost,rank:cost+distance(q,end),parent:p});
     }
   }
-  if(!last)throw Error('Проход к поляне перекрыт');
+  if(!last)throw Error('The path to the clearing is blocked');
   const raw=[end];for(let p=last;p;p=p.parent)raw.push(p);
   raw.reverse();
   const path=[start];

@@ -1,7 +1,11 @@
-# Травинки
+# Travinki
 
-**[Запустить на GitHub Pages](https://2fairy.github.io/travinki/)** · [Открыть на Cloudflare Pages](https://travinki-demo.pages.dev/)
+Travinki is a fibre-optic light installation for outdoor spaces. Each fibre rises from the ground like a blade of grass. As light moves from one blade to the next, a path or a patch of open ground comes into view.
 
-Музыкальная демка проекта ЛЕС. Обычная и зимняя поляны используют общий рендерер. Основной вход — `music.html`. Исходники демки находятся в `src/les-music/`, модули рендерера — в `src/les-v2/`. Библиотеки для запуска включены в `vendor/`.
+This interactive demo shows one way to plant a clearing with these fibres. Follow a pulse through the grass, switch on snow to see how the same lights read in winter, or change the music and watch a different pattern emerge.
 
-Из корня репозитория запустите `python3 -m http.server 8767` и откройте http://localhost:8767/music.html. Для первого воспроизведения нажмите кнопку оркестра.
+**[Explore the clearing](https://2fairy.github.io/travinki/)** · [Open on Cloudflare Pages](https://travinki-demo.pages.dev/)
+
+## Run locally
+
+From the repository root, run `python3 -m http.server 8767` and open [the demo](http://localhost:8767/music.html). Press Play to start the music.

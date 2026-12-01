@@ -80,7 +80,7 @@ dialog{width:min(510px,94vw);max-height:88dvh;overflow:auto}dialog::backdrop{bac
 .choice-list button[aria-pressed=true]::after{content:"✓"}
 
 
-.sound-prompt #play::after{content:"Включить звук";position:absolute;bottom:calc(100% + 8px);left:0;width:max-content;padding:6px 12px;border-radius:12px;background:var(--glass);color:var(--ink);font-size:15px}
+.sound-prompt #play::after{content:"Enable sound";position:absolute;bottom:calc(100% + 8px);left:0;width:max-content;padding:6px 12px;border-radius:12px;background:var(--glass);color:var(--ink);font-size:15px}
 
 :is(#settings,.studio-panel) #reset-show{color:var(--muted);background:transparent}
 

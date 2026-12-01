@@ -20,7 +20,7 @@ for (let i = 0; i < 7; i++) {
 }
 
 export const wr01Scene = {
-  name: 'световая ложбина', choiceName:'Ложбина', seed: 'wr01-v1', version: 5, density: .42, forestProfile:'hollow-3',
+  name: 'Hollow of light', choiceName:'Hollow', seed: 'wr01-v1', version: 5, density: .42, forestProfile:'hollow-3',
   fibreGain: 2.12,
   surfaceLook: {ground:'#366773',horizon:'#114b57',skyLight:1.58,moonlight:1.73,fog:.035},
   camera: {mode:'edit',position:{x:-.1024,y:1.8,z:6},target:{x:-.0908,y:2.75,z:-20.0004},fov:56.1111},
@@ -30,11 +30,11 @@ export const wr01Scene = {
     {id:'wr01-light-corridor', polygon:[[-6,5],[5,5],[7,-8],[8,-14],[10,-22],[8,-28],[3,-29],[-1,-23],[-4,-15],[-5,-7]]},
   ],
   regions: [
-    {id:'wr01-amber', name:'Янтарная полоса', color:'#ffb775',
+    {id:'wr01-amber', name:'Amber band', color:'#ffb775',
       strips:river.map(footprint => islandStrip(...footprint)),
       staticSpacing:z => .43 - .17*Math.max(0,Math.min(1,-z/20)),
     },
-    {id:'wr01-pink', name:'Розовый остров', color:'#ef9dac',
+    {id:'wr01-pink', name:'Pink island', color:'#ef9dac',
       strips:[islandStrip(3.66,-2.90,1.98,1.32,.18,3.37)], staticSpacing:() => .30,
     },
   ],

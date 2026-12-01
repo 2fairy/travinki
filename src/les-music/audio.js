@@ -200,9 +200,9 @@ export function createMic(context,onEnded,onStatus=()=>{}) {
     async start(kind='mic',deviceId=''){
       stop();
       const token=revision,devices=navigator.mediaDevices,tab=kind==='tab-audio';
-      const fallback=devices?.getUserMedia?' Попробуйте микрофон.':'';
-      if(tab && !devices?.getDisplayMedia)throw Error('Браузер не передаёт звук вкладки.'+fallback);
-      if(!tab && !devices?.getUserMedia)throw Error('Микрофон недоступен в этом браузере.');
+      const fallback=devices?.getUserMedia?' Try using a microphone.':'';
+      if(tab && !devices?.getDisplayMedia)throw Error('This browser cannot share tab audio.'+fallback);
+      if(!tab && !devices?.getUserMedia)throw Error('This browser does not support microphone input.');
       const audio=context();
       sessionType('auto');
       // Request capture in the click handler, before any asynchronous boundary.
@@ -218,7 +218,7 @@ export function createMic(context,onEnded,onStatus=()=>{}) {
       catch(error){
         if(token===revision && !tab && deviceId && ['OverconstrainedError','NotFoundError'].includes(error.name)){
           preferredDevice='';
-          throw Error('Микрофон недоступен. Нажмите ещё раз для системного входа.');
+          throw Error('Microphone unavailable. Tap again to use the default input.');
         }
         throw error;
       }
@@ -226,7 +226,7 @@ export function createMic(context,onEnded,onStatus=()=>{}) {
       stream=input;ctx=audio;
       try {
         audioTrack=input.getAudioTracks().find(track=>track.readyState==='live');
-        if(!audioTrack)throw Error(tab?'Нет аудиодорожки. Выберите вкладку и включите «Поделиться звуком».'+fallback:'Нет аудиодорожки микрофона.');
+        if(!audioTrack)throw Error(tab?'No audio track. Select a tab and enable audio sharing.'+fallback:'No microphone audio track.');
         for(const track of input.getTracks())track.onended=()=>{if(token===revision){stop();onEnded();}};
         audioTrack.onmute=audioTrack.onunmute=()=>{micZeroSince=null;lastSound=lastInput=-Infinity;refresh();};
         ctx.addEventListener('statechange',refresh);
@@ -250,7 +250,7 @@ export function createMic(context,onEnded,onStatus=()=>{}) {
 
 export function encodeWav(buffer, volume) {
   const channels = buffer.numberOfChannels, block = 2 * channels, bytes = buffer.length * block;
-  if (bytes > 0xffffffff - 36) throw Error('Файл слишком велик для формата WAV.');
+  if (bytes > 0xffffffff - 36) throw Error('The file exceeds the WAV size limit.');
   const header = new ArrayBuffer(44), view = new DataView(header);
   function label(pos, word) {
     for (let i=0; i<word.length; i++) view.setUint8(pos+i,word.charCodeAt(i));

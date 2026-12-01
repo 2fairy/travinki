@@ -1,10 +1,10 @@
 // One primary destination per band. Advancing five places visits every
 // destination in twelve phrases, including with a single sounding band.
 export const destinations=[
-  ['bank','Световая волна'],['ribbon','Линия волокон'],['spark','Искры волокон'],
-  ['crest','Фронт удара'],['width','Ширина волны'],['hue','Цвет волокон'],
-  ['tree','Искры от деревьев'],['sky','Яркость леса'],['tint','Цвет неба'],
-  ['travel','Ход камеры'],['lift','Высота камеры'],['lens','Угол обзора']
+  ['bank','Light wave'],['ribbon','Fibre line'],['spark','Fibre glints'],
+  ['crest','Pulse front'],['width','Wave width'],['hue','Fibre colour'],
+  ['tree','Tree glints'],['sky','Forest brightness'],['tint','Sky colour'],
+  ['travel','Camera travel'],['lift','Camera height'],['lens','Field of view']
 ];
 export function createBandScore(seed=1,startOffset=0,previousField=null){
   const order=destinations.map((_,i)=>i),levels=new Float32Array(12);

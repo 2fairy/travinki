@@ -2,10 +2,10 @@ import {arrangements,defaults,ensembleRoot} from './industrial-score.js';
 import {addInstrumentModes,nextInstrumentSample} from './industrial-voice.js';
 
 const parts={
-  plate:['Пластина','glass'],rod:['Стальной стержень','string'],shell:['Металлический корпус','glass'],
-  bass:['Бас','bass'],kick:['Басовый удар','bass'],grain:['Зерно','rustle'],
-  pin:['Металлический штифт','glass'],bell:['Колокол','glass'],bowl:['Поющая чаша','glass'],
-  flute:['Флейта','string'],pluck:['Щипок','seed'],mallet:['Колотушка','seed']
+  plate:['Plate','glass'],rod:['Steel rod','string'],shell:['Metal shell','glass'],
+  bass:['Bass','bass'],kick:['Bass drum','bass'],grain:['Grain','rustle'],
+  pin:['Metal pin','glass'],bell:['Bell','glass'],bowl:['Singing bowl','glass'],
+  flute:['Flute','string'],pluck:['Pluck','seed'],mallet:['Mallet','seed']
 };
 // The chamber ensembles have their own accompaniment in ensembleBar.
 // Other arrangements share the rhythm and metal sections of scoreBar.
