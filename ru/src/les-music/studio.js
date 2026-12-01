@@ -1,3 +1,4 @@
+import {createClearingRotation} from './clearing-rotation.js';
 import {encodeSettingsFile,decodeSettingsFile} from './settings-file.js';
 import {scenes as cosmicScenes,parts as cosmicParts,readAmbient} from './cosmic-score.js';
 import {showLightCue,patternFamily} from './show-light.js';
@@ -8,7 +9,7 @@ import {createBandScore} from './band-score.js';
 import {createOscilloscope} from './oscilloscope.js?v=audio-transport';
 import {createVision} from './vision.js';
 import {installMenuHints} from './menu-tabs.js';
-import {createMantra} from './mantra.js';
+import {createCubeGame} from './cube-game.js';
 import {createPinchLens} from './camera-route.js';
 import {createRibbonCoverage,advanceRibbon,planRibbonEdit,programShotAtBeat} from './camera-ribbon.js';
 import {bindSceneGestures} from './scene-gestures.js';
@@ -22,7 +23,7 @@ import {createRenderQuality} from './render-quality.js?v=scene-start';
 import {bindFlightInput} from './flight-input.js?v=aim-2';
 import {setupChoices} from './settings-choices.js?v=panel-1';
 import {flightPace,flightPose,blendPose,passageDistance} from './camera.js?v=steady-flight';
-import {prepareForestWorld,dwellSeconds,sceneStarts,sceneStart} from './forest-world.js?v=scene-start';
+import {prepareForestWorld,dwellSeconds,sceneStarts} from './forest-world.js?v=scene-start';
 import {compositionName} from './clearings.js?v=loose-1';
 import {referenceChoices} from '../les-v2/world-reference.js';
 import {createLightOwner} from '../les-v2/light.js';
@@ -158,7 +159,8 @@ let lastMeterTime=-Infinity;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 if(comparison)Object.assign(state,{scene:'WR-01',camera:'flight',solo:false,shuffle:true});
 const requestedScene=new URL(location.href).searchParams.get('scene');
-state.scene=sceneStart(referenceChoices().some(([id])=>id===requestedScene)?requestedScene:state.scene);
+const locations=referenceChoices().map(([id])=>id);
+state.scene=locations.includes(requestedScene)?requestedScene:locations.includes(state.scene)?state.scene:locations[0];
 const requestedView=new URL(location.href).searchParams.get('view');
 if (['auto','walk','sky','flight','fibres','cuts','clearing'].includes(requestedView)) state.camera=requestedView;
 const owner=createLightOwner([]);
@@ -237,12 +239,12 @@ function chooseWinter(allowReturn){
     if(previousCosmic)setCosmic(previousCosmic);
     notice('Предыдущие настройки',1400);return;
   }
-  if(matchesWinterPreset(current)){setCosmic({...state.cosmic,mode:9});syncPresetIndicator();return;}
+  if(matchesWinterPreset(current)){setCosmic({...state.cosmic,mode:9,weights:null,locks:[0,0,0,0]});syncPresetIndicator();return;}
   previousCosmic={...state.cosmic};
   returnSettings=Object.fromEntries(Object.keys(winterPreset).map(key=>[key,current[key]]));
   returnSettings.baseMode=conductor.mode;
   applyWinterControls(winterPreset);
-  setCosmic({...state.cosmic,mode:9});
+  setCosmic({...state.cosmic,mode:9,weights:null,locks:[0,0,0,0]});
   notice(mic.active?'Новогодняя поляна':holidayTitle,1600);
   if(!player.playing && !player.playedSeconds && !mic.active && !micPending && !mantra.active)void startPlayback();
 }
@@ -305,7 +307,7 @@ qualityButton.onclick=()=>{
   qualityButton.setAttribute('aria-label','Переключить качество графики. Сейчас '+(renderQuality.pixels?renderQuality.pixels+' пикселей по длинной стороне':'автоматически'));
 };
 new ResizeObserver(applyGraphicsQuality).observe(stageCanvas);
-const mantra=createMantra({
+const mantra=createCubeGame({
   getSettings:()=>industrial.settings,
   getVolume:monitorVolume,
   onEnter(){
@@ -486,17 +488,14 @@ function reportOutput(message,live=false,closed=false){
   $('td-source-open').classList.toggle('live',live);
   $('connect').textContent=closed?'Подключить':'Отключить';
 }
-const visitedClearings=new Set();
-function nearbyClearing(){
-  const candidates=(program?.scenes??sceneStarts).filter(id=>id!==activeSite.id);
-  if(candidates.every(id=>visitedClearings.has(id))){
-    visitedClearings.clear();visitedClearings.add(activeSite.id);
-  }
-  const distance=id=>{
-    const p=world.sites.get(id).route(0).position;
-    return Math.hypot(p.x-pose.position.x,p.z-pose.position.z);
-  };
-  return candidates.filter(id=>!visitedClearings.has(id)).sort((a,b)=>distance(a)-distance(b))[0];
+const rotationKey='les-camera-clearing-round-v1';
+let previousRound;
+try{previousRound=JSON.parse(sessionStorage.getItem(rotationKey));}catch{}
+const rotation=createClearingRotation(locations,previousRound);
+function saveRound(){try{sessionStorage.setItem(rotationKey,JSON.stringify(rotation.history()));}catch{}}
+function nextLocation(current=activeSite?.id){
+  const id=rotation.next(current);
+  saveRound();return id;
 }
 function currentShot(){
   const auto=program && ['auto','cuts'].includes(state.camera);
@@ -511,7 +510,7 @@ function selectScene(id,restart=false){
   if(!world || !view)return;
   const next=world.sites.get(id);
   if(!next || (next===activeSite && !restart))return;
-  visitedClearings.add(id);
+  rotation.visit(id);saveRound();
   const reconnect=endpoint;output?.close();endpoint=reconnect;
   activeSite=next;project=next.local;registry=next.registry;route=next.route;
   ribbon=next.ribbonCoverage??=createRibbonCoverage(next,world.index,ground,()=>view.camera.aspect);
@@ -600,7 +599,7 @@ function update(now) {
       if(!fixedCamera && !referencePose && !inspectingLight && state.camera==='clearing'){
         if(playing && !document.hidden && state.flightIntensity!=='manual'){
           dwell+=travelTime*pace.visits;
-          if(dwell>=dwellSeconds)selectScene(nearbyClearing());
+          if(dwell>=dwellSeconds)selectScene(nextLocation());
         }
         flightSeconds+=playing?travelTime:0;
         const orchestraClock=player===industrial && !mic.active && !mantra.active;
@@ -613,6 +612,7 @@ function update(now) {
       }else if(!fixedCamera && !referencePose && !inspectingLight){
         if(programAuto && programShotAtBeat(beat,program.shots.length)!==shotIndex%program.shots.length &&
           (!editCue || beat<editCue.end)){
+          if(playing && !document.hidden && state.flightIntensity!=='manual' && dwell>=dwellSeconds)selectScene(nextLocation());
           shotIndex=Math.floor(Math.max(0,beat)/8);phase=0;shotAge=0;editCue=null;cutPending=true;aimNextShot();
         }
         flightSeconds+=travelTime;
@@ -621,7 +621,7 @@ function update(now) {
           // Avoid a second edit just after a new take starts. Explicit short
           // shot limits can still complete at their own pace below.
           if(shotAge>=16 && dwell>=dwellSeconds && !(scored && program && state.camera==='auto') &&
-            (phraseChanged || dwell>=dwellSeconds+4*pace.visits))selectScene(nearbyClearing());
+            (phraseChanged || dwell>=dwellSeconds+4*pace.visits))selectScene(nextLocation());
         }
         let shot=currentShot();
         const rate=state.travelRate/100*(1+.16*(speed-1));
@@ -646,7 +646,7 @@ function update(now) {
         if(cut){
           editCue=null;
           if(playing && !document.hidden && state.flightIntensity!=='manual' && dwell>=dwellSeconds-3*pace.visits){
-            selectScene(nearbyClearing());
+            selectScene(nextLocation());
           }else{
             cutPending=true;phase=0;shotAge=0;shotIndex++;aimNextShot();
           }
@@ -740,7 +740,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-sceneStarts.forEach((id,i)=>$('scene').add(new Option(String(i+1).padStart(2,'0')+' · '+compositionName(id),id)));
+locations.forEach((id,i)=>$('scene').add(new Option(String(i+1).padStart(2,'0')+' · '+compositionName(id),id)));
 $('scene').onchange=()=>{
   selectScene($('scene').value);
 };
@@ -1236,7 +1236,7 @@ function changeProgram(name,initial=false){
   }else if(previous){
     previous={...previous,scene:state.scene,effect:conductor.mode,arrangement:industrial.scoreArrangement};
   }
-  program=chooseProgram(previous,{program:name,scenes:sceneStarts});
+  program=chooseProgram(previous,{program:name,scenes:[nextLocation(activeSite?.id??previous?.scene)]});
   try{sessionStorage.setItem(lastProgramKey,JSON.stringify(program));}catch{}
   if(referenceScore)$('reference-bands').click();
   fixedCamera=false;
@@ -1292,7 +1292,7 @@ let pins=[];
 let restoreFeedbackTimer;
 try{
   const stored=JSON.parse(localStorage.getItem(pinKey)??'[]');
-  if(Array.isArray(stored))pins=stored.filter(p=>arrangements[p?.sound?.arrangement] && modes[p?.light?.mode] && sceneStarts.includes(p.scene));
+  if(Array.isArray(stored))pins=stored.filter(p=>arrangements[p?.sound?.arrangement] && modes[p?.light?.mode] && locations.includes(p.scene));
 }catch{}
 function commitPins(next){
   try{localStorage.setItem(pinKey,JSON.stringify(next));pins=next;renderPins();return true;}
@@ -1398,7 +1398,7 @@ $('settings-upload').onclick=()=>settingsFile.click();
 settingsFile.onchange=async()=>{
   const file=settingsFile.files[0];settingsFile.value='';if(!file)return;
   try{
-    const {show,studio}=decodeSettingsFile(await file.text(),sceneStarts);
+    const {show,studio}=decodeSettingsFile(await file.text(),locations);
     state.accents=studio.accents;state.stripSettings=studio.strips;
     returnSettings=null;
     restoreShow(show,()=>{

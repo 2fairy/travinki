@@ -42,6 +42,36 @@ const patterns=[
   [[2.2,1.5,2],[1.4,2.4,1.5],[1.8,1.55,2.5]]
 ];
 
+// Two four-bar sentences in D major. Each pair is an onset in quarter notes
+// and a semitone offset from the upper D. The last bar lands on the tonic.
+const winterTune=[
+  [[0,2],[.5,4],[1,7],[2,9]], [[0,11],[1.5,9],[2,7]],
+  [[0,6],[.5,7],[1,9],[2,6]], [[0,4],[1,2]],
+  [[0,2],[.5,4],[1,7],[2,12]], [[0,11],[1,9],[2,7]],
+  [[0,4],[.5,6],[1,7],[2,2]], [[0,0]]
+];
+const winterHarmony=[[0,4,7],[7,11,14],[-1,2,6],[-5,1,4],
+  [0,4,7],[7,11,14],[-5,2,7],[0,4,7]];
+function winterPart(note,t,beat,bar,part,s,random){
+  const chord=winterHarmony[bar%8], lock=s.locks?.[part]||0;
+  const phrase=lock?([0,2,4][lock-1]+bar%2):bar%8;
+  if(part===1){
+    const melody=winterTune[phrase];
+    melody.forEach(([at,pitch],i)=>{
+      const gap=(melody[i+1]?.[0]??3)-at;
+      note(t+at*beat,12+pitch,beat*gap*.96,.21*(i===0?1:.86),-.25,'key');
+    });
+  }else if(part===2 && (bar%2===1 || s.density>75)){
+    const grace=lock===3 || (!lock && random()<s.variation/150);
+    if(grace)note(t+2*beat,24+chord[1],beat*.44,.078,.52,'crystal');
+    note(t+2.5*beat,24+chord[2],beat*.9,.093,.43,'crystal');
+  }else if(part===0 && (bar%4===3 || s.density>60 && bar%2===1)){
+    note(t+beat,12+chord[lock?lock-1:1],beat*1.65,.115,-.1,'lead');
+  }else if(part===3 && bar%4===0){
+    note(t+.15*beat,12+chord[lock?lock-1:0],beat*2.7,.07,.27,'choir');
+  }
+}
+
 export function cosmicScore(s){
   const events=[], m=s.mode, length=s.seconds;
   let seed=s.seed+m*7919;
@@ -49,9 +79,16 @@ export function cosmicScore(s){
   function note(t,n,d,g,pan,kind,glide=0){
     if(t<length)events.push({t,hz:440*2**((roots[m]+n-69)/12),d,g,pan,kind,glide,phase:random()});
   }
-  const span=[12,14,11,15,12,17,13,16,14,12][m]/(.75+.004*s.motion);
+  const winterBeat=60/(86+.28*s.motion);
+  const span=m===9?3*winterBeat:[12,14,11,15,12,17,13,16,14,12][m]/(.75+.004*s.motion);
   const chords=[2,3,5,6,8].includes(m)?minor:major;
-  for(let k=0;k*span<length-4;k++){
+  for(let k=0;k*span<(m===9?length:length-4);k++){
+    if(m===9){
+      const chord=winterHarmony[k%8], t=k*span;
+      note(t,chord[0]-12,span*.89,.19,0,'bass');
+      chord.slice(1).forEach((n,j)=>note(t+(j+1)*winterBeat,n,winterBeat*1.5,.071,j?.38:-.38,'choir'));
+      continue;
+    }
     const t=k*span,[bass,...chord]=chords[k%4];
     note(t,bass-12,span*1.18,.24,0,'bass');
     chord.forEach((n,j)=>{
@@ -72,9 +109,10 @@ export function cosmicScore(s){
   const beat=(1.34-.005*s.density)/(.85+.002*s.motion);
   const wander=(s.variation??70)/100;
   const previous=[-1,-1,-1,-1];
-  for(let bar=0,t=1.65;t<length-1;bar++,t+=beat*6){
+  for(let bar=0,t=m===9?.08:1.65;t<length-1;bar++,t+=m===9?span:beat*6){
     for(let j=0;j<parts.length;j++){
       const scene=source(random()), recipe=recipes[scene], part=parts[j];
+      if(m===9 && scene===9){winterPart(note,t,winterBeat,bar,j,s,random);continue;}
       const role=recipe.order.indexOf(j);
       if(role>0 && (bar+role)%4!==0 && random()>.16+s.density*.004+(.16*Number(role===1)))continue;
       let cell=bar%3;

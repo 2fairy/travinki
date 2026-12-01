@@ -123,3 +123,17 @@ dialog.mantra-panel::backdrop{background:transparent}
   .mantra-controls .mantra-tempo{min-width:66px}
   .mantra-tempo svg,.mantra-sections-toggle svg{display:none}
 }
+
+dialog.cube-panel[open]{background:linear-gradient(100deg,#08151bf2,#121a28df 65%,#0b1321ec);color:var(--ink)}
+.cube-panel .mantra-head{display:none}
+.cube-toolbar{position:absolute;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px}
+.cube-toolbar strong{margin-right:auto;font-size:clamp(15px,2vw,22px)}
+.cube-toolbar button,.cube-lanes button{min-height:44px;background:var(--wash);color:var(--ink);border:0;border-radius:12px;padding:0 12px}
+.cube-toolbar .mantra-exit{min-width:44px;font-size:24px}
+.cube-loop[aria-pressed=true]{color:#10251c;background:#a6e5c4}
+.cube-field{position:absolute;inset:20% 3% 18%}
+.cube-field canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.cube-lanes{position:absolute;inset:0 auto 0 0;width:21%;display:grid;grid-template-rows:repeat(4,1fr);align-items:center}
+.cube-lanes button{justify-self:start;max-width:100%;color:var(--lane);font:500 clamp(11px,1.4vw,16px)/1.2 system-ui}
+.cube-help{position:absolute;bottom:max(4%,env(safe-area-inset-bottom));left:5%;right:5%;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:550px){.cube-lanes button{padding:4px;font-size:10px}.cube-toolbar strong{font-size:15px}}
