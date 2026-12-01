@@ -6,6 +6,8 @@ This interactive demo shows one way to plant a clearing with these fibres. Follo
 
 **[Explore the clearing](https://2fairy.github.io/travinki/)**
 
+[Русская демка с генератором космического эмбиента](https://2fairy.github.io/travinki/ru/)
+
 ## Run locally
 
 From the repository root, run `python3 -m http.server 8767` and open [the demo](http://localhost:8767/music.html). Press Play to start the music.
