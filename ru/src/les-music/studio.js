@@ -124,7 +124,7 @@ function syncInspection(){
   const toggle=$('settings-open');
   toggle.setAttribute('aria-expanded',String(open));
   toggle.setAttribute('aria-label',toggle.title=open?'Закрыть настройки':'Настройки студии');
-  setIcon('settings-open',open?'close':'more');
+  setIcon('settings-open',open?'close':'settings');
   dirty=true;
 }
 let displayPose,lastSpatialSync=-Infinity,rollSeconds=0;

@@ -207,7 +207,7 @@ body:has(#camera-panel:popover-open) [popovertarget="camera-panel"],body:has(#li
 }
 @keyframes play-glow{from{background-position:100% 0}to{background-position:0 0}}
 .transport #mute:is(:hover,:focus-visible){color:var(--ink)}
-#mute .mute-mark,#mute[aria-pressed=true] use{display:none}
+#mute .mute-mark,#mute[aria-pressed=true] use:not(.mute-mark){display:none}
 #mute[aria-pressed=true] .mute-mark{display:block}
 .transport #volume-value{min-width:4ch;text-align:center;pointer-events:none}
 .transport #volume[data-muted]{opacity:.55}
