@@ -27,7 +27,7 @@ import {referenceChoices} from '../les-v2/world-reference.js';
 import {createLightOwner} from '../les-v2/light.js';
 import {createScene} from '../les-v2/scene.js?v=holiday';
 import {holidayInks,applyHolidayInks} from './holiday-light.js';
-import {winterPreset,matchesWinterPreset,readSeasonSettings} from './winter-preset.js';
+import {winterPreset,readSeasonSettings} from './winter-preset.js';
 import {createClearingCamera} from './camera-clearing.js';
 import {createNeighbourWave} from './neighbour-wave.js';
 import {createSnowCover} from './snow-cover.js';
@@ -182,13 +182,13 @@ function currentWinterControls(){
   return {...state,...sound,effect};
 }
 function syncPresetIndicator(){
-  const active=Boolean(returnSettings) || (matchesWinterPreset(currentWinterControls()));
+  const active=state.snow;
   const button=$('holiday-mode');
   button.setAttribute('aria-pressed',String(active));
-  button.title=active?'Restore previous settings':'Holiday Waltz';
+  button.title=active?'Turn off winter':'Holiday Waltz';
   const custom=state.melody==='waltz' || state.neighbours || state.camera==='clearing' || state.palette==='holiday';
-  $('show-program').value=active?'winter':custom?'':program?.program??'';
-  $('program-variation').hidden=active || custom || !program;
+  $('show-program').value=active && state.melody==='waltz'?'winter':custom?'':program?.program??'';
+  $('program-variation').hidden=custom || !program;
 }
 function syncSeason(){
   fibreEmissionGain.value=state.snow?2.45:1;
@@ -223,21 +223,20 @@ function applyWinterControls(values){
   }finally{applyingPreset=false;}
   syncPresetIndicator();
 }
-function leaveWinter(){
+function leaveWinter(keepSnow=false){
   const previous=returnSettings;
   returnSettings=null;
-  applyWinterControls(previous??ordinaryControls);
+  applyWinterControls({...(previous??ordinaryControls),snow:keepSnow});
   save();
 }
 function chooseWinter(allowReturn){
   const current=currentWinterControls();
-  if(returnSettings || (matchesWinterPreset(current))){
-    if(allowReturn){
-      leaveWinter();
-      notice('Previous settings',1400);
-    }
+  if(state.snow && allowReturn){
+    if(returnSettings || state.melody==='waltz')leaveWinter();
+    else {state.snow=false;syncSeason();save();}
     return;
   }
+  if(state.snow && state.melody==='waltz')return;
   returnSettings=Object.fromEntries(Object.keys(winterPreset).map(key=>[key,current[key]]));
   returnSettings.baseMode=conductor.mode;
   applyWinterControls(winterPreset);
@@ -245,7 +244,10 @@ function chooseWinter(allowReturn){
   if(!player.playing && !player.playedSeconds && !mic.active && !micPending && !mantra.active)void startPlayback();
 }
 $('holiday-mode').onclick=()=>chooseWinter(true);
-$('snow').onchange=()=>{state.snow=$('snow').checked;syncSeason();};
+$('snow').onchange=()=>{
+  if(!$('snow').checked && returnSettings){leaveWinter();return;}
+  state.snow=$('snow').checked;syncSeason();save();
+};
 $('melody').onchange=()=>{state.melody=$('melody').value;syncSeason();};
 let shotAge=0,shotIndex=0,railPhase=0;
 const frameInterval=1000/30;
@@ -1149,7 +1151,7 @@ const lastProgramKey='les-music-last-program';
 function changeProgram(name,initial=false){
   if(micPending)return;
   if(name==='winter'){chooseWinter(false);return;}
-  if(returnSettings)leaveWinter();
+  if(returnSettings)leaveWinter(state.snow);
   state.melody='score';state.neighbours=false;neighbourWave?.reset();
   let previous=program;
   if(initial){
@@ -1436,7 +1438,7 @@ function resetPresentation(){
   syncSceneControls();
 }
 $('reset-show').onclick=()=>{
-  Object.assign(state,{mapping:'field',palette:'spectrum',color:'#79e5bc',snow:false,neighbours:false});syncSeason();
+  Object.assign(state,{mapping:'field',palette:'spectrum',color:'#79e5bc',neighbours:false});syncSeason();
   for(const id of ['mapping','palette','color'])$(id).value=state[id];
   $('color-row').hidden=true;
   $('nightTone').value=45;$('nightTone').oninput();
