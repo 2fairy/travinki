@@ -4,8 +4,12 @@ Travinki is a fibre-optic light installation for outdoor spaces. Each fibre rise
 
 This interactive demo shows one way to plant a clearing with these fibres. Follow a pulse through the grass, switch on snow to see how the same lights read in winter, or change the music and watch a different pattern emerge.
 
-**[Explore the clearing](https://2fairy.github.io/travinki/)** · [Open on Cloudflare Pages](https://travinki-demo.pages.dev/)
+**[Explore the clearing](https://2fairy.github.io/travinki/)**
 
 ## Run locally
 
 From the repository root, run `python3 -m http.server 8767` and open [the demo](http://localhost:8767/music.html). Press Play to start the music.
+
+## Publishing
+
+Push updates to `main` to publish the demo on GitHub Pages. The former Cloudflare address redirects visitors to the live demo.
