@@ -16,8 +16,8 @@ import { GLTFLoader } from '../../vendor/three/examples/jsm/loaders/GLTFLoader.j
 import { buildLightGroups, chooseLod } from './scene-data.js';
 import { createAsset, MATERIAL_ROLES, R1_FAMILY_IDS, disposeAssetCache } from './assets.js';
 import {REFERENCE_NATURE_IDS} from './reference-nature-assets.js';
-import {addWoodlandDetail} from './woodland-material.js';
-import {makeSurfaceTexture, surfaceTextureStyle} from './reference-materials.js';
+import {addWoodlandDetail} from './woodland-material.js?v=floor2';
+import {makeSurfaceTexture, surfaceTextureStyle} from './reference-materials.js?v=floor2';
 import {snowSurfaceMaterial} from './snow-surfaces.js';
 import { legacyPathRectangles } from './export.js';
 import { terrainHeight } from './world.js';
@@ -100,7 +100,7 @@ export function createScene(canvas,{onPick=()=>{},onPickNature=()=>{},onGround=(
   }
   return surfaceMaps.get(style);
  }
- if(softCrowns)addWoodlandDetail(ground.material,'soil',surfaceMap('woodland'));
+ if(softCrowns)addWoodlandDetail(ground.material,'soil',surfaceMap('forestFloor'));
  let assetGeneration=0,disposed=false;const assetStatus={state:'procedural',pending:0,loaded:0,failed:[]};
  const trunkMat=material('#587585'),leafMat=material('#2f5965'),stoneMat=material('#55717d'),grassMat=material('#51727a');
  leafMat.emissive.set('#133842');leafMat.emissiveIntensity=.27;
@@ -145,7 +145,7 @@ export function createScene(canvas,{onPick=()=>{},onPickNature=()=>{},onGround=(
  if (faceted && !facetedGroundGeometry) facetedGroundGeometry = smoothGroundGeometry.toNonIndexed();
  ground.geometry = faceted ? facetedGroundGeometry : smoothGroundGeometry;
  ground.material.color.set(look?.ground ?? (referenceLook?'#295d68':'#314857'));
- ground.material.map = look ? surfaceMap('soil') : null;
+ ground.material.map = look && !softCrowns ? surfaceMap('soil') : null;
  ground.material.flatShading=faceted;ground.material.needsUpdate=true;const attr=ground.geometry.attributes.position;const colors=ground.geometry.attributes.color;for(let i=0;i<attr.count;i++){const x=attr.getX(i),z=-attr.getY(i);attr.setZ(i,groundY(x,z));const variation=.93+.065*Math.sin(x*.48+z*.17)*Math.cos(z*.27)+.025*Math.sin(x*1.1-z*.4);const broad=variation*(look?.groundShade?.(x,z)??1);colors.setXYZ(i,broad*.98,broad,broad*1.015);}if (faceted) {
    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
    const facetContrast = look?.facetContrast ?? 1;

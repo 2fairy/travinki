@@ -27,7 +27,7 @@ import {prepareForestWorld,dwellSeconds,sceneStarts} from './forest-world.js?v=s
 import {compositionName} from './clearings.js?v=loose-1';
 import {referenceChoices} from '../les-v2/world-reference.js';
 import {createLightOwner} from '../les-v2/light.js';
-import {createScene} from '../les-v2/scene.js?v=holiday';
+import {createScene} from '../les-v2/scene.js?v=floor2';
 import {holidayInks,applyHolidayInks} from './holiday-light.js';
 import {winterPreset,matchesWinterPreset,readSeasonSettings} from './winter-preset.js';
 import {createClearingCamera} from './camera-clearing.js';

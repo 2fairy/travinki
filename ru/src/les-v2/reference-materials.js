@@ -30,9 +30,33 @@ function pattern(u, v, cols, rows, salt) {
   return (point(0,0)*(1-c)+point(1,0)*c)*(1-d)+(point(0,1)*(1-c)+point(1,1)*c)*d;
 }
 
+// Two independent noise fields and a litter mask share one mipmapped tile.
+function forestFloorTexture(){
+  const size=256,data=new Uint8Array(size*size*4);
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const u=x/size,v=y/size,i=(y*size+x)*4;
+    data[i]=255*(.72*pattern(u,v,5,7,419)+.28*pattern(u,v,13,11,811));
+    data[i+1]=255*(.66*pattern(u,v,11,9,1421)+.34*sample(x,y,761));
+    data[i+3]=255;
+  }
+  for(let n=0;n<640;n++){
+    const x=sample(n,0,1241)*size,y=sample(n,1,723)*size;
+    const angle=sample(n,2,1751)*Math.PI*2,dx=Math.cos(angle),dy=Math.sin(angle);
+    const length=2+sample(n,3,677)*5,width=n%6===0?1.7:.65;
+    for(let j=Math.floor(y-length);j<=y+length;j++)for(let k=Math.floor(x-length);k<=x+length;k++){
+      const along=((k-x)*dx+(j-y)*dy)/length,across=(-(k-x)*dy+(j-y)*dx)/width;
+      const ink=Math.max(0,1-along*along-across*across);
+      const i=(((j+size)%size)*size+(k+size)%size)*4+2;
+      data[i]=Math.max(data[i],Math.round(ink*220));
+    }
+  }
+  return {data,size};
+}
+
 // Tileable, deterministic albedo data. Three uses the same mipmapped tile
 // across all instances of a surface rather than sampling per-tree noise.
 export function makeSurfaceTexture(style) {
+  if(style==='forestFloor')return forestFloorTexture();
   if(style==='woodland'){
     const size=128, data=new Uint8Array(size*size*4);
     for(let j=0;j<size;j++)for(let i=0;i<size;i++){

@@ -19,9 +19,22 @@ export function addWoodlandDetail(material, kind, texture) {
     const gaps = kind === 'crown' ? `
       diffuseColor.a *= smoothstep(.25, .53, grain);
       if (diffuseColor.a < .045) discard;` : '';
+    const floorDetail = `
+      vec2 floorUV = woodlandPoint.xz;
+      vec2 terrainPatch = texture2D(woodlandTile, floorUV * .016 + vec2(.37,.13)).rg;
+      vec2 bent = floorUV + (terrainPatch - .5) * 2.8;
+      vec3 a = texture2D(woodlandTile, mat2(.87,.49,-.49,.87) * bent * .42).rgb;
+      vec3 b = texture2D(woodlandTile, mat2(.45,-.89,.89,.45) * floorUV * .68 + vec2(.21,.57)).rgb;
+      float moss = smoothstep(.29,.72,terrainPatch.r*.72 + a.r*.28);
+      float litter = max(a.b * (1.-.72*moss), b.b*(.25+.60*moss));
+      float humus = a.r*.40 + b.g*.35 + terrainPatch.g*.25;
+      float grain = .20 + humus*.48 + moss*.19 + litter*.24;
+      vec3 bed = mix(vec3(1.02,.84,.73),vec3(.86,1.08,.82),moss);
+      bed = mix(bed,vec3(1.22,1.01,.76),litter*.62);
+      diffuseColor.rgb *= bed * (.72 + humus*.52 + litter*.36);`;
     shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       vec3 p = woodlandPoint;
-      float grain = texture2D(woodlandTile, (${coordinates}) * .45).r;
+      ${kind === 'soil' ? floorDetail : `float grain = texture2D(woodlandTile, (${coordinates}) * .45).r;`}
       ${gaps}`);
     if (kind === 'crown') return;
     // A weak cool sky return on exposed faces. Ground vertex colours include
