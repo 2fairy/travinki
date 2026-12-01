@@ -190,7 +190,7 @@ function currentWinterControls(){
   return {...state,...sound,effect};
 }
 function syncPresetIndicator(){
-  const active=state.cosmic.mode===9 && matchesWinterPreset(currentWinterControls());
+  const active=Boolean(returnSettings) || (state.cosmic.mode===9 && matchesWinterPreset(currentWinterControls()));
   const button=$('holiday-mode');
   button.setAttribute('aria-pressed',String(active));
   button.title=active?'Вернуть предыдущие настройки':holidayTitle;
@@ -231,17 +231,24 @@ function applyWinterControls(values){
   }finally{applyingPreset=false;}
   syncPresetIndicator();
 }
-let previousCosmic;
+function leaveWinter(){
+  const previous=returnSettings;
+  returnSettings=null;
+  const {cosmic,...controls}=previous??ordinaryControls;
+  applyWinterControls(controls);
+  setCosmic(cosmic??{...state.cosmic,mode:0});
+}
 function chooseWinter(allowReturn){
   const current=currentWinterControls();
-  if(allowReturn && state.cosmic.mode===9 && matchesWinterPreset(current)){
-    applyWinterControls(returnSettings??ordinaryControls);returnSettings=null;
-    if(previousCosmic)setCosmic(previousCosmic);
-    notice('Предыдущие настройки',1400);return;
+  if(returnSettings || (state.cosmic.mode===9 && matchesWinterPreset(current))){
+    if(allowReturn){
+      leaveWinter();
+      notice('Предыдущие настройки',1400);
+    }
+    return;
   }
-  if(matchesWinterPreset(current)){setCosmic({...state.cosmic,mode:9,weights:null,locks:[0,0,0,0]});syncPresetIndicator();return;}
-  previousCosmic={...state.cosmic};
   returnSettings=Object.fromEntries(Object.keys(winterPreset).map(key=>[key,current[key]]));
+  returnSettings.cosmic=structuredClone(state.cosmic);
   returnSettings.baseMode=conductor.mode;
   applyWinterControls(winterPreset);
   setCosmic({...state.cosmic,mode:9,weights:null,locks:[0,0,0,0]});
@@ -331,8 +338,8 @@ function save() {
   if(comparison || presentation || applyingPreset)return;
   // Loading the studio always starts a regular show. Keep the listener's
   // earlier camera and tempo when saving unrelated edits during the preset.
-  const stored=returnSettings && matchesWinterPreset(currentWinterControls())
-    ? {...state,camera:returnSettings.camera,flightIntensity:returnSettings.flightIntensity,
+  const stored=returnSettings
+    ? {...state,cosmic:returnSettings.cosmic,camera:returnSettings.camera,flightIntensity:returnSettings.flightIntensity,
       travelRate:returnSettings.travelRate,shotSeconds:returnSettings.shotSeconds,
       sound:{...state.sound,...Object.fromEntries(['bpm','seed','characterBars',...soundKeys].map(key=>[key,returnSettings[key]]))}}:state;
   try {saveSettings(stored); $('saved').textContent='Настройки показа обновлены';}
@@ -785,6 +792,7 @@ async function replayMarker(mark){
   const request=playbackRequest;
   await player.unlock();
   if(request!==playbackRequest)return;
+  returnSettings=null;
   if(mark.sound)applySound({...mark.sound,showProgram:mark.program?.program??null});
   player.seek(mark.position);
   program=mark.program??null;
@@ -1228,7 +1236,7 @@ const lastProgramKey='les-music-last-program';
 function changeProgram(name,initial=false){
   if(micPending)return;
   if(name==='winter'){chooseWinter(false);return;}
-  returnSettings=null;
+  if(returnSettings)leaveWinter();
   state.melody='score';state.neighbours=false;neighbourWave?.reset();
   let previous=program;
   if(initial){
@@ -1242,7 +1250,7 @@ function changeProgram(name,initial=false){
   fixedCamera=false;
   $('show-program').value=program.program;
   const resume=!initial && !mic.active;
-  if(resume)setCosmic({...state.cosmic,mode:name?({path:4,dialogue:5,fibres:3,current:7}[program.program]??0):rollInt(0,9),seed:program.seed});
+  if(resume || (initial && state.cosmic.mode===9))setCosmic({...state.cosmic,mode:(name || initial)?({path:4,dialogue:5,fibres:3,current:7}[program.program]??0):rollInt(0,8),seed:program.seed});
   if(!mic.active){
     industrial.cancelScoreAction();
     stopPlayback();industrial.seek(0);
@@ -1344,6 +1352,7 @@ function captureShow(){
     accent:structuredClone(accent()),strips:structuredClone(state.stripSettings[state.scene]??{})};
 }
 function restoreShow(pin,done){
+  returnSettings=null;
   applySound({...pin.sound,showProgram:pin.program??null},()=>{
     const knownProgram=Array.from($('show-program').options).some(option=>option.value===pin.program && option.value);
     program=knownProgram?chooseProgram(null,{program:pin.program,scenes:[pin.scene],

@@ -182,7 +182,7 @@ function currentWinterControls(){
   return {...state,...sound,effect};
 }
 function syncPresetIndicator(){
-  const active=matchesWinterPreset(currentWinterControls());
+  const active=Boolean(returnSettings) || (matchesWinterPreset(currentWinterControls()));
   const button=$('holiday-mode');
   button.setAttribute('aria-pressed',String(active));
   button.title=active?'Restore previous settings':'Holiday Waltz';
@@ -223,13 +223,21 @@ function applyWinterControls(values){
   }finally{applyingPreset=false;}
   syncPresetIndicator();
 }
+function leaveWinter(){
+  const previous=returnSettings;
+  returnSettings=null;
+  applyWinterControls(previous??ordinaryControls);
+  save();
+}
 function chooseWinter(allowReturn){
   const current=currentWinterControls();
-  if(allowReturn && matchesWinterPreset(current)){
-    applyWinterControls(returnSettings??ordinaryControls);returnSettings=null;
-    notice('Previous settings',1400);return;
+  if(returnSettings || (matchesWinterPreset(current))){
+    if(allowReturn){
+      leaveWinter();
+      notice('Previous settings',1400);
+    }
+    return;
   }
-  if(matchesWinterPreset(current))return;
   returnSettings=Object.fromEntries(Object.keys(winterPreset).map(key=>[key,current[key]]));
   returnSettings.baseMode=conductor.mode;
   applyWinterControls(winterPreset);
@@ -319,7 +327,7 @@ function save() {
   if(comparison || presentation || applyingPreset)return;
   // Loading the studio always starts a regular show. Keep the listener's
   // earlier camera and tempo when saving unrelated edits during the preset.
-  const stored=returnSettings && matchesWinterPreset(currentWinterControls())
+  const stored=returnSettings
     ? {...state,camera:returnSettings.camera,flightIntensity:returnSettings.flightIntensity,
       travelRate:returnSettings.travelRate,shotSeconds:returnSettings.shotSeconds,
       sound:{...state.sound,...Object.fromEntries(['bpm','seed','characterBars',...soundKeys].map(key=>[key,returnSettings[key]]))}}:state;
@@ -767,6 +775,7 @@ async function replayMarker(mark){
   const request=playbackRequest;
   await player.unlock();
   if(request!==playbackRequest)return;
+  returnSettings=null;
   if(mark.sound)applySound({...mark.sound,showProgram:mark.program?.program??null});
   player.seek(mark.position);
   program=mark.program??null;
@@ -1140,7 +1149,7 @@ const lastProgramKey='les-music-last-program';
 function changeProgram(name,initial=false){
   if(micPending)return;
   if(name==='winter'){chooseWinter(false);return;}
-  returnSettings=null;
+  if(returnSettings)leaveWinter();
   state.melody='score';state.neighbours=false;neighbourWave?.reset();
   let previous=program;
   if(initial){
@@ -1228,6 +1237,7 @@ function renderPins(){
     open.innerHTML='<svg aria-hidden="true"><use href="#i-bookmark"/></svg>';
     open.append(trackName+' · '+caption);
     open.onclick=()=>{
+      returnSettings=null;
       applySound({...pin.sound,showProgram:pin.program??null},()=>{
         const knownProgram=Array.from($('show-program').options).some(option=>option.value===pin.program && option.value);
         program=knownProgram?chooseProgram(null,{program:pin.program,scenes:[pin.scene],
