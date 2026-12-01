@@ -187,7 +187,6 @@ body:has(#camera-panel:popover-open) [popovertarget="camera-panel"],body:has(#li
   position:relative;flex:none;width:var(--transport-unit);height:var(--transport-unit);padding:0;
   border-radius:50%;background:transparent;color:var(--night-icon)
 }
-.transport #orchestra-random{pointer-events:auto;background:var(--glass)}
 .glyph-small{width:calc(var(--transport-unit)*.42);height:auto;aspect-ratio:1}
 .glyph-standard{width:calc(var(--transport-unit)*.5);height:auto;aspect-ratio:1}
 .glyph-primary{width:calc(var(--transport-unit)*.58);height:auto;aspect-ratio:1}
@@ -316,7 +315,7 @@ body.immersive main{height:100dvh}
   body.ui-idle .scene-edge.prev,body.ui-idle .scene-edge.next{translate:0 -50%}
   .ui-idle .player-console.transport,.ui-idle .stage-control,.ui-idle #notice{translate:0 0}
 }
-body.ui-idle .transport #orchestra-random,body.ui-idle .transport-tools :is(#stage-full,#settings-open){pointer-events:none}
+body.ui-idle .transport-variations,body.ui-idle .transport-tools :is(#stage-full,#settings-open){pointer-events:none}
 
 :is(#mantra-open,#holiday-mode){position:fixed;z-index:3;top:max(3px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--night-icon);background:rgb(22 22 22 / .42);transition:opacity .2s,translate .2s}
 :is(#mantra-open,#holiday-mode) svg{width:22px;height:22px}
@@ -404,22 +403,20 @@ body.immersive :is(.player-console.transport,.stage-control,.scene-edge,#show-su
 #home-variants{margin-top:12px;border-top:1px solid var(--wash);padding-top:8px}
 #settings #pin-experiment{background:var(--wash);font-weight:550}
 
-.transport #orchestra-random{
-  width:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  padding-inline:14px;border-radius:100px;background:#c9e6bc;color:#132019;
-  font-weight:650;letter-spacing:-.015em
-}
 .program-controls{padding-bottom:8px}
 #settings .program-controls .row-action{color:#cae8c2}
 @media(max-width:410px){
   .transport #volume-value{display:none}
-  .transport #orchestra-random{padding-inline:8px}
 }
-@media(max-width:380px){
-  .transport #orchestra-random{flex-direction:column;gap:0;padding-inline:7px;font-size:10px;border-radius:12px}
-  .transport #orchestra-random svg{width:17px}
-}
+
 @media(max-width:345px){
-  .transport #orchestra-random{width:44px;padding-inline:0}
   .transport #volume{width:28px}
+}
+
+.transport-variations{display:flex;align-items:center;background:var(--glass);border-radius:100px;pointer-events:auto}
+.transport-variations button{color:#c9e6bc}
+@media(max-width:600px){
+  .player-console.transport{grid-template-columns:1fr auto;row-gap:5px}
+  .transport-variations{grid-row:1;grid-column:1/-1;justify-self:center}
+  .transport-left,.transport-tools{grid-row:2}
 }

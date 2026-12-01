@@ -1,7 +1,7 @@
 import {defaults, sceneDuration, chapter, names, barDuration, beat} from './industrial-score.js';
 
 const moduleURL=new URL('./industrial-processor.js',import.meta.url);
-const cosmicURL=new URL('./cosmic-processor.js',import.meta.url);
+const cosmicURL=new URL('./cosmic-processor.js?v=variations',import.meta.url);
 const loaded=new WeakMap(), cosmicLoaded=new WeakMap();
 function prepare(ctx,cosmic=false){
   const cache=cosmic?cosmicLoaded:loaded;
@@ -132,13 +132,13 @@ export function createIndustrialPlayer(filePlayer,onChapter,onStrike,onCycle){
       if(!node){phraseStart=Math.floor(elapsed()/barDuration);finishCommit();return;}
       node.port.postMessage({score:sound,revision});
     },
-    update(key,value){
+    update(key,value,transition=false){
       if(key==='cosmic'){
         const elapsedBefore=elapsed();
-        offset=settings.cosmic && settings.cosmic.mode!==value.mode?0:elapsedBefore%value.seconds;
+        offset=!transition && settings.cosmic && settings.cosmic.mode!==value.mode?0:elapsedBefore%value.seconds;
         if(node)clockStart=filePlayer.context().currentTime;
         settings.cosmic=value;
-        node?.port.postMessage({settings:{cosmic:value}});return;
+        node?.port.postMessage({settings:{cosmic:value},transition});return;
       }
       if(key==='bpm'){setTempo(value);holidayAutoTempo=false;return;}
       if(key==='holiday'){

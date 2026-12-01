@@ -17,7 +17,7 @@ import {createStripInspector} from './strip-inspector.js';
 import {placeForestSpeakers,forestMix} from './forest-speakers.js';
 import {createLedPhrases} from './led-orchestra.js';
 import {arrangements,characterAt,characters,soundKeys,barDuration} from './industrial-score.js';
-import {createIndustrialPlayer,exportIndustrial} from './grass-resonance.js?v=holiday';
+import {createIndustrialPlayer,exportIndustrial} from './grass-resonance.js?v=variations';
 import {setupShowLog} from './show-log.js?v=holiday';
 import {createRenderQuality} from './render-quality.js?v=scene-start';
 import {bindFlightInput} from './flight-input.js?v=aim-2';
@@ -181,7 +181,7 @@ let view, world, project, registry, lease, route, pose, output, endpoint;
 let phase=0,flightSeconds=0,speed=1,focusAmount=0,lastFrame=-Infinity,bytes,dirty=true;
 let conductor=createConductor(state.mode,lightRandom(217)),lastFeatures=null;
 let levels=quiet();
-let lightPreview=null,previewField=null;
+let lightPreview=null,previewField=null,lightFade=null,followingLight=null;
 let ground,dwell=0,activeSite,worldRGB,worldProfile;
 const profileWriters=[];
 function currentWinterControls(){
@@ -370,10 +370,9 @@ function syncTransport() {
   }
   $('export').disabled=!player.buffer || mic.active || exporting;
   $('export').title='WAV выбранной сцены с текущей громкостью';
-  $('orchestra-random').disabled=micPending;
-  const rollLabel=mic.active?'Новый визуальный показ':'Рандом';
-  $('orchestra-random').querySelector('.transport-caption').textContent=mic.active?'Рандом · свет и камера':'Рандом';
-  $('orchestra-random').setAttribute('aria-label',rollLabel);$('orchestra-random').title=rollLabel;
+  $('vary-sound').disabled=mic.active || micPending;
+  $('vary-camera').disabled=!activeSite || Boolean(referencePose);
+  $('vary-light').disabled=!activeSite || Boolean(referenceScore);
   $('sources-open').setAttribute('aria-label','Подключения · '+(mic.active?(inputKind==='mic'?'Микрофон':'Вкладка'):'Эмбиент'));
   $('external-sound-hint').hidden=!mic.active;
   $('program-variation').disabled=!program;syncPresetIndicator();
@@ -383,6 +382,11 @@ function syncTransport() {
   $('home-variants').hidden=mic.active;
 }
 function illuminate(dt,active) {
+  if(followingLight && player.playing && !mic.active && !mantra.active && player.playedSeconds>=followingLight.at){
+    const mode=followingLight.mode;
+    followingLight=null;
+    if(!referenceScore)applyVariationLight(mode);
+  }
   if(active) {
     if (!hasSignal) {world.sites.forEach(s=>s.score.reset());hasSignal=true;}
   }
@@ -446,6 +450,13 @@ function illuminate(dt,active) {
     const phase=preview?0:mic.active || mantra.active?waveFeatures.beat+Math.min(1,waveFeatures.age/waveFeatures.interval):player.melodyBeat??player.scoreBeat;
     neighbourWave.apply(worldRGB,worldProfile,waveFeatures,{timeSeconds:performance.now()/1000,amount:state.contourMix/100,phraseBeat:phase%64,
       reducedMotion:reducedMotion.matches,receiveLevels});
+  }
+  if(lightFade){
+    const t=Math.min(1,(performance.now()-lightFade.start)/1800);
+    const mix=t*t*(3-2*t);
+    for(let i=0;i<worldRGB.length;i++)worldRGB[i]=lightFade.rgb[i]*(1-mix)+worldRGB[i]*mix;
+    for(let i=0;i<worldProfile.length;i++)worldProfile[i]=lightFade.profile[i]*(1-mix)+worldProfile[i]*mix;
+    if(t===1)lightFade=null;
   }
   for(const write of profileWriters)write(worldProfile);
   lease.submit(worldRGB);const full=owner.getFrameBytes();view.setFrame(full);snowCover?.frameChanged();
@@ -590,7 +601,7 @@ function update(now) {
       const travelTime=document.hidden?0:dt;
       readInputAndMeters(now,playing,elapsed);
       const previewing=Boolean(lightPreview);
-      if(playing || dirty || previewing)illuminate(elapsed,playing);
+      if(playing || dirty || previewing || lightFade)illuminate(elapsed,playing);
       if(inspectingLight)inspector.draw(bytes,now);
       speed=cameraSpeed(speed,playing?levels.energy:0,state.motion,dt);
       const pace=flightPace(state.flightIntensity);
@@ -1009,9 +1020,10 @@ function paintCosmic(){
   $('cosmic-after').value=s.after;
   $('cosmic-seed').value=s.seed;$('cosmic-seconds').value=s.seconds;
 }
-function setCosmic(source,persist=true){
+function setCosmic(source,persist=true,transition=false){
+  followingLight=null;
   state.cosmic=readAmbient(source);
-  industrial.update('cosmic',state.cosmic);
+  industrial.update('cosmic',state.cosmic,transition);
   paintCosmic();syncPresetIndicator();
   if(persist)save();
 }
@@ -1283,7 +1295,33 @@ function varyLight(){
     mapping:['field','strip','relief'][rollInt(0,2)]});
   syncLightControls();
 }
-$('orchestra-random').onclick=()=>changeProgram();
+const sceneLight=['bloom','voices','tide','banks','fireflies','taps','rings','rings','trail','peaks'];
+function beginLightFade(){
+  if(worldRGB && worldProfile)lightFade={start:performance.now(),rgb:worldRGB.slice(),profile:worldProfile.slice()};
+}
+function applyVariationLight(mode){
+  beginLightFade();
+  state.neighbours=false;neighbourWave?.reset();
+  state.solo=false;state.shuffle=false;
+  selectEffect(mode);
+  $('solo').checked=false;
+}
+$('vary-camera').onclick=()=>{if(activeSite){fixedCamera=false;selectScene(nextLocation());}};
+$('vary-light').onclick=()=>{
+  const choices=Object.keys(modes).filter(id=>id!==conductor.mode);
+  applyVariationLight(choices[rollInt(0,choices.length-1)]);
+};
+$('vary-sound').onclick=()=>{
+  const previous=state.cosmic;
+  const winter=Boolean(returnSettings) || $('holiday-mode').getAttribute('aria-pressed')==='true';
+  const choices=cosmicScenes.map((_,i)=>i).filter(i=>i!==9 && i!==previous.mode);
+  const mode=winter?9:choices[rollInt(0,choices.length-1)];
+  setCosmic({...previous,mode,seed:(previous.seed+rollInt(1,999998)-1)%999999+1},true,true);
+  if(!referenceScore && !winter){
+    if(player.playing)followingLight={mode:sceneLight[mode],at:player.playedSeconds+.85};
+    else applyVariationLight(sceneLight[mode]);
+  }
+};
 $('show-program').onchange=e=>changeProgram(e.target.value);
 $('program-variation').onclick=()=>changeProgram(program?.program??$('show-program').value);
 $('roll-in-panel').onclick=()=>{
@@ -1519,6 +1557,7 @@ function syncEffectChoice(){
 }
 syncEffectChoice();
 function selectEffect(id){
+  followingLight=null;
   conductor.select(id);state.mode=id;syncEffectChoice();
   if(lastFeatures){lastFeatures.mode=id;lastFeatures.gain=1;}
   dirty=true;save();

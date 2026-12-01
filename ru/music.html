@@ -5,7 +5,7 @@
   <title>ЛЕС · Музыкальная студия</title><link rel="icon" href="assets/les-music/favicon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0c1b22">
-  <link rel="stylesheet" href="src/les-music/studio.css?v=holiday">
+  <link rel="stylesheet" href="src/les-music/studio.css?v=variations">
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body class="opening">
@@ -43,7 +43,11 @@
         <button id="sources-open" type="button" popovertarget="audio-sources" aria-label="Подключения" aria-expanded="false" aria-controls="audio-sources" title="Подключения"><svg class="glyph-small" aria-hidden="true"><path d="M9 3v5m6-5v5M7 8h10v4a5 5 0 0 1-10 0zm5 9v4"/></svg></button>
       </div>
     </div>
-    <button id="orchestra-random" type="button" aria-label="Рандом" title="Новая музыка, камера и свет"><svg class="glyph-standard" aria-hidden="true"><use href="#i-shuffle"/></svg><span class="transport-caption">Рандом</span></button>
+    <div class="transport-variations" role="group" aria-label="Вариации показа">
+      <button id="vary-camera" type="button" aria-label="Сменить ракурс и поляну" title="Сменить ракурс и поляну"><svg class="glyph-standard" aria-hidden="true"><use href="#i-camera"/></svg></button>
+      <button id="vary-sound" type="button" aria-label="Сменить музыку" title="Сменить музыку"><svg class="glyph-standard" aria-hidden="true"><use href="#i-note"/></svg></button>
+      <button id="vary-light" type="button" aria-label="Сменить световой рисунок" title="Сменить световой рисунок"><svg class="glyph-standard" aria-hidden="true"><use href="#i-sun"/></svg></button>
+    </div>
     <div class="transport-tools"><button id="settings-open" type="button" popovertarget="settings" aria-label="Настройки студии" title="Настройки студии" aria-controls="settings" aria-expanded="false"><svg class="glyph-primary" aria-hidden="true"><use href="#i-more"/></svg></button>
       <button id="stage-full" type="button" aria-label="На весь экран" title="На весь экран" aria-pressed="false"><svg class="glyph-standard" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
   </section>
@@ -219,5 +223,5 @@ build(str(folder))</pre>
 </dialog>
 
 <script type="module" src="src/les-music/presentation-controls.js"></script>
-<script type="module" src="src/les-music/studio.js?v=winter-toggle" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
+<script type="module" src="src/les-music/studio.js?v=variations" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
 </body></html>

@@ -39,16 +39,17 @@ class CosmicProcessor extends AudioWorkletProcessor{
         if(previous.seed!==this.s.seed)this.noiseState=this.s.seed;
         const changedList=key=>(previous[key]??[]).join()!==(this.s[key]??[]).join();
         if(['mode','seconds','seed','motion','density','variation'].some(k=>previous[k]!==this.s[k])||changedList('weights')||changedList('locks')){
-          this.rebuild(previous.mode!==this.s.mode);
+          this.rebuild(!data.transition && previous.mode!==this.s.mode,data.transition?1.8:.06);
         }
       }
     };
   }
-  rebuild(restart){
+  rebuild(restart,fade=.06){
     if(restart)this.frame=0;
     this.frame%=this.s.seconds*sampleRate;
     this.events=cosmicScore(this.s);this.index=0;
-    for(const n of this.notes)n.release=.06;
+    for(const n of this.notes)if(n.release===null){n.release=fade;n.releaseSpan=fade;}
+    this.fadeStart=fade>.06?this.frame:null;this.fadeSpan=fade;
     const time=this.frame/sampleRate;
     while(this.index<this.events.length && this.events[this.index].t<time){
       const event=this.events[this.index++];
@@ -69,8 +70,9 @@ class CosmicProcessor extends AudioWorkletProcessor{
   add(e,age,notify,index=0){
     const far=e.kind==='cloud'||e.kind==='choir', struck=e.kind==='key'||e.kind==='crystal';
     const group=groupFor[e.kind];
+    const fadeProgress=this.fadeStart===null?1:Math.min(1,(this.frame+index-this.fadeStart)/(sampleRate*this.fadeSpan));
     this.notes.push({...e,age,far,struck,group,send:far?1.45:e.kind==='bass'?.07:struck?.36:.52,
-      table:far?this.table(e):null,phase0:e.phase*size,release:null,entry:age>0?0:1});
+      table:far?this.table(e):null,phase0:e.phase*size,release:null,entry:age>0?0:fadeProgress,entrySpan:this.fadeSpan});
     if(notify&&!this.exporting)this.port.postMessage({strike:true,group,type:lampFor[e.kind],hz:e.hz,level:e.g,
       duration:Math.min(e.d,8),seed:this.s.seed,pan:e.pan,audioTime:currentTime+index/sampleRate});
   }
@@ -130,9 +132,9 @@ class CosmicProcessor extends AudioWorkletProcessor{
           signal+=bright*(.24*wave(2*p)+.12*wave(3*p));
           if(n.far)signal+=bright*(.56*n.table[Math.floor(phase*1.0019+wobble)&mask]+.44*n.table[Math.floor(p)&mask]);
         }
-        n.entry=Math.min(1,n.entry+1/(rate*.06));
+        n.entry=Math.min(1,n.entry+1/(rate*n.entrySpan));
         if(n.release!==null)n.release=Math.max(0,n.release-1/rate);
-        const mono=signal*env*localLevel*n.entry*(n.release===null?1:n.release/.06);
+        const mono=signal*env*localLevel*n.entry*(n.release===null?1:n.release/n.releaseSpan);
         channels[0][i]+=mono*level[0];channels[1][i]+=mono*level[1];
         if(this.quad && channels[3]){channels[2][i]+=mono*level[2];channels[3][i]+=mono*level[3];}
         if(this.stem==='mix'||this.stem==='quad'||this.stem==='room'){
@@ -183,7 +185,7 @@ class CosmicProcessor extends AudioWorkletProcessor{
     this.frame+=count;
     if(this.frame>=span){
       if(this.exporting)return false;
-      this.notes.length=0;this.frame%=span;this.index=0;
+      this.notes.length=0;this.frame%=span;this.index=0;this.fadeStart=null;
       if(this.s.after)this.port.postMessage({cycle:true,mode:this.s.mode,seed:this.s.seed});
     }
     return true;
