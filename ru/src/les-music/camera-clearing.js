@@ -11,6 +11,7 @@ export const clearingTakes=Object.freeze([
   {family:'arc',seconds:8.5},
 ]);
 
+const families=['fibres','arc','walk','sky'];
 const minute=clearingTakes.reduce((sum,take)=>sum+take.seconds,0);
 const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
 const ease=t=>t*t*(3-2*t);
@@ -86,16 +87,18 @@ export function createClearingCamera(site,ribbon,ground){
   }
   return {
     reset(){plans.clear();},
-    at(seconds,rgb,{speed=1,smoothness=.75,reducedMotion=false,shotSeconds=0}={}){
+    at(seconds,rgb,{speed=1,smoothness=.75,reducedMotion=false,shotSeconds=0,familyShift=0}={}){
       const {cycle,index,start,elapsed,take}=resolve(seconds,shotSeconds);
-      const key=`${shotSeconds}:${cycle*clearingTakes.length+index}`;
+      const ordinal=cycle*clearingTakes.length+index;
+      const family=families[(families.indexOf(take.family)+familyShift)%families.length];
+      const key=`${familyShift}:${shotSeconds}:${ordinal}`;
       let plan=plans.get(key);
       if(!plan || (plan.provisional && rgb?.some(value=>value>=12))){
-        const previous=plans.get(`${shotSeconds}:${cycle*clearingTakes.length+index-1}`)?.anchor;
+        const previous=plans.get(`${familyShift}:${shotSeconds}:${ordinal-1}`)?.anchor;
         let selected,shot,anchor,best=-Infinity;
         for(const candidate of rankedGroups(groups,rgb,index,previous)){
           const point={...candidate.anchor,y:ground(candidate.anchor.x,candidate.anchor.z)+.17};
-          const rail=ribbon(take.family,cycle*clearingTakes.length+index,point);
+          const rail=ribbon(family,ordinal,point);
           const gaps=[0,.5,1].map(t=>{
             const target=rail.at(t).target;
             return Math.hypot(target.x-point.x,target.z-point.z);
@@ -115,7 +118,7 @@ export function createClearingCamera(site,ribbon,ground){
       const eased=paced+(ease(paced)-paced)*clamp(smoothness,0,1);
       const progress=reducedMotion ? .5 : eased;
       const pose=plan.shot.at(progress);
-      return {...pose,family:take.family,take:index,group:plan.group,
+      return {...pose,family,take:index,group:plan.group,
         anchor:plan.anchor,progress,seconds:start+elapsed};
     }
   };

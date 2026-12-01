@@ -1,6 +1,6 @@
 import {createClearingRotation} from './clearing-rotation.js';
 import {encodeSettingsFile,decodeSettingsFile} from './settings-file.js';
-import {scenes as cosmicScenes,parts as cosmicParts,readAmbient} from './cosmic-score.js';
+import {scenes as cosmicScenes,parts as cosmicParts,readAmbient,winterBeatSeconds} from './cosmic-score.js?v=waltz3';
 import {showLightCue,patternFamily} from './show-light.js';
 import {chooseProgram} from './show-programs.js';
 import {createProgramStage} from './program-stage.js';
@@ -17,7 +17,7 @@ import {createStripInspector} from './strip-inspector.js';
 import {placeForestSpeakers,forestMix} from './forest-speakers.js';
 import {createLedPhrases} from './led-orchestra.js';
 import {arrangements,characterAt,characters,soundKeys,barDuration} from './industrial-score.js';
-import {createIndustrialPlayer,exportIndustrial} from './grass-resonance.js?v=variations';
+import {createIndustrialPlayer,exportIndustrial} from './grass-resonance.js?v=waltz3';
 import {setupShowLog} from './show-log.js?v=holiday';
 import {createRenderQuality} from './render-quality.js?v=scene-start';
 import {bindFlightInput} from './flight-input.js?v=aim-2';
@@ -30,7 +30,7 @@ import {createLightOwner} from '../les-v2/light.js';
 import {createScene} from '../les-v2/scene.js?v=floor2';
 import {holidayInks,applyHolidayInks} from './holiday-light.js';
 import {winterPreset,matchesWinterPreset,readSeasonSettings} from './winter-preset.js';
-import {createClearingCamera} from './camera-clearing.js';
+import {createClearingCamera} from './camera-clearing.js?v=waltz3';
 import {createNeighbourWave} from './neighbour-wave.js';
 import {createSnowCover} from './snow-cover.js';
 import {configureMusicFibres} from './fibres.js?v=bright-tips-2';
@@ -182,6 +182,7 @@ let phase=0,flightSeconds=0,speed=1,focusAmount=0,lastFrame=-Infinity,bytes,dirt
 let conductor=createConductor(state.mode,lightRandom(217)),lastFeatures=null;
 let levels=quiet();
 let lightPreview=null,previewField=null,lightFade=null,followingLight=null;
+let clearingFamilyShift=0;
 let ground,dwell=0,activeSite,worldRGB,worldProfile;
 const profileWriters=[];
 function currentWinterControls(){
@@ -221,7 +222,7 @@ function applyWinterControls(values){
     for(const [key,value] of Object.entries({bpm,seed,characterBars,depth,pulse,density,space}))industrial.update(key,value);
     $('grass-seed').value=seed;orchestraStartedAt=player.playedSeconds;
     if(referenceScore)$('reference-bands').click();
-    fixedCamera=false;beginReframe();
+    clearingFamilyShift=0;fixedCamera=false;beginReframe();
     if(scene!==state.scene)selectScene(scene);
     clearingCamera?.reset();previousClearingTake=-1;clearingBeatOrigin=player.scoreBeat;
     refreshReceiveLevels();neighbourWave?.reset();
@@ -251,7 +252,7 @@ function chooseWinter(allowReturn){
   returnSettings.cosmic=structuredClone(state.cosmic);
   returnSettings.baseMode=conductor.mode;
   applyWinterControls(winterPreset);
-  setCosmic({...state.cosmic,mode:9,weights:null,locks:[0,0,0,0]});
+  setCosmic({...state.cosmic,mode:9,after:state.cosmic.after===2?1:state.cosmic.after,weights:null,locks:[0,0,0,0]});
   notice(mic.active?'Новогодняя поляна':holidayTitle,1600);
   if(!player.playing && !player.playedSeconds && !mic.active && !micPending && !mantra.active)void startPlayback();
 }
@@ -411,6 +412,8 @@ function illuminate(dt,active) {
     }
     if(!referenceScore && state.mode!==conductor.mode){state.mode=conductor.mode;syncEffectChoice();}
   }
+  const waltzClock=state.cosmic.mode===9 && state.melody==='waltz' && !mic.active && !mantra.active
+    ?Math.max(0,player.position()-.08)/winterBeatSeconds(state.cosmic.motion):null;
   const features=idle?{mode:conductor.mode,gain:1,level:.3,bass:.3,high:.3,clock:1.7,beat:2,age:.26,interval:.6}:lastFeatures;
   let notes=null;
   if(active && player===industrial && !mic.active && !mantra.active){
@@ -423,7 +426,7 @@ function illuminate(dt,active) {
     const authored=program && state.shuffle && !state.solo && !referenceScore && !mic.active && !mantra.active
       && program.effects.includes(features.mode);
     const family=authored?program.program:notes && !state.solo && !referenceScore?patternFamily[features.mode]:null;
-    features.showLight=family?showLightCue(family,player.scoreBeat,features.mode,state.cosmic.seed,
+    features.showLight=family?showLightCue(family,waltzClock??player.scoreBeat,features.mode,state.cosmic.seed,
       reducedMotion.matches,notes,state.cosmic.mode):null;
   }
   latestNotes=notes;
@@ -447,7 +450,7 @@ function illuminate(dt,active) {
   if(state.neighbours && waveFeatures && !referenceScore){
     neighbourWave??=createNeighbourWave(world.registry);
     if(!receiveLevels)refreshReceiveLevels();
-    const phase=preview?0:mic.active || mantra.active?waveFeatures.beat+Math.min(1,waveFeatures.age/waveFeatures.interval):player.melodyBeat??player.scoreBeat;
+    const phase=preview?0:mic.active || mantra.active?waveFeatures.beat+Math.min(1,waveFeatures.age/waveFeatures.interval):waltzClock??player.melodyBeat??player.scoreBeat;
     neighbourWave.apply(worldRGB,worldProfile,waveFeatures,{timeSeconds:performance.now()/1000,amount:state.contourMix/100,phraseBeat:phase%64,
       reducedMotion:reducedMotion.matches,receiveLevels});
   }
@@ -623,7 +626,7 @@ function update(now) {
         const orchestraClock=player===industrial && !mic.active && !mantra.active;
         const seconds=orchestraClock?Math.max(0,player.melodyBeat??(player.scoreBeat-clearingBeatOrigin))*60/64:flightSeconds;
         pose=clearingCamera.at(seconds,bytes,{speed:state.travelRate/100,smoothness:state.smoothness/100,
-          shotSeconds:state.shotSeconds,reducedMotion:reducedMotion.matches});
+          shotSeconds:state.shotSeconds,reducedMotion:reducedMotion.matches,familyShift:clearingFamilyShift});
         if(previousClearingTake!==pose.take){cutPending=true;previousClearingTake=pose.take;}
         if(cutPending)dissolveFrame();
         walking=false;
@@ -1299,27 +1302,40 @@ const sceneLight=['bloom','voices','tide','banks','fireflies','taps','rings','ri
 function beginLightFade(){
   if(worldRGB && worldProfile)lightFade={start:performance.now(),rgb:worldRGB.slice(),profile:worldProfile.slice()};
 }
+const winterLights=['neighbours','rings','fireflies','trail'];
+function winterActive(){return Boolean(returnSettings) || $('holiday-mode').getAttribute('aria-pressed')==='true';}
+function variationEffect(){return state.neighbours?'neighbours':conductor.mode;}
 function applyVariationLight(mode){
-  beginLightFade();
-  state.neighbours=false;neighbourWave?.reset();
+  beginLightFade();lightPreview=null;
+  state.neighbours=mode==='neighbours';neighbourWave?.reset();refreshReceiveLevels();
   state.solo=false;state.shuffle=false;
-  selectEffect(mode);
+  selectEffect(state.neighbours?'taps':mode);
   $('solo').checked=false;
+  if(!player.playing && !mic.active && !mantra.active)$('preview-light').click();
 }
-$('vary-camera').onclick=()=>{if(activeSite){fixedCamera=false;selectScene(nextLocation());}};
+$('vary-camera').onclick=()=>{
+  if(!activeSite || referencePose)return;
+  if(state.camera==='clearing')clearingFamilyShift=(clearingFamilyShift+rollInt(1,3))%4;
+  fixedCamera=false;selectScene(nextLocation());
+};
 $('vary-light').onclick=()=>{
-  const choices=Object.keys(modes).filter(id=>id!==conductor.mode);
+  const choices=(winterActive()?winterLights:Object.keys(modes)).filter(id=>id!==variationEffect());
   applyVariationLight(choices[rollInt(0,choices.length-1)]);
 };
 $('vary-sound').onclick=()=>{
   const previous=state.cosmic;
-  const winter=Boolean(returnSettings) || $('holiday-mode').getAttribute('aria-pressed')==='true';
+  const winter=winterActive();
   const choices=cosmicScenes.map((_,i)=>i).filter(i=>i!==9 && i!==previous.mode);
   const mode=winter?9:choices[rollInt(0,choices.length-1)];
-  setCosmic({...previous,mode,seed:(previous.seed+rollInt(1,999998)-1)%999999+1},true,true);
-  if(!referenceScore && !winter){
-    if(player.playing)followingLight={mode:sceneLight[mode],at:player.playedSeconds+.85};
-    else applyVariationLight(sceneLight[mode]);
+  let seed=(previous.seed+rollInt(1,999998)-1)%999999+1;
+  if(winter && seed%3===previous.seed%3)seed=seed%999999+1;
+  setCosmic({...previous,mode,seed},true,true);
+  if(!referenceScore){
+    const preferred=winter?['trail','neighbours','fireflies'][seed%3]:sceneLight[mode];
+    const alternatives=(winter?winterLights:Object.keys(patternFamily)).filter(id=>id!==preferred);
+    const target=preferred===variationEffect()?alternatives[seed%alternatives.length]:preferred;
+    if(player.playing)followingLight={mode:target,at:player.playedSeconds+.85};
+    else applyVariationLight(target);
   }
 };
 $('show-program').onchange=e=>changeProgram(e.target.value);

@@ -52,25 +52,38 @@ const winterTune=[
 ];
 const winterHarmony=[[0,4,7],[7,11,14],[-1,2,6],[-5,1,4],
   [0,4,7],[7,11,14],[-5,2,7],[0,4,7]];
+// Keep the opening and cadence recognisable across three orchestrations.
+const waltzOnsets=[[0,.75,1.5,2.5],[0,.5,1,2],[0,.5,1.5,2]];
 function winterPart(note,t,beat,bar,part,s,random){
+  const arrangement=s.seed%3;
   const chord=winterHarmony[bar%8], lock=s.locks?.[part]||0;
   const phrase=lock?([0,2,4][lock-1]+bar%2):bar%8;
   if(part===1){
     const melody=winterTune[phrase];
-    melody.forEach(([at,pitch],i)=>{
-      const gap=(melody[i+1]?.[0]??3)-at;
-      note(t+at*beat,12+pitch,beat*gap*.96,.21*(i===0?1:.86),-.25,'key');
+    const onsets=melody.length===4?waltzOnsets[arrangement]:melody.map(pair=>pair[0]);
+    melody.forEach(([,pitch],i)=>{
+      const at=onsets[i],gap=(onsets[i+1]??3)-at;
+      const octave=arrangement===2 && bar%4===1?24:12;
+      note(t+at*beat,octave+pitch,beat*gap*(arrangement===0?.70:.96),.21*(i===0?1:.86),-.25,'key');
     });
+  }else if(part===2 && arrangement===2 && !lock){
+    note(t+.75*beat,24+chord[1],beat*.72,.094,.52,'crystal');
+    note(t+2*beat,24+chord[2],beat*.85,.081,.38,'crystal');
   }else if(part===2 && (bar%2===1 || s.density>75)){
     const grace=lock===3 || (!lock && random()<s.variation/150);
     if(grace)note(t+2*beat,24+chord[1],beat*.44,.078,.52,'crystal');
     note(t+2.5*beat,24+chord[2],beat*.9,.093,.43,'crystal');
+  }else if(part===0 && arrangement===0 && !lock && bar%2===0){
+    note(t+.5*beat,12+chord[1],beat*1.35,.126,-.13,'lead');
+    note(t+2*beat,12+chord[2],beat*.85,.11,-.06,'lead');
   }else if(part===0 && (bar%4===3 || s.density>60 && bar%2===1)){
     note(t+beat,12+chord[lock?lock-1:1],beat*1.65,.115,-.1,'lead');
   }else if(part===3 && bar%4===0){
     note(t+.15*beat,12+chord[lock?lock-1:0],beat*2.7,.07,.27,'choir');
   }
 }
+
+export function winterBeatSeconds(motion){return 60/(86+.28*motion);}
 
 export function cosmicScore(s){
   const events=[], m=s.mode, length=s.seconds;
@@ -79,7 +92,7 @@ export function cosmicScore(s){
   function note(t,n,d,g,pan,kind,glide=0){
     if(t<length)events.push({t,hz:440*2**((roots[m]+n-69)/12),d,g,pan,kind,glide,phase:random()});
   }
-  const winterBeat=60/(86+.28*s.motion);
+  const winterBeat=winterBeatSeconds(s.motion);
   const span=m===9?3*winterBeat:[12,14,11,15,12,17,13,16,14,12][m]/(.75+.004*s.motion);
   const chords=[2,3,5,6,8].includes(m)?minor:major;
   for(let k=0;k*span<(m===9?length:length-4);k++){
