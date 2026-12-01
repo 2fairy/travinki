@@ -2,7 +2,6 @@ import {characters,soundKeys} from './industrial-score.js';
 
 const pulseCharacter=Object.fromEntries(soundKeys.map((key,i)=>[key,characters[1].values[i]]));
 export const winterPreset=Object.freeze({
-  scene:'WR-01', camera:'clearing', flightIntensity:'manual', travelRate:100, shotSeconds:0,
   snow:true, melody:'waltz', palette:'holiday', effect:'neighbours', contourMix:82,
   solo:false, mapping:'field', bpm:64, seed:217, characterBars:0, ...pulseCharacter
 });

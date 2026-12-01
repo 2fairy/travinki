@@ -30,7 +30,7 @@ import {referenceChoices} from '../les-v2/world-reference.js';
 import {createLightOwner} from '../les-v2/light.js';
 import {createScene} from '../les-v2/scene.js?v=floor2';
 import {holidayInks,applyHolidayInks} from './holiday-light.js';
-import {winterPreset,readSeasonSettings} from './winter-preset.js';
+import {winterPreset,readSeasonSettings} from './winter-preset.js?v=season-camera';
 import {createClearingCamera} from './camera-clearing.js?v=waltz3';
 import {createNeighbourWave} from './neighbour-wave.js';
 import {createSnowCover} from './snow-cover.js';
@@ -218,20 +218,14 @@ function syncSeason(){
 function applyWinterControls(values){
   applyingPreset=true;
   try{
-    const {bpm,seed,characterBars,depth,pulse,density,space,effect,baseMode,scene,...visual}=values;
+    const {bpm,seed,characterBars,depth,pulse,density,space,effect,baseMode,...visual}=values;
     Object.assign(state,visual);
     state.neighbours=effect==='neighbours';state.shuffle=effect==='auto';
     state.mode=state.neighbours?'taps':state.shuffle?baseMode??conductor.mode:effect;
     for(const [key,value] of Object.entries({bpm,seed,characterBars,depth,pulse,density,space}))industrial.update(key,value);
     $('grass-seed').value=seed;orchestraStartedAt=player.playedSeconds;
-    if(referenceScore)$('reference-bands').click();
-    clearingFamilyShift=0;fixedCamera=false;beginReframe();
-    if(scene!==state.scene)selectScene(scene);
-    clearingCamera?.reset();previousClearingTake=-1;clearingBeatOrigin=player.scoreBeat;
     refreshReceiveLevels();neighbourWave?.reset();
-    $('camera').value=state.camera;
-    $('travelRate').value=state.travelRate;$('travelRate').oninput();
-    syncSoundMode();syncFlightControl();syncLightControls();
+    syncSoundMode();syncLightControls();
   }finally{applyingPreset=false;}
   syncPresetIndicator();
 }
@@ -630,7 +624,7 @@ function update(now) {
         }
         flightSeconds+=playing?travelTime:0;
         const orchestraClock=player===industrial && !mic.active;
-        const seconds=orchestraClock?Math.max(0,player.melodyBeat??(player.scoreBeat-clearingBeatOrigin))*60/64:flightSeconds;
+        const seconds=orchestraClock?Math.max(0,player.scoreBeat-clearingBeatOrigin)*60/64:flightSeconds;
         pose=clearingCamera.at(seconds,bytes,{speed:state.travelRate/100,smoothness:state.smoothness/100,
           shotSeconds:state.shotSeconds,reducedMotion:reducedMotion.matches,familyShift:clearingFamilyShift});
         if(previousClearingTake!==pose.take){cutPending=true;previousClearingTake=pose.take;}
