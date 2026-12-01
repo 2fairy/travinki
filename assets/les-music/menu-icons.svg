@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="music" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 10h3v5H2zm4-5h3v14H6zm4-3h4v20h-4zm5 4h3v12h-3zm4 3h3v7h-3z"/></symbol>
+  <symbol id="light" viewBox="0 0 24 24"><path fill-rule="evenodd" d="m12 1 2.6 6.8 6.7-2.1-4 6.2 4 6.2-6.7-2.1L12 23l-2.6-7-6.7 2.1 4-6.2-4-6.2 6.7 2.1z"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm15 3 6-4v14l-6-4z"/></symbol>
+  <symbol id="output" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 3h18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-7v2h4v2H6v-2h4v-2H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm6 3v9l7-4.5z"/></symbol>
+  <symbol id="plate" viewBox="0 0 24 24"><path fill-rule="evenodd" d="m1 8 11-6 11 6-11 6zm1 5 2-1 8 4.3 8-4.3 2 1-10 6z"/></symbol>
+  <symbol id="bass" viewBox="0 0 24 24"><path fill-rule="evenodd" d="m2 17 6-13 6 13h-4v4H6v-4zm10-4 5-11 6 14h-4v4h-4v-4z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="m12 1 8 9-8 13-8-13zm0 4-4 5h8z"/></symbol>
+  <symbol id="grain" viewBox="0 0 24 24"><path d="M5 11c-2-4 1-8 3-7 2 1 3 5 2 8zm.8 3 4.2.8-.5 3.1-3.4-.5zM14 14c-1-4 1-8 3-7s3 5 2 8zm.3 3.2 4.2.7-.4 3-3.3-.4z"/></symbol>
+  <symbol id="rod" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 3h20v3H2zm2 4h3v9H4zm5 0h3v15H9zm5 0h3v11h-3zm5 0h2v7h-2z"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 17c3-3 3-5 3-8a6 6 0 0 1 4.5-5.8V2h3v1.2A6 6 0 0 1 18 9c0 3 0 5 3 8v1H3zm6 2h6a3 3 0 0 1-6 0z"/></symbol>
+  <symbol id="bowl" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 10h20a10 10 0 0 1-20 0zm6 11h8v2H8zm3-14 9-6 1.5 2-9 6z"/></symbol>
+  <symbol id="flute" viewBox="0 0 24 24"><path fill-rule="evenodd" d="m2 18 15-15 4 4L6 22H2zm6-1 1.3 1.3 1.7-1.7-1.3-1.3zm4-4 1.3 1.3 1.7-1.7-1.3-1.3z"/></symbol>
+  <symbol stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" id="mallet" viewBox="0 0 24 24"><path d="m4 20 11-11M6 5l13 15"/><circle cx="17" cy="7" r="3"/><circle cx="5" cy="4" r="2"/></symbol>
+  <symbol stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" id="auto" viewBox="0 0 24 24"><path fill="none" d="M3 8h3c4 0 7 9 11 9h4m-3-3 3 3-3 3M3 17h3l3-3m4-4 3-3h5m-3-3 3 3-3 3"/></symbol>
+  <symbol id="cuts" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 3h15v12H2zm5 14h12V8h3v12H7z"/></symbol>
+  <symbol stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path fill="none" d="m5 12 4-4 4-1 3 5 4 1m-7-6-3 8 4 3 1 4m-5-7-2 4-4 3"/></symbol>
+  <symbol id="sky" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 12q11-16 22 0-11 16-22 0zm7 0a4 4 0 1 0 8 0 4 4 0 1 0-8 0z"/></symbol>
+  <symbol id="flight" viewBox="0 0 24 24"><path fill-rule="evenodd" d="m1 10 22-9-8 22-4.5-9 7-7-9 6z"/></symbol>
+  <symbol stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" id="fibres" viewBox="0 0 24 24"><path fill="none" d="M12 21c0-7-3-10-7-13m7 13c0-8 2-13 4-17m-4 17c2-5 5-7 8-9"/><circle cx="4" cy="7" r="1"/><circle cx="16.5" cy="3" r="1"/><circle cx="20.5" cy="11" r="1"/></symbol>
+  <symbol stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" id="base" viewBox="0 0 24 24"><path fill="none" d="M3 7h9m5 0h4M3 17h3m5 0h10"/><circle cx="14.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></symbol>
+</svg>

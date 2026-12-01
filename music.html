@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ЛЕС · Музыкальная студия</title><link rel="icon" href="assets/les-music/favicon.svg" type="image/svg+xml">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0c1b22">
+  <link rel="stylesheet" href="src/les-music/studio.css?v=holiday">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body class="opening">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 4.8c0-.8.8-1.2 1.5-.8l11 7.2c.6.4.6 1.2 0 1.6l-11 7.2c-.7.4-1.5 0-1.5-.8z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 7v3h-2v-3a7 7 0 0 1-6-7z"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 3h7v3H6v4H3zm11 0h7v7h-3V6h-4zM3 14h3v4h4v3H3zm15 0h3v7h-7v-3h4z"/></symbol><symbol id="i-collapse" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 2h3v8H2V7h5zm7 0h3v5h5v3h-8zM2 14h8v8H7v-5H2zm12 0h8v3h-5v5h-3z"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M4 6l2-2 6 6 6-6 2 2-6 6 6 6-2 2-6-6-6 6-2-2 6-6z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M4 7h6l2 2h8v10H4z"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-5-2 2-2a4 4 0 0 1 6 6l-2 2m-2 4-2 2a4 4 0 0 1-6-6l2-2"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c4 0 9 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-2 5-5m4-4c2-2 3-3 5-3h2m-3-3 3 3-3 3"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M4 4.7q0-1 1-.4L16 12 5 19.7q-1 .6-1-.4z M18 4h3v16h-3z"/></symbol><symbol id="i-landscape" viewBox="0 0 24 24"><path d="M3 18l6-9 4 6 3-4 5 7H3z"/></symbol><symbol id="i-tab" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M2 4h20v16H2zm3 4v9h14V8z"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 10h4v4H3zm7 0h4v4h-4zm7 0h4v4h-4z"/></symbol><symbol id="i-cuts" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M2 4h14v11H2z M8 17h10V9h4v12H8z"/></g></symbol><symbol id="i-walk" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="14" cy="4" r="2.5"/><path d="m10 7 4-.5 2.5 5 4 2-1.2 2.2-5-2.4-1.4-2.4-1.3 5 4.2 5-2 1.6-5.2-6 1.2-5-2.2 1.9-1.4 3-2.2-1 1.8-4z"/></g></symbol><symbol id="i-sky" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M12 3 23 12 12 21 1 12z"/><circle cx="12" cy="12" r="3" fill="#343434"/></g></symbol><symbol id="i-flight" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="m2 12 20-9-7 19-4-7 6-7-8 6z"/></g></symbol><symbol id="i-fibres" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M10 21Q9 12 4 7q7 3 8 14zm3 0q0-12 5-18-3 10-3 18zm3 0q3-8 7-10-3 5-5 10zM6 21q-2-7-5-10 5 2 7 10z"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="12" cy="12" r="5"/><path d="M11 1h2v4h-2zm0 18h2v4h-2zM1 11h4v2H1zm18 0h4v2h-4zM4 5l1-1 3 3-1 1zm12 12 1-1 3 3-1 1zM4 19l3-3 1 1-3 3zm12-12 3-3 1 1-3 3z"/></g></symbol><symbol id="i-note" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M8 5 21 2v15c0 4-7 6-7 2 0-2 2-4 5-4V7L10 9v11c-1 4-8 5-8 1 0-2 3-4 6-4z"/></g></symbol><symbol id="i-camera" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M2 6h5l2-3h6l2 3h5v15H2zm10 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></g></symbol><symbol id="i-volume" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M2 9h4l6-5v16l-6-5H2zm13-2q7 5 0 10l-1-2q4-3 0-6zm3-4q12 9 0 18l-1-2q9-7 0-14z"/></g></symbol><symbol id="i-auto" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M2 6h4c3 0 5 4 7 7s3 3 5 3v-3l5 4-5 5v-3c-4 0-6-2-9-7C7 9 6 9 2 9zm0 10c4 0 5-1 7-4l2 2c-2 4-5 5-9 5zm11-8c2-2 3-3 5-3V2l5 4-5 5V8c-1 0-2 1-3 2z"/></g></symbol><symbol id="i-base" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><path d="M3 7h18v3H3zm0 7h18v3H3z"/></g></symbol><symbol id="i-arrow" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M7 3l11 9-11 9-2-3 7-6-7-6z"/></symbol><symbol id="i-fold" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M3 7l9 7 9-7v5l-9 7-9-7z"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></symbol></defs></svg>
+<main>
+  <section class="stage" aria-label="Музыкальная световая сцена">
+    <img class="opening-still" src="assets/les-music/opening-forest.jpg" alt="" fetchpriority="high">
+    <canvas id="forest" tabindex="0" inert title="Осмотреться — стрелки, WASD или перетаскивание" aria-label="Лес с оптоволоконной инсталляцией. Чтобы осмотреться, используйте стрелки, WASD или потяните сцену."></canvas>
+    <button class="scene-edge prev" id="scene-prev" aria-label="Предыдущая поляна"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="scene-edge next" id="scene-next" aria-label="Следующая поляна"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    <button class="row-action" type="button" id="reference-exit" hidden>Выйти из эталона</button>
+    <span id="loading" role="status">Открываем сцену…</span>
+  </section>
+  <button type="button" id="graphics-quality" class="stage-control" title="Переключить разрешение сцены" aria-label="Переключить качество графики. Сейчас автоматически" aria-describedby="graphics-fps"><span id="graphics-mode">Графика · авто</span> <span id="graphics-fps">— FPS</span></button>
+  <button type="button" id="holiday-mode" class="stage-control icon" aria-label="Новогодний режим" aria-pressed="false" title="Включить новогодний режим" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path class="holiday-fir" d="m12 5-5 6h2.5L5 16h3l-2 2h12l-2-2h3l-4.5-5H17z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="holiday-star" d="m12 1 .7 1.4 1.6.2-1.1 1.1.3 1.6-1.5-.8-1.5.8.3-1.6-1.1-1.1 1.6-.2z" fill="currentColor"/></svg></button>
+  <button type="button" id="mantra-open" class="stage-control icon" aria-label="Играть касаниями" aria-haspopup="dialog" title="Играть касаниями"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="7" r="3"/><circle cx="7" cy="17" r="3"/><rect x="14" y="12" width="6" height="8" rx="3"/></svg></button>
+  <button id="show-summary" popovertarget="show-log" title="Открыть журнал показа">
+    <span id="summary-track">Загрузка</span><span hidden id="summary-time">0:00 / —</span>
+    <span id="summary-effect">—</span>
+    <span id="summary-resolution" title="Разрешение 3D-кадра">— × —</span>
+  </button>
+  <section id="show-log" popover aria-labelledby="log-title">
+    <div class="pop-title"><h2 id="log-title">Журнал показа</h2><button class="icon small" popovertarget="show-log" popovertargetaction="hide" aria-label="Закрыть журнал"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <form id="log-seek"><label for="log-time">Начать с</label><input id="log-time" type="text" inputmode="text" placeholder="м:сс" value="0:00" required aria-label="Время текущего трека"><button type="submit">Играть</button></form>
+    <p id="log-message" role="status"></p><ol id="log-events" aria-label="События текущего сеанса"></ol>
+  </section>
+  <section class="player-console transport" aria-label="Проигрыватель">
+    <div class="transport-left">
+      <button id="play-orchestra" type="button" aria-label="Включить оркестр" title="Включить оркестр"><svg class="glyph-primary" aria-hidden="true"><use href="#i-play"/></svg></button>
+      <button id="mute" type="button" aria-label="Выключить звук" aria-pressed="false" title="Выключить звук"><svg class="glyph-small" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-volume"/><path class="mute-mark" d="M2 9h4l6-5v16l-6-5H2z" fill="currentColor" stroke="none"/><path class="mute-mark" d="m16 10 5 5m0-5-5 5"/></svg></button>
+      <label class="sr" for="volume">Громкость</label><input id="volume" type="range" min="0" max="100" step="1" value="70" title="Громкость"><output id="volume-value" for="volume" aria-hidden="true">70%</output>
+
+      <div class="source-trigger">
+        <canvas id="mini-wave" width="56" height="18" aria-hidden="true" hidden></canvas>
+        <button id="sources-open" type="button" popovertarget="audio-sources" aria-label="Подключения" aria-expanded="false" aria-controls="audio-sources" title="Подключения"><svg class="glyph-small" aria-hidden="true"><path d="M9 3v5m6-5v5M7 8h10v4a5 5 0 0 1-10 0zm5 9v4"/></svg></button>
+      </div>
+    </div>
+    <button id="orchestra-random" type="button" aria-label="Рандом" title="Новая музыка, камера и свет"><svg class="glyph-standard" aria-hidden="true"><use href="#i-shuffle"/></svg><span class="transport-caption">Рандом</span></button>
+    <div class="transport-tools"><button id="settings-open" type="button" popovertarget="settings" aria-label="Настройки студии" title="Настройки студии" aria-controls="settings" aria-expanded="false"><svg class="glyph-primary" aria-hidden="true"><use href="#i-more"/></svg></button>
+      <button id="stage-full" type="button" aria-label="На весь экран" title="На весь экран" aria-pressed="false"><svg class="glyph-standard" aria-hidden="true"><use href="#i-expand"/></svg></button></div>
+  </section>
+  <section id="audio-sources" popover aria-labelledby="audio-sources-title">
+    <div class="pop-title"><h2 id="audio-sources-title">Подключения</h2><button class="icon small" type="button" popovertarget="audio-sources" popovertargetaction="hide" aria-label="Закрыть подключения"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <button id="mic" class="row-action" aria-label="Микрофон" title="Микрофон" aria-pressed="false"><svg aria-hidden="true"><use href="#i-mic"/></svg><span>Микрофон</span></button>
+    <label id="mic-device-row" hidden>Вход <select id="mic-device" aria-label="Микрофон для анализа"></select></label>
+    <button id="tab-audio" class="row-action" aria-label="Звук вкладки" title="Звук вкладки" aria-pressed="false"><svg aria-hidden="true"><use href="#i-tab"/></svg><span>Звук вкладки</span></button>
+    <button id="td-source-open" class="row-action" type="button" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-link"/></svg><span>TouchDesigner</span><span id="td-connection"></span></button>
+    <details class="settings-disclosure"><summary>Колонки</summary>
+      <label class="setting"><span>Четыре канала</span><input id="grass-quad" type="checkbox"></label>
+      <button class="row-action" type="button" id="grass-test">Проверить колонки по очереди</button>
+    </details>
+    <meter id="audio-level" aria-label="Уровень звука" min="0" max="1" value="0"></meter>
+    <output id="capture-status" aria-live="polite">Оркестр · пауза</output>
+    <details class="settings-disclosure" id="band-map"><summary>Уровень сигнала и частоты</summary><figure class="source-wave"><figcaption><span>Осциллограмма · 20 мс</span><span id="scope-reading">Вход −∞ дБFS · ×1</span></figcaption><canvas id="source-wave" width="300" height="108" role="img" aria-label="Форма звукового сигнала после обработки, окно 20 миллисекунд" aria-describedby="scope-reading"></canvas></figure><button type="button" class="row-action" id="reference-bands" aria-pressed="false">Эталон · фиксировать карту и ракурс</button><ul id="band-rows"></ul><button type="button" id="shuffle-bands" class="row-action"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Перемешать назначения</button></details>
+  </section>
+  <p id="notice" role="status"></p>
+  <section class="studio-panel show-drawer" id="settings" popover="manual" aria-label="Настройки студии">
+    <header class="settings-header">
+      <button id="settings-back" type="button" aria-label="Назад к пульту" title="Назад к пульту" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <h2 id="settings-title" tabindex="-1">Пульт показа</h2><div id="drawer-close"></div>
+    </header>
+    <div class="settings-sections">
+      <section class="drawer-page" data-page="home" aria-label="Пульт показа">
+      <p id="external-sound-hint" class="setting-hint" hidden>Источник звука подключён извне. Чтобы настроить оркестр, отключите его в «Подключениях».</p>
+        <div class="program-controls">
+          <label class="setting"><span>Режим показа</span><select id="show-program"><option value="" hidden disabled>Свой показ</option><option value="winter">Новогодний вальс</option><option value="path">Тропа</option><option value="dialogue">Перекличка</option><option value="fibres">Волокна</option><option value="current">Течение</option></select></label>
+          <button type="button" class="row-action" id="program-variation"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Ещё вариант этого режима</button>
+        </div>
+        <div id="home-sound">
+          <button type="button" class="settings-link" data-open-page="music">Звук<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <label class="setting"><span>Характер звука</span><select id="sound-character" title="Автомикс меняет характер по тактам. Выберите характер, чтобы закрепить его."><option value="auto">Автомикс</option><option value="0">Воздух</option><option value="1">Пульс</option><option value="2">Масса</option><option value="custom" disabled>Свой</option></select></label>
+          <p class="setting-hint" id="mix-status"><output id="character-current"></output></p>
+          <div class="setting-range">
+            <label for="grass-bpm">Темп музыки</label><output for="grass-bpm" id="grass-bpm-value">56 BPM</output>
+            <input id="grass-bpm" type="range" min="42" max="96" step="1" value="56" title="Темп оркестра в ударах в минуту">
+          </div>
+        </div>
+        <button type="button" class="settings-link" data-open-page="scene">Камера и поляна<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <label class="setting"><span>Ракурс</span><select id="camera" title="Автомонтаж чередует ракурсы. Выбор плана закрепляет способ съёмки."><option value="auto">Автомонтаж</option><option value="cuts" hidden>Быстрый монтаж</option><option value="clearing">Над поляной</option><option value="walk">От первого лица</option><option value="sky">С высоты</option><option value="flight">Вдоль гирлянды</option><option value="fibres">Деталь</option></select></label>
+        <button type="button" class="settings-link" data-open-page="light">Свет<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <label class="setting"><span>Рисунок</span><select id="effect" title="Чередовать рисунки или закрепить один эффект"><option value="auto">Чередовать</option></select></label>
+        <div id="home-variants">
+            <button id="pin-experiment" class="row-action" type="button"><svg aria-hidden="true"><use href="#i-bookmark"/></svg>Сохранить вариант показа</button>
+            <details id="saved-shows" class="settings-disclosure" hidden><summary>Сохранённые варианты · <span id="saved-count"></span></summary><div id="pinned-experiments" role="group" aria-label="Сохранённые варианты"></div></details>
+        </div>
+        <details class="settings-disclosure"><summary>Параметры показа</summary><div class="group-rows">      
+          <label class="setting"><span>Строка состояния</span><input id="summary-toggle" type="checkbox"></label>
+          <button class="row-action" id="reset-show">Сбросить свет и камеру показа</button>
+        </div></details>
+      </section>
+      <section class="drawer-page" data-page="music" aria-label="Настройки звука" hidden>
+      <div id="grass-controls" hidden>
+        <div class="group-rows">
+          <label class="setting"><span>Интервал автомикса</span><select id="character-bars" title="Как часто менять пропорции воздуха, пульса и массы">
+            <option value="2">Каждые 2 такта</option><option value="4" selected>Каждые 4 такта</option><option value="8">Каждые 8 тактов</option><option value="0">Вручную</option>
+          </select></label>
+          <label class="setting"><span>Мелодия</span><select id="melody"><option value="score">Партитура оркестра</option><option value="waltz">Зимний вальс</option></select></label>
+          <label class="setting"><span>Оркестровка</span><select id="orchestra" aria-label="Оркестровка"></select></label>
+          <p id="orchestra-current" class="setting-hint" role="status" hidden></p>
+          <label class="setting"><span>Смена оркестровки</span><select id="orchestra-interval">
+            <option value="30">Каждые 30 с</option><option value="60">Каждую минуту</option><option value="120">Каждые 2 мин</option><option value="0">Вручную</option>
+          </select></label>
+        </div>
+        <h3>Настроить звучание</h3>
+        <div class="group-rows">
+          <div class="setting-range"><label for="grass-depth">Низкий гул</label><output for="grass-depth" id="grass-depth-value">65%</output><input id="grass-depth" type="range" min="0" max="100" value="65"></div>
+          <div class="setting-range"><label for="grass-pulse">Сила ритма</label><output for="grass-pulse" id="grass-pulse-value">80%</output><input id="grass-pulse" type="range" min="0" max="100" value="80"></div>
+          <div class="setting-range"><label for="grass-density">Плотность нот</label><output for="grass-density" id="grass-density-value">55%</output><input id="grass-density" type="range" min="0" max="100" value="55"></div>
+          <div class="setting-range"><label for="grass-space">Уровень эха</label><output for="grass-space" id="grass-space-value">50%</output><input id="grass-space" type="range" min="0" max="100" value="50"></div>
+        </div>
+        <details class="settings-disclosure"><summary>Варианты и партитура</summary>
+          <div class="group-rows">
+            <button id="roll-in-panel" class="row-action" type="button"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Новая вариация фразы</button>
+            <label class="setting"><span>Номер варианта</span><input type="number" id="grass-seed" min="1" max="999999" value="217"></label>
+            <button id="grass-compare" class="row-action" type="button" disabled>Сравнить звук с исходным</button>
+            <div class="console-fader"><label for="playhead">Позиция в партитуре</label><output id="position-time" for="playhead" aria-hidden="true">—</output>
+              <input type="range" id="playhead" min="0" max="0" step="0.1" value="0" disabled>
+            </div>
+            <output id="grass-chapter" aria-label="Текущий эпизод">Поле</output>
+            <button type="button" class="row-action" id="grass-next">Следующая часть музыки</button>
+          </div>
+        </details>
+      </div>
+    <details class="settings-disclosure"><summary>Экспорт WAV</summary><div class="group-rows"><div id="grass-export-options"><label class="setting"><span>Дорожка оркестра</span><select id="grass-stem"><option value="mix">Стереомикс</option><option value="quad">4 канала · прямой звук и отражения</option><option value="drone">Гул</option><option value="metal">Металл</option><option value="mechanics">Механика</option><option value="rhythm">Ритм</option><option value="room">Отражения</option></select></label></div>
+      <button class="row-action" id="export">Скачать WAV оркестра</button></div></details>
+</section><section class="drawer-page" data-page="scene" aria-label="Сцена" hidden>
+      <div class="group-rows">
+        <div class="setting-range"><label for="travelRate">Скорость движения камеры</label><output id="travelRate-value" for="travelRate"></output><input type="range" id="travelRate" aria-describedby="travelRate-help" data-hint="Меняет скорость, с которой камера проходит маршрут." min="50" max="160" step="5" value="100"><span id="travelRate-help" hidden>Меняет скорость, с которой камера проходит маршрут.</span></div>
+        <label class="setting"><span>Длина кадра</span><select id="shot-seconds" title="По музыкальной фразе или с ограничением длительности отдельного плана"><option value="0">По фразе</option><option value="6">До 6 с</option><option value="12">До 12 с</option><option value="18">До 18 с</option></select></label>
+        <label class="setting"><span>Снег</span><input id="snow" type="checkbox"></label>
+        <label class="setting"><span>Поляна</span><select id="scene"></select></label>
+        <label class="setting"><span>Смена поляны</span><select id="flight-levels">
+          <option value="energetic">Через 15 с</option><option value="lively">Через 24 с</option>
+          <option value="calm">Через 60 с</option><option value="manual">Только вручную</option>
+        </select></label>
+        <details class="settings-disclosure"><summary>Настроить движение</summary><div class="group-rows">
+          <div class="setting-range"><label for="smoothness">Плавность камеры</label><output id="smoothness-value" for="smoothness"></output><input type="range" id="smoothness" aria-describedby="smoothness-help" data-hint="Сглаживает перемещение и поворот при переходе к следующему плану." min="0" max="100" step="5" value="75"><span id="smoothness-help" hidden>Сглаживает перемещение и поворот при переходе к следующему плану.</span></div>
+          <div class="setting-range"><label for="motion">Реакция на звук</label><output id="motion-value" for="motion"></output><input id="motion" aria-describedby="motion-help" data-hint="Определяет, насколько сильно движение камеры откликается на музыку." type="range" min="0" max="100"><span id="motion-help" hidden>Определяет, насколько сильно движение камеры откликается на музыку.</span></div>
+          <label class="setting"><span>Поворот камеры на 360°</span><input id="sky-roll" aria-describedby="sky-roll-help" data-hint="Разрешает полный поворот вокруг оси камеры в верхнем плане." type="checkbox"><span id="sky-roll-help" hidden>Разрешает полный поворот вокруг оси камеры в верхнем плане.</span></label>
+        </div></details>
+        </div></section>
+      <section class="drawer-page" data-page="light" aria-label="Свет" hidden><div class="group-rows">
+        <p id="effect-hint" class="setting-hint"></p>
+        <div class="setting-range"><label for="cadence">Смена рисунка света</label><output id="cadence-value" for="cadence"></output><input id="cadence" type="range" min="3" max="30"></div>
+        <details class="settings-disclosure"><summary>Цвет и отклик на звук</summary><div class="group-rows">
+          <label class="setting"><span>Палитра</span><select id="palette"><option value="spectrum">Живой спектр</option><option value="holiday">Новогодняя</option><option value="color">Свой цвет</option></select></label>
+          <label id="color-row" class="setting"><span>Цвет волокон</span><input type="color" id="color"></label>
+          <div class="setting-range"><label for="nightTone">Освещение леса</label><output id="nightTone-value" for="nightTone"></output><input id="nightTone" type="range" min="0" max="100" step="1"></div>
+          <div class="setting-range"><label for="contourMix">Волны от нот</label><output id="contourMix-value" for="contourMix"></output><input id="contourMix" type="range" min="0" max="100" step="1"></div>
+          <label class="setting"><span>Распределение частот</span><select id="mapping"><option value="field">Вдоль поляны</option><option value="relief">По высоте рельефа</option><option value="strip">Вдоль каждой ленты</option></select></label>
+          <label class="setting"><span>Независимые ленты</span><input id="solo" type="checkbox"></label>
+          <div class="setting-range"><label for="light">Чувствительность</label><output id="light-value" for="light"></output><input id="light" type="range" min="0" max="100"></div>
+          <label class="setting"><span>Группа акцента</span><select id="region" aria-label="Световая группа"></select></label>
+          <label class="setting"><span>Цвет акцента</span><input type="color" id="tint"></label>
+          <button class="row-action" id="next-effect">Вариация света</button>
+          <button type="button" class="row-action" id="preview-light">Пробный удар</button>
+        </div></details>
+        <details class="settings-disclosure" id="group-inspection"><summary>Осмотреть группы лент</summary><div class="group-rows">
+          <div id="led-groups"></div>
+          <section id="led-detail" hidden><button id="groups-back" class="row-action" type="button">‹ Все группы</button><h3></h3><div class="selected-rows"></div><p class="setting-hint">Потяните лес, чтобы облететь группу.<span class="touch-guide"> Разведите пальцы, чтобы приблизиться.</span></p><label class="setting"><span>Эффект группы</span><select id="group-mode"><option value="">Как у поляны</option></select></label><div class="setting-range"><label for="group-level">Яркость группы</label><output id="group-percent" for="group-level"></output><input type="range" min="0" max="100" id="group-level" value="100"></div></section>
+        </div></details>
+
+      </div>
+    </section></div><span id="saved" class="sr" role="status"></span></section>
+</main>
+<dialog id="td-dialog" aria-labelledby="td-title"><form method="dialog"><h2 id="td-title">TouchDesigner</h2><button aria-label="Закрыть">×</button></form>
+  <p>Студия передаёт RGB каждого адреса, бас, уровень звука и положение камеры по WebSocket.</p>
+  <p>Скачайте и распакуйте <a href="touchdesigner.zip" download>файлы для TouchDesigner</a>. В Textport пустого проекта укажите путь к распакованной папке и выполните:</p>
+  <pre>from pathlib import Path
+folder = Path("путь/к/папке")
+exec((folder / "build_project.py").read_text(encoding="utf-8"))
+build(str(folder))</pre>
+  <label for="endpoint">Адрес Web Server DAT</label><input id="endpoint" value="ws://127.0.0.1:9980" type="url">
+  <p id="td-state" role="status">Отключено</p><button id="connect">Подключить</button>
+  <p>Последний подтверждённый кадр доступен в Textport через <code>op('/project1/les_td_webserver').fetch('les_music')</code>.</p>
+</dialog>
+
+<script type="module" src="src/les-music/presentation-controls.js"></script>
+<script type="module" src="src/les-music/studio.js?v=holiday" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
+</body></html>

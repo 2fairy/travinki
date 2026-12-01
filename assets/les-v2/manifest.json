@@ -1,0 +1,6239 @@
+{
+  "schemaVersion": 1,
+  "format": "glb",
+  "coordinateSystem": "metres-y-up",
+  "status": "procedural-draft",
+  "count": 168,
+  "entries": [
+    {
+      "familyId": "T01",
+      "variant": 0,
+      "lod": 0,
+      "file": "T01-v0-l0.glb",
+      "sha256": "dea6d84f2a8ae08e728f42a55dd10a57871ec3319db7403c97f09428e8f08643",
+      "bytes": 43088,
+      "triangleCount": 376,
+      "bounds": {
+        "min": {
+          "x": -3.113,
+          "y": 0,
+          "z": -2.655
+        },
+        "max": {
+          "x": 3.999,
+          "y": 9.029,
+          "z": 2.561
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:6:-3.113,3.999,9.029"
+      }
+    },
+    {
+      "familyId": "T01",
+      "variant": 0,
+      "lod": 1,
+      "file": "T01-v0-l1.glb",
+      "sha256": "d1d46c2f80f1def241f1468fa737bd042b119141d737c458f26c11147a848925",
+      "bytes": 30344,
+      "triangleCount": 258,
+      "bounds": {
+        "min": {
+          "x": -3.113,
+          "y": 0,
+          "z": -2.655
+        },
+        "max": {
+          "x": 3.999,
+          "y": 9.029,
+          "z": 2.561
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:6:-3.113,3.999,9.029"
+      }
+    },
+    {
+      "familyId": "T01",
+      "variant": 0,
+      "lod": 2,
+      "file": "T01-v0-l2.glb",
+      "sha256": "22c00b0a30b14a4937611f55ae175fc6b2031ecc96d51edac8202b42e300ff9d",
+      "bytes": 19328,
+      "triangleCount": 156,
+      "bounds": {
+        "min": {
+          "x": -3.113,
+          "y": 0,
+          "z": -2.655
+        },
+        "max": {
+          "x": 3.999,
+          "y": 9.02,
+          "z": 2.561
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:6:-3.113,3.999,9.02"
+      }
+    },
+    {
+      "familyId": "T01",
+      "variant": 1,
+      "lod": 0,
+      "file": "T01-v1-l0.glb",
+      "sha256": "48193a2be061f23a0159231fd97d6a24747f40a8a4688219a560870d88abe2d2",
+      "bytes": 37904,
+      "triangleCount": 328,
+      "bounds": {
+        "min": {
+          "x": -2.538,
+          "y": 0,
+          "z": -1.4
+        },
+        "max": {
+          "x": 1.65,
+          "y": 5.816,
+          "z": 1.795
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.745,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:5:-2.538,1.65,5.816"
+      }
+    },
+    {
+      "familyId": "T01",
+      "variant": 1,
+      "lod": 1,
+      "file": "T01-v1-l1.glb",
+      "sha256": "4988376d675963d3b0120296ec3622b29ed3026e3a6da583aefb0b61d9e19585",
+      "bytes": 27104,
+      "triangleCount": 228,
+      "bounds": {
+        "min": {
+          "x": -2.538,
+          "y": 0,
+          "z": -1.4
+        },
+        "max": {
+          "x": 1.65,
+          "y": 5.816,
+          "z": 1.795
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.745,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:5:-2.538,1.65,5.816"
+      }
+    },
+    {
+      "familyId": "T01",
+      "variant": 1,
+      "lod": 2,
+      "file": "T01-v1-l2.glb",
+      "sha256": "fed6dc31feeaefe6cd3681f5e046be6aae68d890542e4455780df9a2645fee4f",
+      "bytes": 17596,
+      "triangleCount": 140,
+      "bounds": {
+        "min": {
+          "x": -2.538,
+          "y": 0,
+          "z": -1.4
+        },
+        "max": {
+          "x": 1.65,
+          "y": 5.81,
+          "z": 1.795
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.743,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:5:-2.538,1.65,5.81"
+      }
+    },
+    {
+      "familyId": "T01",
+      "variant": 2,
+      "lod": 0,
+      "file": "T01-v2-l0.glb",
+      "sha256": "f44b5cd4cccb4eb3fc517d67439895819bc2fc86ca09b30564f505e6f54c32b3",
+      "bytes": 58640,
+      "triangleCount": 520,
+      "bounds": {
+        "min": {
+          "x": -4.04,
+          "y": 0,
+          "z": -3.115
+        },
+        "max": {
+          "x": 5.226,
+          "y": 11.863,
+          "z": 3.005
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:8:-4.04,5.226,11.863"
+      }
+    },
+    {
+      "familyId": "T01",
+      "variant": 2,
+      "lod": 1,
+      "file": "T01-v2-l1.glb",
+      "sha256": "c706627ddae1859490f72f968935ca4699736b85fc3ee990eb6764ee573cfd9b",
+      "bytes": 41360,
+      "triangleCount": 360,
+      "bounds": {
+        "min": {
+          "x": -4.04,
+          "y": 0,
+          "z": -3.115
+        },
+        "max": {
+          "x": 5.226,
+          "y": 11.863,
+          "z": 3.005
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:8:-4.04,5.226,11.863"
+      }
+    },
+    {
+      "familyId": "T01",
+      "variant": 2,
+      "lod": 2,
+      "file": "T01-v2-l2.glb",
+      "sha256": "5fbcd0ae2735d097f20d2f4388c84023708fb9e982114c059b1558429c88c865",
+      "bytes": 26236,
+      "triangleCount": 220,
+      "bounds": {
+        "min": {
+          "x": -4.04,
+          "y": 0,
+          "z": -3.115
+        },
+        "max": {
+          "x": 5.226,
+          "y": 11.85,
+          "z": 3.005
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-5",
+        "signature": "T01:8:-4.04,5.226,11.85"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 0,
+      "lod": 0,
+      "file": "T02-v0-l0.glb",
+      "sha256": "47a99c3a65d7a0e4989ff850612a6492379252f505bb4aae80b7ffe40d245e76",
+      "bytes": 21076,
+      "triangleCount": 172,
+      "bounds": {
+        "min": {
+          "x": -1.958,
+          "y": -0.003,
+          "z": -1.998
+        },
+        "max": {
+          "x": 2.27,
+          "y": 9.3,
+          "z": 1.823
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:5:-1.958,2.27,9.3"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 0,
+      "lod": 1,
+      "file": "T02-v0-l1.glb",
+      "sha256": "194b7edb90c9b621721d6ccf1a31512cbce6681ec03311f9abca6d0c5e020164",
+      "bytes": 18916,
+      "triangleCount": 152,
+      "bounds": {
+        "min": {
+          "x": -1.958,
+          "y": -0.003,
+          "z": -1.998
+        },
+        "max": {
+          "x": 2.27,
+          "y": 9.3,
+          "z": 1.823
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:5:-1.958,2.27,9.3"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 0,
+      "lod": 2,
+      "file": "T02-v0-l2.glb",
+      "sha256": "8f1ebb2e0739795bd340b3705c9c8885a8c08a4963b20f021291f665a20ff9fa",
+      "bytes": 10920,
+      "triangleCount": 78,
+      "bounds": {
+        "min": {
+          "x": -1.958,
+          "y": -0.003,
+          "z": -1.998
+        },
+        "max": {
+          "x": 2.27,
+          "y": 9.3,
+          "z": 1.823
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:5:-1.958,2.27,9.3"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 1,
+      "lod": 0,
+      "file": "T02-v1-l0.glb",
+      "sha256": "9e290cab9ecc0c892f7987dc1cf2f46550fe6b70f3077a86c1094a6020dd53c2",
+      "bytes": 18052,
+      "triangleCount": 144,
+      "bounds": {
+        "min": {
+          "x": -1.294,
+          "y": -0.003,
+          "z": -1.35
+        },
+        "max": {
+          "x": 1.581,
+          "y": 5.94,
+          "z": 1.262
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.782,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:4:-1.294,1.581,5.94"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 1,
+      "lod": 1,
+      "file": "T02-v1-l1.glb",
+      "sha256": "2869711c12bdd5624f92e26b199209e1e82b7ab9db1cfe88c4b219f837ea39a2",
+      "bytes": 15892,
+      "triangleCount": 124,
+      "bounds": {
+        "min": {
+          "x": -1.294,
+          "y": -0.002,
+          "z": -1.35
+        },
+        "max": {
+          "x": 1.581,
+          "y": 5.94,
+          "z": 1.262
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.782,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:4:-1.294,1.581,5.94"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 1,
+      "lod": 2,
+      "file": "T02-v1-l2.glb",
+      "sha256": "f6e833cac87bb50a7af1ed6b7fb85f3298d85b3d56c39e7231ad2305a30cbb40",
+      "bytes": 9404,
+      "triangleCount": 64,
+      "bounds": {
+        "min": {
+          "x": -1.294,
+          "y": -0.003,
+          "z": -1.35
+        },
+        "max": {
+          "x": 1.581,
+          "y": 5.94,
+          "z": 1.262
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.782,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:4:-1.294,1.581,5.94"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 2,
+      "lod": 0,
+      "file": "T02-v2-l0.glb",
+      "sha256": "d191679d7cdaa5923153084daf661dc776bf7f550311855279b735194173c57b",
+      "bytes": 24104,
+      "triangleCount": 200,
+      "bounds": {
+        "min": {
+          "x": -2.682,
+          "y": -0.004,
+          "z": -2.466
+        },
+        "max": {
+          "x": 2.863,
+          "y": 12.21,
+          "z": 2.564
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:6:-2.682,2.863,12.21"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 2,
+      "lod": 1,
+      "file": "T02-v2-l1.glb",
+      "sha256": "3dc1749f745bcd55c1f96411cd6327634e7ec264613adeb4c478431c2220c62a",
+      "bytes": 21940,
+      "triangleCount": 180,
+      "bounds": {
+        "min": {
+          "x": -2.682,
+          "y": -0.003,
+          "z": -2.466
+        },
+        "max": {
+          "x": 2.863,
+          "y": 12.21,
+          "z": 2.564
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:6:-2.682,2.863,12.21"
+      }
+    },
+    {
+      "familyId": "T02",
+      "variant": 2,
+      "lod": 2,
+      "file": "T02-v2-l2.glb",
+      "sha256": "9986936492926bfb2c7f71ae7fef50b51c06d6fc9799d698044b519f3b0904e8",
+      "bytes": 12428,
+      "triangleCount": 92,
+      "bounds": {
+        "min": {
+          "x": -2.682,
+          "y": -0.004,
+          "z": -2.466
+        },
+        "max": {
+          "x": 2.863,
+          "y": 12.21,
+          "z": 2.564
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T02:6:-2.682,2.863,12.21"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 0,
+      "lod": 0,
+      "file": "T03-v0-l0.glb",
+      "sha256": "785d36fc60c93c10b43be33ce164c6c4ee465df647c27a35f0f97923ece67320",
+      "bytes": 59332,
+      "triangleCount": 516,
+      "bounds": {
+        "min": {
+          "x": -2.851,
+          "y": -0.004,
+          "z": -1.745
+        },
+        "max": {
+          "x": 3.109,
+          "y": 8.838,
+          "z": 2.121
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight",
+        "bark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:9:-2.851,3.109,8.838"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 0,
+      "lod": 1,
+      "file": "T03-v0-l1.glb",
+      "sha256": "bfc67f86ec9473f9bbe1b952be09891f15405c22842fd73d1f16f49be3be78ee",
+      "bytes": 42916,
+      "triangleCount": 364,
+      "bounds": {
+        "min": {
+          "x": -2.851,
+          "y": -0.004,
+          "z": -1.745
+        },
+        "max": {
+          "x": 3.109,
+          "y": 8.838,
+          "z": 2.121
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight",
+        "bark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:9:-2.851,3.109,8.838"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 0,
+      "lod": 2,
+      "file": "T03-v0-l2.glb",
+      "sha256": "0e75c9f201f14556e03c9b1ca1e5959efddad0cafd5a69b0ad4bf4490b0e8b01",
+      "bytes": 24536,
+      "triangleCount": 204,
+      "bounds": {
+        "min": {
+          "x": -2.851,
+          "y": -0.004,
+          "z": -1.745
+        },
+        "max": {
+          "x": 3.109,
+          "y": 8.83,
+          "z": 2.121
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:8:-2.851,3.109,8.83"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 1,
+      "lod": 0,
+      "file": "T03-v1-l0.glb",
+      "sha256": "27d336f1bb1cbfec8e88a7318423288dce44eb91a6a96d0f86896bcd1cd8ddfb",
+      "bytes": 40752,
+      "triangleCount": 344,
+      "bounds": {
+        "min": {
+          "x": -2.135,
+          "y": -0.003,
+          "z": -1.362
+        },
+        "max": {
+          "x": 1.961,
+          "y": 5.836,
+          "z": 1.509
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight",
+        "bark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.751,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:6:-2.135,1.961,5.836"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 1,
+      "lod": 1,
+      "file": "T03-v1-l1.glb",
+      "sha256": "09585553a97dcaf4301c9bab9b254091df78ae2e3d20a129248c91d44abe0070",
+      "bytes": 29944,
+      "triangleCount": 244,
+      "bounds": {
+        "min": {
+          "x": -2.135,
+          "y": -0.003,
+          "z": -1.362
+        },
+        "max": {
+          "x": 1.961,
+          "y": 5.836,
+          "z": 1.509
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight",
+        "bark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.751,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:6:-2.135,1.961,5.836"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 1,
+      "lod": 2,
+      "file": "T03-v1-l2.glb",
+      "sha256": "04c04ad6779c3126b11b3b0acd08c6a01126a47393868039c4597e1c3f4bee53",
+      "bytes": 17620,
+      "triangleCount": 140,
+      "bounds": {
+        "min": {
+          "x": -2.135,
+          "y": -0.003,
+          "z": -1.362
+        },
+        "max": {
+          "x": 1.961,
+          "y": 5.83,
+          "z": 1.509
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.749,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:5:-2.135,1.961,5.83"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 2,
+      "lod": 0,
+      "file": "T03-v2-l0.glb",
+      "sha256": "02e1e281cf5c42e599b613bcee37832c2b2d3a69955cc1650242b0fc12bea54b",
+      "bytes": 78356,
+      "triangleCount": 692,
+      "bounds": {
+        "min": {
+          "x": -3.846,
+          "y": -0.008,
+          "z": -2.521
+        },
+        "max": {
+          "x": 4.311,
+          "y": 11.762,
+          "z": 2.238
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight",
+        "bark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:11:-3.846,4.311,11.762"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 2,
+      "lod": 1,
+      "file": "T03-v2-l1.glb",
+      "sha256": "6c88b17fcd01c7877df3a236318d9b497e9e9202121fab8c157e5c0298fa272d",
+      "bytes": 56744,
+      "triangleCount": 492,
+      "bounds": {
+        "min": {
+          "x": -3.846,
+          "y": -0.008,
+          "z": -2.521
+        },
+        "max": {
+          "x": 4.311,
+          "y": 11.762,
+          "z": 2.238
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight",
+        "bark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:11:-3.846,4.311,11.762"
+      }
+    },
+    {
+      "familyId": "T03",
+      "variant": 2,
+      "lod": 2,
+      "file": "T03-v2-l2.glb",
+      "sha256": "78a6721e43d5cd58cb3836b5fb086b3f3bf96459eb49985ffc87b5f93a3efe22",
+      "bytes": 32728,
+      "triangleCount": 280,
+      "bounds": {
+        "min": {
+          "x": -3.846,
+          "y": -0.008,
+          "z": -2.521
+        },
+        "max": {
+          "x": 4.311,
+          "y": 11.75,
+          "z": 2.238
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliageLight"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-4",
+        "signature": "T03:10:-3.846,4.311,11.75"
+      }
+    },
+    {
+      "familyId": "T04",
+      "variant": 0,
+      "lod": 0,
+      "file": "T04-v0-l0.glb",
+      "sha256": "961d230c99eb0437c202baf7955bd338210e83b32bfb226e0c978cde9c3be1f3",
+      "bytes": 96624,
+      "triangleCount": 872,
+      "bounds": {
+        "min": {
+          "x": -2.974,
+          "y": 0,
+          "z": -2.7
+        },
+        "max": {
+          "x": 3.375,
+          "y": 10.1,
+          "z": 2.388
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T04:9:-2.974,3.375,10.1"
+      }
+    },
+    {
+      "familyId": "T04",
+      "variant": 0,
+      "lod": 1,
+      "file": "T04-v0-l1.glb",
+      "sha256": "092c13b8bd4c8063aeda3fd67c3affc7a7e4b9b46e39d749e56aed3e7ada01f6",
+      "bytes": 56464,
+      "triangleCount": 500,
+      "bounds": {
+        "min": {
+          "x": -2.974,
+          "y": 0,
+          "z": -2.675
+        },
+        "max": {
+          "x": 3.253,
+          "y": 10.1,
+          "z": 2.364
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T04:9:-2.974,3.253,10.1"
+      }
+    },
+    {
+      "familyId": "T04",
+      "variant": 0,
+      "lod": 2,
+      "file": "T04-v0-l2.glb",
+      "sha256": "18ddbd24d8e4d5b379982155fed6df651342ee922f1698098e635f8889113567",
+      "bytes": 16700,
+      "triangleCount": 132,
+      "bounds": {
+        "min": {
+          "x": -2.974,
+          "y": 0,
+          "z": -1.403
+        },
+        "max": {
+          "x": 3.375,
+          "y": 10.1,
+          "z": 2.171
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T04:5:-2.974,3.375,10.1"
+      }
+    },
+    {
+      "familyId": "T05",
+      "variant": 0,
+      "lod": 0,
+      "file": "T05-v0-l0.glb",
+      "sha256": "c52f00f68604e0cd64efe080f102e2cb6bc6dcc1a53b5590c643e7aba356bd79",
+      "bytes": 141580,
+      "triangleCount": 1288,
+      "bounds": {
+        "min": {
+          "x": -2.4,
+          "y": 0,
+          "z": -1.732
+        },
+        "max": {
+          "x": 2.4,
+          "y": 8.2,
+          "z": 1.732
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T05:13:-2.4,2.4,8.2"
+      }
+    },
+    {
+      "familyId": "T05",
+      "variant": 0,
+      "lod": 1,
+      "file": "T05-v0-l1.glb",
+      "sha256": "246e26875b8f0ca9436ed8a436fd5c7f8edbcb9093925d01992c22736735190d",
+      "bytes": 81956,
+      "triangleCount": 736,
+      "bounds": {
+        "min": {
+          "x": -2.4,
+          "y": 0,
+          "z": -1.725
+        },
+        "max": {
+          "x": 2.358,
+          "y": 8.2,
+          "z": 1.725
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T05:13:-2.4,2.358,8.2"
+      }
+    },
+    {
+      "familyId": "T05",
+      "variant": 0,
+      "lod": 2,
+      "file": "T05-v0-l2.glb",
+      "sha256": "31b58f45fa4654d25a0d139bdcf7a3bfa63438fb94042ede75c34853ec80b5cf",
+      "bytes": 22760,
+      "triangleCount": 188,
+      "bounds": {
+        "min": {
+          "x": -1.55,
+          "y": 0,
+          "z": -0.45
+        },
+        "max": {
+          "x": 2.4,
+          "y": 8.2,
+          "z": 1.663
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageDark"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T05:7:-1.55,2.4,8.2"
+      }
+    },
+    {
+      "familyId": "T06",
+      "variant": 0,
+      "lod": 0,
+      "file": "T06-v0-l0.glb",
+      "sha256": "213adc2e4b50147b8d525c751129af6fb11f69b2f529969b40b08e05afe2f9e8",
+      "bytes": 74148,
+      "triangleCount": 664,
+      "bounds": {
+        "min": {
+          "x": -1.276,
+          "y": 0,
+          "z": -1.148
+        },
+        "max": {
+          "x": 1.46,
+          "y": 10.5,
+          "z": 0.988
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T06:7:-1.276,1.46,10.5"
+      }
+    },
+    {
+      "familyId": "T06",
+      "variant": 0,
+      "lod": 1,
+      "file": "T06-v0-l1.glb",
+      "sha256": "634010b73c13e179883a779208b4a709cd8beae234a0422d56a69936eec30046",
+      "bytes": 43684,
+      "triangleCount": 382,
+      "bounds": {
+        "min": {
+          "x": -1.276,
+          "y": 0,
+          "z": -1.138
+        },
+        "max": {
+          "x": 1.414,
+          "y": 10.5,
+          "z": 0.978
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T06:7:-1.276,1.414,10.5"
+      }
+    },
+    {
+      "familyId": "T06",
+      "variant": 0,
+      "lod": 2,
+      "file": "T06-v0-l2.glb",
+      "sha256": "ca4b30c6257a31301fde769b274ceb62526eae835a7973738e203b3bd2eeace2",
+      "bytes": 16676,
+      "triangleCount": 132,
+      "bounds": {
+        "min": {
+          "x": -1.276,
+          "y": 0,
+          "z": -0.563
+        },
+        "max": {
+          "x": 1.46,
+          "y": 10.5,
+          "z": 0.901
+        }
+      },
+      "materialRoles": [
+        "barkPale",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T06:5:-1.276,1.46,10.5"
+      }
+    },
+    {
+      "familyId": "T07",
+      "variant": 0,
+      "lod": 0,
+      "file": "T07-v0-l0.glb",
+      "sha256": "fe0b74fc479adf5f5903b891e3cd0d449b1918c15d8619b0520bbbe443a20ff3",
+      "bytes": 96628,
+      "triangleCount": 872,
+      "bounds": {
+        "min": {
+          "x": -1.982,
+          "y": 0,
+          "z": -1.8
+        },
+        "max": {
+          "x": 2.25,
+          "y": 8.7,
+          "z": 1.592
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T07:9:-1.982,2.25,8.7"
+      }
+    },
+    {
+      "familyId": "T07",
+      "variant": 0,
+      "lod": 1,
+      "file": "T07-v0-l1.glb",
+      "sha256": "d8cd18ac25e2b58eb4dd1c628aae2d37781725ce70c9a01d4cfafab6d6afd050",
+      "bytes": 56460,
+      "triangleCount": 500,
+      "bounds": {
+        "min": {
+          "x": -1.982,
+          "y": 0,
+          "z": -1.784
+        },
+        "max": {
+          "x": 2.169,
+          "y": 8.7,
+          "z": 1.576
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T07:9:-1.982,2.169,8.7"
+      }
+    },
+    {
+      "familyId": "T07",
+      "variant": 0,
+      "lod": 2,
+      "file": "T07-v0-l2.glb",
+      "sha256": "27a93fefeb199812a0d958b035df997020dca293f0ddfc06990fca7d40edb3c5",
+      "bytes": 16692,
+      "triangleCount": 132,
+      "bounds": {
+        "min": {
+          "x": -1.982,
+          "y": 0,
+          "z": -0.935
+        },
+        "max": {
+          "x": 2.25,
+          "y": 8.7,
+          "z": 1.448
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T07:5:-1.982,2.25,8.7"
+      }
+    },
+    {
+      "familyId": "T08",
+      "variant": 0,
+      "lod": 0,
+      "file": "T08-v0-l0.glb",
+      "sha256": "b877bd206befb24af04aaf9a989727e49c4e44dbe56c699fc0c5732b934b1370",
+      "bytes": 134888,
+      "triangleCount": 1216,
+      "bounds": {
+        "min": {
+          "x": -1.5,
+          "y": 0,
+          "z": -1.1
+        },
+        "max": {
+          "x": 1.17,
+          "y": 6.3,
+          "z": 1.1
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageLight",
+        "berry"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.89,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T08:8:-1.5,1.17,6.3"
+      }
+    },
+    {
+      "familyId": "T08",
+      "variant": 0,
+      "lod": 1,
+      "file": "T08-v0-l1.glb",
+      "sha256": "4b3459b4adcddd367e36050b059a65ff5b663eb83124da6e80dbd72cf5900de2",
+      "bytes": 24912,
+      "triangleCount": 208,
+      "bounds": {
+        "min": {
+          "x": -1.5,
+          "y": 0,
+          "z": -1.083
+        },
+        "max": {
+          "x": 1.095,
+          "y": 6.3,
+          "z": 1.083
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageLight"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.89,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T08:3:-1.5,1.095,6.3"
+      }
+    },
+    {
+      "familyId": "T08",
+      "variant": 0,
+      "lod": 2,
+      "file": "T08-v0-l2.glb",
+      "sha256": "6cd5e7b2a1c873a7360ea42baa4b795de5e37d74c83143ae1f77dac52fa409c5",
+      "bytes": 12376,
+      "triangleCount": 92,
+      "bounds": {
+        "min": {
+          "x": -1.5,
+          "y": 0,
+          "z": -0.953
+        },
+        "max": {
+          "x": 1.17,
+          "y": 6.3,
+          "z": 0.97
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageLight"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.89,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T08:3:-1.5,1.17,6.3"
+      }
+    },
+    {
+      "familyId": "T09",
+      "variant": 0,
+      "lod": 0,
+      "file": "T09-v0-l0.glb",
+      "sha256": "e84e1a5ed2a64d01091e403f9855739b303d70ad2d0862b32a0748cea9874cf5",
+      "bytes": 31580,
+      "triangleCount": 280,
+      "bounds": {
+        "min": {
+          "x": -0.828,
+          "y": 0,
+          "z": -0.757
+        },
+        "max": {
+          "x": 1.138,
+          "y": 8.9,
+          "z": 0.643
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T09:7:-0.828,1.138,8.9"
+      }
+    },
+    {
+      "familyId": "T09",
+      "variant": 0,
+      "lod": 1,
+      "file": "T09-v0-l1.glb",
+      "sha256": "ed24b90b067372c4471f84ef8385de61db9deb59d438a0d15079d0c20ff07a67",
+      "bytes": 22500,
+      "triangleCount": 196,
+      "bounds": {
+        "min": {
+          "x": -0.827,
+          "y": 0,
+          "z": -0.752
+        },
+        "max": {
+          "x": 1.139,
+          "y": 8.9,
+          "z": 0.644
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T09:7:-0.827,1.139,8.9"
+      }
+    },
+    {
+      "familyId": "T09",
+      "variant": 0,
+      "lod": 2,
+      "file": "T09-v0-l2.glb",
+      "sha256": "856597b846783cf9e35cb59007f0ba8a9eaa6286e31a4cf4d0c530481373dc5d",
+      "bytes": 9980,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.824,
+          "y": 0,
+          "z": -0.746
+        },
+        "max": {
+          "x": 1.138,
+          "y": 8.9,
+          "z": 0.569
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T09:4:-0.824,1.138,8.9"
+      }
+    },
+    {
+      "familyId": "T10",
+      "variant": 0,
+      "lod": 0,
+      "file": "T10-v0-l0.glb",
+      "sha256": "e84fdd2113df043ff7841614f31ff43f2036b21b44482cc3151da6d86e88668a",
+      "bytes": 14300,
+      "triangleCount": 120,
+      "bounds": {
+        "min": {
+          "x": -1.013,
+          "y": 0,
+          "z": -0.378
+        },
+        "max": {
+          "x": 0.359,
+          "y": 5.3,
+          "z": 0.378
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.59,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T10:3:-1.013,0.359,5.3"
+      }
+    },
+    {
+      "familyId": "T10",
+      "variant": 0,
+      "lod": 1,
+      "file": "T10-v0-l1.glb",
+      "sha256": "aaa402bda5075c9a6b8872aae3c06eacb0404ae91fede307852a19dfd212f113",
+      "bytes": 10408,
+      "triangleCount": 84,
+      "bounds": {
+        "min": {
+          "x": -1.014,
+          "y": 0,
+          "z": -0.341
+        },
+        "max": {
+          "x": 0.369,
+          "y": 5.3,
+          "z": 0.378
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.59,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T10:3:-1.014,0.369,5.3"
+      }
+    },
+    {
+      "familyId": "T10",
+      "variant": 0,
+      "lod": 2,
+      "file": "T10-v0-l2.glb",
+      "sha256": "f9597456b3abc3bc4e2598136ce842248f5f2d028890549a41986ed311d95e47",
+      "bytes": 5660,
+      "triangleCount": 40,
+      "bounds": {
+        "min": {
+          "x": -0.359,
+          "y": 0,
+          "z": -0.306
+        },
+        "max": {
+          "x": 0.359,
+          "y": 5.3,
+          "z": 0.378
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.59,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "tri-facet-draft-2",
+        "signature": "T10:2:-0.359,0.359,5.3"
+      }
+    },
+    {
+      "familyId": "W01",
+      "variant": 0,
+      "lod": 0,
+      "file": "W01-v0-l0.glb",
+      "sha256": "fd860b6cdddcf63e4b7059cc7e9125a354962decac07da0126578f6ec147a935",
+      "bytes": 7676,
+      "triangleCount": 92,
+      "bounds": {
+        "min": {
+          "x": -0.495,
+          "y": -0.035,
+          "z": -0.525
+        },
+        "max": {
+          "x": 0.544,
+          "y": 0.72,
+          "z": 0.603
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "W01:1:-0.495,0.544,0.72"
+      }
+    },
+    {
+      "familyId": "W01",
+      "variant": 0,
+      "lod": 1,
+      "file": "W01-v0-l1.glb",
+      "sha256": "b32c5b7fcc9cf4ffdb7f1ee047de88b92a6ec57a46a964a146056f46c793a6ac",
+      "bytes": 6812,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.495,
+          "y": -0.035,
+          "z": -0.525
+        },
+        "max": {
+          "x": 0.544,
+          "y": 0.72,
+          "z": 0.603
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "W01:1:-0.495,0.544,0.72"
+      }
+    },
+    {
+      "familyId": "W01",
+      "variant": 0,
+      "lod": 2,
+      "file": "W01-v0-l2.glb",
+      "sha256": "9e9ab0ab19beab991aac5e5b82f1f915f19b637fef12692afcc1cc0d7426a245",
+      "bytes": 6380,
+      "triangleCount": 74,
+      "bounds": {
+        "min": {
+          "x": -0.495,
+          "y": -0.035,
+          "z": -0.525
+        },
+        "max": {
+          "x": 0.544,
+          "y": 0.72,
+          "z": 0.603
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "W01:1:-0.495,0.544,0.72"
+      }
+    },
+    {
+      "familyId": "W02",
+      "variant": 0,
+      "lod": 0,
+      "file": "W02-v0-l0.glb",
+      "sha256": "044f3bfdfc968bb6e27efb78503d075d1c127ccfcf35cba7db7b7f2012da94bd",
+      "bytes": 5696,
+      "triangleCount": 64,
+      "bounds": {
+        "min": {
+          "x": -1.592,
+          "y": 0,
+          "z": -0.309
+        },
+        "max": {
+          "x": 1.592,
+          "y": 0.962,
+          "z": 0.732
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "W02:1:-1.592,1.592,0.962"
+      }
+    },
+    {
+      "familyId": "W02",
+      "variant": 0,
+      "lod": 1,
+      "file": "W02-v0-l1.glb",
+      "sha256": "eea76e50158dd0ce7489349fce1e1a33731bfff0a5a52e366e168b1f9a693688",
+      "bytes": 4832,
+      "triangleCount": 52,
+      "bounds": {
+        "min": {
+          "x": -1.589,
+          "y": 0.024,
+          "z": -0.309
+        },
+        "max": {
+          "x": 1.58,
+          "y": 0.962,
+          "z": 0.732
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "W02:1:-1.589,1.58,0.962"
+      }
+    },
+    {
+      "familyId": "W02",
+      "variant": 0,
+      "lod": 2,
+      "file": "W02-v0-l2.glb",
+      "sha256": "e9faa195fe6b96a0e743d91575e5f490c8830bffbec78ffacc2e0daa872f6aff",
+      "bytes": 3388,
+      "triangleCount": 32,
+      "bounds": {
+        "min": {
+          "x": -1.589,
+          "y": 0.051,
+          "z": -0.309
+        },
+        "max": {
+          "x": 1.574,
+          "y": 0.964,
+          "z": 0.726
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "W02:1:-1.589,1.574,0.964"
+      }
+    },
+    {
+      "familyId": "W03",
+      "variant": 0,
+      "lod": 0,
+      "file": "W03-v0-l0.glb",
+      "sha256": "63619801c2e5807c5dbab268789dff315655c15583e03f95309ba00b62a570b4",
+      "bytes": 12604,
+      "triangleCount": 160,
+      "bounds": {
+        "min": {
+          "x": -1.098,
+          "y": 0.021,
+          "z": -0.531
+        },
+        "max": {
+          "x": 0.708,
+          "y": 0.279,
+          "z": 0.517
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W03:4:-1.098,0.708,0.279"
+      }
+    },
+    {
+      "familyId": "W03",
+      "variant": 0,
+      "lod": 1,
+      "file": "W03-v0-l1.glb",
+      "sha256": "e1192bea723b4329982c93bd78c940e00bc96daf0e0bdedb6f899de078d0351f",
+      "bytes": 9148,
+      "triangleCount": 112,
+      "bounds": {
+        "min": {
+          "x": -1.098,
+          "y": 0.025,
+          "z": -0.529
+        },
+        "max": {
+          "x": 0.708,
+          "y": 0.28,
+          "z": 0.517
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W03:4:-1.098,0.708,0.28"
+      }
+    },
+    {
+      "familyId": "W03",
+      "variant": 0,
+      "lod": 2,
+      "file": "W03-v0-l2.glb",
+      "sha256": "f132b7859fef3f8d7f24308e09742f96277f4c4efe297fc1cbdf5a18e6b50fdc",
+      "bytes": 3968,
+      "triangleCount": 40,
+      "bounds": {
+        "min": {
+          "x": -0.062,
+          "y": 0.035,
+          "z": -0.049
+        },
+        "max": {
+          "x": 0.708,
+          "y": 0.256,
+          "z": 0.517
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W03:2:-0.062,0.708,0.256"
+      }
+    },
+    {
+      "familyId": "W04",
+      "variant": 0,
+      "lod": 0,
+      "file": "W04-v0-l0.glb",
+      "sha256": "3f585cbd26086002b2dd75e414cd282ac34d87cef1c12bae4a9c3a2ca168e7a6",
+      "bytes": 21204,
+      "triangleCount": 280,
+      "bounds": {
+        "min": {
+          "x": -0.562,
+          "y": -0.077,
+          "z": -0.518
+        },
+        "max": {
+          "x": 0.562,
+          "y": 0.25,
+          "z": 0.518
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W04:7:-0.562,0.562,0.25"
+      }
+    },
+    {
+      "familyId": "W04",
+      "variant": 0,
+      "lod": 1,
+      "file": "W04-v0-l1.glb",
+      "sha256": "816ae28bcced081bc9dce9b0efe356b234dc9df1ddac8573efe008c3d9bbe846",
+      "bytes": 15156,
+      "triangleCount": 196,
+      "bounds": {
+        "min": {
+          "x": -0.563,
+          "y": -0.078,
+          "z": -0.518
+        },
+        "max": {
+          "x": 0.563,
+          "y": 0.25,
+          "z": 0.519
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W04:7:-0.563,0.563,0.25"
+      }
+    },
+    {
+      "familyId": "W04",
+      "variant": 0,
+      "lod": 2,
+      "file": "W04-v0-l2.glb",
+      "sha256": "47125e0b8514552763316bbb60b1463514b98e19345622f4f552594e78529ad0",
+      "bytes": 6800,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.351,
+          "y": -0.077,
+          "z": -0.146
+        },
+        "max": {
+          "x": 0.562,
+          "y": 0.25,
+          "z": 0.518
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W04:4:-0.351,0.562,0.25"
+      }
+    },
+    {
+      "familyId": "W05",
+      "variant": 0,
+      "lod": 0,
+      "file": "W05-v0-l0.glb",
+      "sha256": "13274a201cebf83fb46f4015324f684983c490b2e704b12092f26f9d3b6487da",
+      "bytes": 5412,
+      "triangleCount": 60,
+      "bounds": {
+        "min": {
+          "x": -0.422,
+          "y": 0.004,
+          "z": -0.128
+        },
+        "max": {
+          "x": 0.462,
+          "y": 0.106,
+          "z": 0.248
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W05:3:-0.422,0.462,0.106"
+      }
+    },
+    {
+      "familyId": "W05",
+      "variant": 0,
+      "lod": 1,
+      "file": "W05-v0-l1.glb",
+      "sha256": "aef0a6e4e2fd7ced58bbd0cfdfdb8302fc05cfc0a38fccbab8525b2dc3b0d65b",
+      "bytes": 5412,
+      "triangleCount": 60,
+      "bounds": {
+        "min": {
+          "x": -0.422,
+          "y": 0.004,
+          "z": -0.128
+        },
+        "max": {
+          "x": 0.462,
+          "y": 0.106,
+          "z": 0.248
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W05:3:-0.422,0.462,0.106"
+      }
+    },
+    {
+      "familyId": "W05",
+      "variant": 0,
+      "lod": 2,
+      "file": "W05-v0-l2.glb",
+      "sha256": "9e538474618299b5f0fede403ab0608439dbadd6d15698d0064f1ffa6c357f8a",
+      "bytes": 2528,
+      "triangleCount": 20,
+      "bounds": {
+        "min": {
+          "x": -0.422,
+          "y": 0.004,
+          "z": -0.128
+        },
+        "max": {
+          "x": 0.122,
+          "y": 0.106,
+          "z": 0.128
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W05:1:-0.422,0.122,0.106"
+      }
+    },
+    {
+      "familyId": "W06",
+      "variant": 0,
+      "lod": 0,
+      "file": "W06-v0-l0.glb",
+      "sha256": "2fa7f88c52fa66127dccf3a10653a67c5082b2d0817dcd20a5a63239e2c13d56",
+      "bytes": 12612,
+      "triangleCount": 160,
+      "bounds": {
+        "min": {
+          "x": -0.952,
+          "y": -0.01,
+          "z": -0.489
+        },
+        "max": {
+          "x": 1.005,
+          "y": 0.563,
+          "z": 0.582
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W06:4:-0.952,1.005,0.563"
+      }
+    },
+    {
+      "familyId": "W06",
+      "variant": 0,
+      "lod": 1,
+      "file": "W06-v0-l1.glb",
+      "sha256": "f6bb59df2449520aaa85922c1734dcfd7498639cd64a324d0033b001da0adf84",
+      "bytes": 9152,
+      "triangleCount": 112,
+      "bounds": {
+        "min": {
+          "x": -0.953,
+          "y": -0.012,
+          "z": -0.484
+        },
+        "max": {
+          "x": 1.006,
+          "y": 0.566,
+          "z": 0.583
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W06:4:-0.953,1.006,0.566"
+      }
+    },
+    {
+      "familyId": "W06",
+      "variant": 0,
+      "lod": 2,
+      "file": "W06-v0-l2.glb",
+      "sha256": "1205880eef05af1cda563b1f1484314a3d4de8d09ca13de7debbc78830154239",
+      "bytes": 3968,
+      "triangleCount": 40,
+      "bounds": {
+        "min": {
+          "x": -0.705,
+          "y": -0.01,
+          "z": -0.477
+        },
+        "max": {
+          "x": 1.005,
+          "y": 0.469,
+          "z": 0.582
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "W06:2:-0.705,1.005,0.469"
+      }
+    },
+    {
+      "familyId": "S01",
+      "variant": 0,
+      "lod": 0,
+      "file": "S01-v0-l0.glb",
+      "sha256": "589d39224ccaf9005a20aca482587b7c31713e0cd1f688d17bc0f989c25ee438",
+      "bytes": 46756,
+      "triangleCount": 624,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.018,
+          "z": -0.728
+        },
+        "max": {
+          "x": 0.97,
+          "y": 1.306,
+          "z": 0.659
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S01:6:-0.843,0.97,1.306"
+      }
+    },
+    {
+      "familyId": "S01",
+      "variant": 0,
+      "lod": 1,
+      "file": "S01-v0-l1.glb",
+      "sha256": "f08ccb4a5f50ea868b4e4ae02f339921e0a5ea8164cddf838a7888fc4cf4da35",
+      "bytes": 27360,
+      "triangleCount": 354,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.018,
+          "z": -0.721
+        },
+        "max": {
+          "x": 0.934,
+          "y": 1.306,
+          "z": 0.652
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S01:6:-0.843,0.934,1.306"
+      }
+    },
+    {
+      "familyId": "S01",
+      "variant": 0,
+      "lod": 2,
+      "file": "S01-v0-l2.glb",
+      "sha256": "5512a1e7b11259037a2e6f2ced1a7b66aeeb6a0371872e9537a9224f98fb9e30",
+      "bytes": 9920,
+      "triangleCount": 112,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.018,
+          "z": -0.39
+        },
+        "max": {
+          "x": 0.97,
+          "y": 1.246,
+          "z": 0.599
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S01:4:-0.843,0.97,1.246"
+      }
+    },
+    {
+      "familyId": "S02",
+      "variant": 0,
+      "lod": 0,
+      "file": "S02-v0-l0.glb",
+      "sha256": "b71351c9fa4922c82823e82128fc34ead83311dab2e0a5a7488c7e0785672997",
+      "bytes": 46756,
+      "triangleCount": 624,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.012,
+          "z": -0.728
+        },
+        "max": {
+          "x": 0.97,
+          "y": 1.887,
+          "z": 0.659
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S02:6:-0.843,0.97,1.887"
+      }
+    },
+    {
+      "familyId": "S02",
+      "variant": 0,
+      "lod": 1,
+      "file": "S02-v0-l1.glb",
+      "sha256": "1b4e81f04ae0f0a3f6285b2bb4260f78ba8be39e65264bc5c295386594097c87",
+      "bytes": 27360,
+      "triangleCount": 354,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.012,
+          "z": -0.721
+        },
+        "max": {
+          "x": 0.934,
+          "y": 1.887,
+          "z": 0.652
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S02:6:-0.843,0.934,1.887"
+      }
+    },
+    {
+      "familyId": "S02",
+      "variant": 0,
+      "lod": 2,
+      "file": "S02-v0-l2.glb",
+      "sha256": "4b92bbb427349a29aff649cd8d6f031bfd70ba97235995a45a8c848b27de2ebb",
+      "bytes": 9920,
+      "triangleCount": 112,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.012,
+          "z": -0.39
+        },
+        "max": {
+          "x": 0.97,
+          "y": 1.792,
+          "z": 0.599
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S02:4:-0.843,0.97,1.792"
+      }
+    },
+    {
+      "familyId": "S03",
+      "variant": 0,
+      "lod": 0,
+      "file": "S03-v0-l0.glb",
+      "sha256": "2673556479ea08db7852849e1ee440621dce8cd743c283ce6fdd9e5cc29026c2",
+      "bytes": 6856,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.55,
+          "y": 0.05,
+          "z": -0.596
+        },
+        "max": {
+          "x": 0.689,
+          "y": 1.47,
+          "z": 0.594
+        }
+      },
+      "materialRoles": [
+        "foliageDark"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S03:4:-0.55,0.689,1.47"
+      }
+    },
+    {
+      "familyId": "S03",
+      "variant": 0,
+      "lod": 1,
+      "file": "S03-v0-l1.glb",
+      "sha256": "c31389e211488832286f61268da9a215884d8bcb95c1e621ea05d209e02bf272",
+      "bytes": 5128,
+      "triangleCount": 56,
+      "bounds": {
+        "min": {
+          "x": -0.561,
+          "y": 0.05,
+          "z": -0.553
+        },
+        "max": {
+          "x": 0.699,
+          "y": 1.47,
+          "z": 0.594
+        }
+      },
+      "materialRoles": [
+        "foliageDark"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S03:4:-0.561,0.699,1.47"
+      }
+    },
+    {
+      "familyId": "S03",
+      "variant": 0,
+      "lod": 2,
+      "file": "S03-v0-l2.glb",
+      "sha256": "74c9a1324b97a7fbd1f58d48aef57387533b24b1d94dae82fec50fbf9e3a6d2d",
+      "bytes": 2532,
+      "triangleCount": 20,
+      "bounds": {
+        "min": {
+          "x": -0.55,
+          "y": 0.05,
+          "z": -0.348
+        },
+        "max": {
+          "x": 0.689,
+          "y": 1.19,
+          "z": 0.594
+        }
+      },
+      "materialRoles": [
+        "foliageDark"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S03:2:-0.55,0.689,1.19"
+      }
+    },
+    {
+      "familyId": "S04",
+      "variant": 0,
+      "lod": 0,
+      "file": "S04-v0-l0.glb",
+      "sha256": "31242abff60a65b95c35cb7b8c1ecd9fad809a632924680bb9158b10e0b22ac3",
+      "bytes": 50988,
+      "triangleCount": 672,
+      "bounds": {
+        "min": {
+          "x": -0.547,
+          "y": -0.017,
+          "z": -0.435
+        },
+        "max": {
+          "x": 0.555,
+          "y": 0.96,
+          "z": 0.364
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage",
+        "berry"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S04:18:-0.547,0.555,0.96"
+      }
+    },
+    {
+      "familyId": "S04",
+      "variant": 0,
+      "lod": 1,
+      "file": "S04-v0-l1.glb",
+      "sha256": "72b20d5b3de5d46f1746a149c6c68fc13500c460ffd46e156e7075ed8359fc17",
+      "bytes": 29508,
+      "triangleCount": 384,
+      "bounds": {
+        "min": {
+          "x": -0.524,
+          "y": -0.017,
+          "z": -0.435
+        },
+        "max": {
+          "x": 0.53,
+          "y": 0.91,
+          "z": 0.364
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliage"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S04:12:-0.524,0.53,0.91"
+      }
+    },
+    {
+      "familyId": "S04",
+      "variant": 0,
+      "lod": 2,
+      "file": "S04-v0-l2.glb",
+      "sha256": "4e500c36fdd59fae078915a6f81d01fbd59502c8452369fd66245038857bc4eb",
+      "bytes": 5408,
+      "triangleCount": 60,
+      "bounds": {
+        "min": {
+          "x": -0.391,
+          "y": -0.017,
+          "z": -0.367
+        },
+        "max": {
+          "x": 0.52,
+          "y": 0.801,
+          "z": 0.262
+        }
+      },
+      "materialRoles": [
+        "bark"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S04:3:-0.391,0.52,0.801"
+      }
+    },
+    {
+      "familyId": "S05",
+      "variant": 0,
+      "lod": 0,
+      "file": "S05-v0-l0.glb",
+      "sha256": "f2f693b37d25eba0717edbddc7980f0607deb7f8b76b4905b1cb23026438281e",
+      "bytes": 83752,
+      "triangleCount": 1128,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.02,
+          "z": -0.728
+        },
+        "max": {
+          "x": 0.97,
+          "y": 1.182,
+          "z": 0.659
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageLight",
+        "flower"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S05:9:-0.843,0.97,1.182"
+      }
+    },
+    {
+      "familyId": "S05",
+      "variant": 0,
+      "lod": 1,
+      "file": "S05-v0-l1.glb",
+      "sha256": "fa2b4dae4cbc83e6dc82850eff0cca3b88dd6b8ee387c75213e35ebe6b317f61",
+      "bytes": 27368,
+      "triangleCount": 354,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.02,
+          "z": -0.721
+        },
+        "max": {
+          "x": 0.934,
+          "y": 1.182,
+          "z": 0.652
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S05:6:-0.843,0.934,1.182"
+      }
+    },
+    {
+      "familyId": "S05",
+      "variant": 0,
+      "lod": 2,
+      "file": "S05-v0-l2.glb",
+      "sha256": "05f2cf7989a5241582cda894b7a3ef68045694e0fd1a3d1884327c135d187c0a",
+      "bytes": 9924,
+      "triangleCount": 112,
+      "bounds": {
+        "min": {
+          "x": -0.843,
+          "y": -0.02,
+          "z": -0.39
+        },
+        "max": {
+          "x": 0.97,
+          "y": 1.129,
+          "z": 0.599
+        }
+      },
+      "materialRoles": [
+        "bark",
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "S05:4:-0.843,0.97,1.129"
+      }
+    },
+    {
+      "familyId": "G01",
+      "variant": 0,
+      "lod": 0,
+      "file": "G01-v0-l0.glb",
+      "sha256": "66635d40a0f06796564e71a3528ba545d7ba3287b1ff272930154cd86405e1f1",
+      "bytes": 2248,
+      "triangleCount": 16,
+      "bounds": {
+        "min": {
+          "x": -0.058,
+          "y": 0,
+          "z": -0.059
+        },
+        "max": {
+          "x": 0.086,
+          "y": 0.17,
+          "z": 0.065
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "G01:1:-0.058,0.086,0.17"
+      }
+    },
+    {
+      "familyId": "G01",
+      "variant": 0,
+      "lod": 1,
+      "file": "G01-v0-l1.glb",
+      "sha256": "bc9e58368bca6e4c72cc7c92378b0d9dc837dfed8b31c2ceaae48cd4c2dcd0ac",
+      "bytes": 1956,
+      "triangleCount": 12,
+      "bounds": {
+        "min": {
+          "x": -0.058,
+          "y": 0,
+          "z": -0.059
+        },
+        "max": {
+          "x": 0.086,
+          "y": 0.17,
+          "z": 0.065
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "G01:1:-0.058,0.086,0.17"
+      }
+    },
+    {
+      "familyId": "G01",
+      "variant": 0,
+      "lod": 2,
+      "file": "G01-v0-l2.glb",
+      "sha256": "a6326c9e0f1552c31547b190980ad482753eaf14a7629a132b2400a4b13112c9",
+      "bytes": 1672,
+      "triangleCount": 8,
+      "bounds": {
+        "min": {
+          "x": -0.058,
+          "y": 0,
+          "z": -0.059
+        },
+        "max": {
+          "x": 0.014,
+          "y": 0.17,
+          "z": 0.065
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "G01:1:-0.058,0.014,0.17"
+      }
+    },
+    {
+      "familyId": "G02",
+      "variant": 0,
+      "lod": 0,
+      "file": "G02-v0-l0.glb",
+      "sha256": "32323d3a2ac56dbf678db4549612d8e3c4fd40c1981432793bd874a3fd045b74",
+      "bytes": 11468,
+      "triangleCount": 144,
+      "bounds": {
+        "min": {
+          "x": -0.283,
+          "y": 0,
+          "z": -0.198
+        },
+        "max": {
+          "x": 0.278,
+          "y": 0.594,
+          "z": 0.326
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G02:6:-0.283,0.278,0.594"
+      }
+    },
+    {
+      "familyId": "G02",
+      "variant": 0,
+      "lod": 1,
+      "file": "G02-v0-l1.glb",
+      "sha256": "c72b3d93808300ccf3ebbde34482f5d6c60bdb72d324965db9a47f0c7553c530",
+      "bytes": 5708,
+      "triangleCount": 64,
+      "bounds": {
+        "min": {
+          "x": -0.214,
+          "y": 0,
+          "z": -0.198
+        },
+        "max": {
+          "x": 0.246,
+          "y": 0.594,
+          "z": 0.326
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G02:4:-0.214,0.246,0.594"
+      }
+    },
+    {
+      "familyId": "G02",
+      "variant": 0,
+      "lod": 2,
+      "file": "G02-v0-l2.glb",
+      "sha256": "5d5bb26042f5fab528a8290687692cf85afca4f09b7082eb748b63b61237f0cd",
+      "bytes": 2824,
+      "triangleCount": 24,
+      "bounds": {
+        "min": {
+          "x": -0.214,
+          "y": 0,
+          "z": -0.197
+        },
+        "max": {
+          "x": 0.246,
+          "y": 0.594,
+          "z": 0.326
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G02:3:-0.214,0.246,0.594"
+      }
+    },
+    {
+      "familyId": "G03",
+      "variant": 0,
+      "lod": 0,
+      "file": "G03-v0-l0.glb",
+      "sha256": "a97c07dd7a4cf5bfd3e83011c22ebe68432cbc20460715afc21cbab4aaac53e1",
+      "bytes": 11468,
+      "triangleCount": 144,
+      "bounds": {
+        "min": {
+          "x": -0.252,
+          "y": 0,
+          "z": -0.177
+        },
+        "max": {
+          "x": 0.248,
+          "y": 0.53,
+          "z": 0.291
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G03:6:-0.252,0.248,0.53"
+      }
+    },
+    {
+      "familyId": "G03",
+      "variant": 0,
+      "lod": 1,
+      "file": "G03-v0-l1.glb",
+      "sha256": "ffda417db805e8e762765c64ae7feb44ef178886d4235f6f1b3facf275220079",
+      "bytes": 5704,
+      "triangleCount": 64,
+      "bounds": {
+        "min": {
+          "x": -0.191,
+          "y": 0,
+          "z": -0.177
+        },
+        "max": {
+          "x": 0.22,
+          "y": 0.53,
+          "z": 0.291
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G03:4:-0.191,0.22,0.53"
+      }
+    },
+    {
+      "familyId": "G03",
+      "variant": 0,
+      "lod": 2,
+      "file": "G03-v0-l2.glb",
+      "sha256": "e3514a93e3443347a585e8412d2a6572b277751bc149223e0ad29a29ff9b88b6",
+      "bytes": 2824,
+      "triangleCount": 24,
+      "bounds": {
+        "min": {
+          "x": -0.191,
+          "y": 0,
+          "z": -0.175
+        },
+        "max": {
+          "x": 0.22,
+          "y": 0.53,
+          "z": 0.291
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G03:3:-0.191,0.22,0.53"
+      }
+    },
+    {
+      "familyId": "G04",
+      "variant": 0,
+      "lod": 0,
+      "file": "G04-v0-l0.glb",
+      "sha256": "ba0487424266285a123bc08c86cc2d80aa97ad0bf28033d5b44394084e80d050",
+      "bytes": 5636,
+      "triangleCount": 63,
+      "bounds": {
+        "min": {
+          "x": -0.245,
+          "y": 0,
+          "z": -0.162
+        },
+        "max": {
+          "x": 0.267,
+          "y": 0.55,
+          "z": 0.12
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "G04:1:-0.245,0.267,0.55"
+      }
+    },
+    {
+      "familyId": "G04",
+      "variant": 0,
+      "lod": 1,
+      "file": "G04-v0-l1.glb",
+      "sha256": "96d9f5514cf37e7ccf1b4d1e723a54357cd7f813007f5365a9dc40eb5bcd4826",
+      "bytes": 3908,
+      "triangleCount": 39,
+      "bounds": {
+        "min": {
+          "x": -0.245,
+          "y": 0,
+          "z": -0.162
+        },
+        "max": {
+          "x": 0.267,
+          "y": 0.55,
+          "z": 0.12
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "G04:1:-0.245,0.267,0.55"
+      }
+    },
+    {
+      "familyId": "G04",
+      "variant": 0,
+      "lod": 2,
+      "file": "G04-v0-l2.glb",
+      "sha256": "4178f6c21815a9832f8f6b8009e6b37b50f0fadcb1e4d872bfdd615655c81efe",
+      "bytes": 2964,
+      "triangleCount": 26,
+      "bounds": {
+        "min": {
+          "x": -0.245,
+          "y": 0,
+          "z": -0.162
+        },
+        "max": {
+          "x": 0.081,
+          "y": 0.55,
+          "z": 0.12
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "G04:1:-0.245,0.081,0.55"
+      }
+    },
+    {
+      "familyId": "G05",
+      "variant": 0,
+      "lod": 0,
+      "file": "G05-v0-l0.glb",
+      "sha256": "07ba6983e64d4c1e69690af4f30fd8347bd7e26bb925af191e7f98c8a5f9fa18",
+      "bytes": 9740,
+      "triangleCount": 120,
+      "bounds": {
+        "min": {
+          "x": -0.199,
+          "y": 0,
+          "z": -0.166
+        },
+        "max": {
+          "x": 0.2,
+          "y": 0.3,
+          "z": 0.2
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G05:5:-0.199,0.2,0.3"
+      }
+    },
+    {
+      "familyId": "G05",
+      "variant": 0,
+      "lod": 1,
+      "file": "G05-v0-l1.glb",
+      "sha256": "c9c9293bfdbe5730af9c2be68b6cbe4def74ae7ef492608f7dc7ce61900d829b",
+      "bytes": 6860,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.199,
+          "y": 0,
+          "z": -0.166
+        },
+        "max": {
+          "x": 0.2,
+          "y": 0.3,
+          "z": 0.2
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G05:5:-0.199,0.2,0.3"
+      }
+    },
+    {
+      "familyId": "G05",
+      "variant": 0,
+      "lod": 2,
+      "file": "G05-v0-l2.glb",
+      "sha256": "fa7b70e9e86f0e7c11958d6c2911546c32ddc02eafa7a8e55626690b35ac77af",
+      "bytes": 2824,
+      "triangleCount": 24,
+      "bounds": {
+        "min": {
+          "x": -0.155,
+          "y": 0,
+          "z": -0.143
+        },
+        "max": {
+          "x": 0.2,
+          "y": 0.3,
+          "z": 0.2
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G05:3:-0.155,0.2,0.3"
+      }
+    },
+    {
+      "familyId": "G06",
+      "variant": 0,
+      "lod": 0,
+      "file": "G06-v0-l0.glb",
+      "sha256": "324509fedcb26a8b5745ea74b871252655e76db404fb626eff28f20438f865b2",
+      "bytes": 19996,
+      "triangleCount": 252,
+      "bounds": {
+        "min": {
+          "x": -0.192,
+          "y": 0,
+          "z": -0.159
+        },
+        "max": {
+          "x": 0.189,
+          "y": 0.438,
+          "z": 0.221
+        }
+      },
+      "materialRoles": [
+        "foliageLight",
+        "flower"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G06:9:-0.192,0.189,0.438"
+      }
+    },
+    {
+      "familyId": "G06",
+      "variant": 0,
+      "lod": 1,
+      "file": "G06-v0-l1.glb",
+      "sha256": "19389ec919ff09eac7a7c23dd00fd0e91f9d4017c746c34d79245315084f728d",
+      "bytes": 5708,
+      "triangleCount": 64,
+      "bounds": {
+        "min": {
+          "x": -0.146,
+          "y": 0,
+          "z": -0.135
+        },
+        "max": {
+          "x": 0.167,
+          "y": 0.403,
+          "z": 0.221
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G06:4:-0.146,0.167,0.403"
+      }
+    },
+    {
+      "familyId": "G06",
+      "variant": 0,
+      "lod": 2,
+      "file": "G06-v0-l2.glb",
+      "sha256": "8f9fdaeaf408336e6c8745b142c7bdc3f74245a80ba200a11f1b188a2c3af091",
+      "bytes": 2820,
+      "triangleCount": 24,
+      "bounds": {
+        "min": {
+          "x": -0.146,
+          "y": 0,
+          "z": -0.135
+        },
+        "max": {
+          "x": 0.167,
+          "y": 0.403,
+          "z": 0.221
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G06:3:-0.146,0.167,0.403"
+      }
+    },
+    {
+      "familyId": "G07",
+      "variant": 0,
+      "lod": 0,
+      "file": "G07-v0-l0.glb",
+      "sha256": "1855c3386aca9bf13631701042af140fd157b45f2698a06c0592bceec32067ef",
+      "bytes": 19168,
+      "triangleCount": 252,
+      "bounds": {
+        "min": {
+          "x": -0.08,
+          "y": 0,
+          "z": -0.07
+        },
+        "max": {
+          "x": 0.08,
+          "y": 0.978,
+          "z": 0.08
+        }
+      },
+      "materialRoles": [
+        "reed"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G07:9:-0.08,0.08,0.978"
+      }
+    },
+    {
+      "familyId": "G07",
+      "variant": 0,
+      "lod": 1,
+      "file": "G07-v0-l1.glb",
+      "sha256": "cc909f107b3e9105f2ab3a355da999432d0c67639fd60b67268234059eac1d7e",
+      "bytes": 10812,
+      "triangleCount": 136,
+      "bounds": {
+        "min": {
+          "x": -0.062,
+          "y": 0,
+          "z": -0.07
+        },
+        "max": {
+          "x": 0.08,
+          "y": 0.978,
+          "z": 0.08
+        }
+      },
+      "materialRoles": [
+        "reed"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G07:6:-0.062,0.08,0.978"
+      }
+    },
+    {
+      "familyId": "G07",
+      "variant": 0,
+      "lod": 2,
+      "file": "G07-v0-l2.glb",
+      "sha256": "a626b2b923e271199ebdfb41296a6b76c02d27a400ad283a0cf82bbb228c21a3",
+      "bytes": 2816,
+      "triangleCount": 24,
+      "bounds": {
+        "min": {
+          "x": -0.062,
+          "y": 0,
+          "z": -0.057
+        },
+        "max": {
+          "x": 0.08,
+          "y": 0.954,
+          "z": 0.08
+        }
+      },
+      "materialRoles": [
+        "reed"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G07:3:-0.062,0.08,0.954"
+      }
+    },
+    {
+      "familyId": "G08",
+      "variant": 0,
+      "lod": 0,
+      "file": "G08-v0-l0.glb",
+      "sha256": "e7e2adef5795cf11546a37b41feb174fe942383aea0b379a00a3dee20e1b69e1",
+      "bytes": 9736,
+      "triangleCount": 120,
+      "bounds": {
+        "min": {
+          "x": -0.446,
+          "y": 0,
+          "z": -0.367
+        },
+        "max": {
+          "x": 0.45,
+          "y": 0.9,
+          "z": 0.45
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G08:5:-0.446,0.45,0.9"
+      }
+    },
+    {
+      "familyId": "G08",
+      "variant": 0,
+      "lod": 1,
+      "file": "G08-v0-l1.glb",
+      "sha256": "b540990875315db19adf1cec22072dd5191c8fc9e4a874c5f4fe5ed4ef2b10b2",
+      "bytes": 6852,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.446,
+          "y": 0,
+          "z": -0.367
+        },
+        "max": {
+          "x": 0.45,
+          "y": 0.9,
+          "z": 0.45
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G08:5:-0.446,0.45,0.9"
+      }
+    },
+    {
+      "familyId": "G08",
+      "variant": 0,
+      "lod": 2,
+      "file": "G08-v0-l2.glb",
+      "sha256": "b70faccd31021cfb8610516d76cd7e210f575ca9454901717fcd40ab51c24ae0",
+      "bytes": 2820,
+      "triangleCount": 24,
+      "bounds": {
+        "min": {
+          "x": -0.343,
+          "y": 0,
+          "z": -0.316
+        },
+        "max": {
+          "x": 0.45,
+          "y": 0.9,
+          "z": 0.45
+        }
+      },
+      "materialRoles": [
+        "foliageLight"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "G08:3:-0.343,0.45,0.9"
+      }
+    },
+    {
+      "familyId": "M01",
+      "variant": 0,
+      "lod": 0,
+      "file": "M01-v0-l0.glb",
+      "sha256": "88411777eff8c047c3f18471051b69937e9a0914c4991adc1b72971d4a7a5da0",
+      "bytes": 9844,
+      "triangleCount": 112,
+      "bounds": {
+        "min": {
+          "x": -0.24,
+          "y": 0,
+          "z": -0.191
+        },
+        "max": {
+          "x": 0.24,
+          "y": 0.36,
+          "z": 0.191
+        }
+      },
+      "materialRoles": [
+        "fungusUnder",
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M01:3:-0.24,0.24,0.36"
+      }
+    },
+    {
+      "familyId": "M01",
+      "variant": 0,
+      "lod": 1,
+      "file": "M01-v0-l1.glb",
+      "sha256": "a589afdd37b0d7c4190a6687658dc54f0029597fa471ea2b0fbf6359a1466ab0",
+      "bytes": 8980,
+      "triangleCount": 100,
+      "bounds": {
+        "min": {
+          "x": -0.24,
+          "y": 0,
+          "z": -0.191
+        },
+        "max": {
+          "x": 0.24,
+          "y": 0.36,
+          "z": 0.191
+        }
+      },
+      "materialRoles": [
+        "fungusUnder",
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M01:3:-0.24,0.24,0.36"
+      }
+    },
+    {
+      "familyId": "M01",
+      "variant": 0,
+      "lod": 2,
+      "file": "M01-v0-l2.glb",
+      "sha256": "8d12bdf9f8ef1e329b7795497c9bfea1fd037ea0a56516d7d7e489f8b2c1ca40",
+      "bytes": 8404,
+      "triangleCount": 92,
+      "bounds": {
+        "min": {
+          "x": -0.24,
+          "y": 0,
+          "z": -0.191
+        },
+        "max": {
+          "x": 0.24,
+          "y": 0.36,
+          "z": 0.191
+        }
+      },
+      "materialRoles": [
+        "fungusUnder",
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M01:3:-0.24,0.24,0.36"
+      }
+    },
+    {
+      "familyId": "M02",
+      "variant": 0,
+      "lod": 0,
+      "file": "M02-v0-l0.glb",
+      "sha256": "8c3157b866395739d60ffb84310869b8eb9c36da44fc071f81391691f9bde3ae",
+      "bytes": 17908,
+      "triangleCount": 224,
+      "bounds": {
+        "min": {
+          "x": -0.34,
+          "y": 0,
+          "z": -0.191
+        },
+        "max": {
+          "x": 0.34,
+          "y": 0.43,
+          "z": 0.191
+        }
+      },
+      "materialRoles": [
+        "fungusUnder",
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M02:6:-0.34,0.34,0.43"
+      }
+    },
+    {
+      "familyId": "M02",
+      "variant": 0,
+      "lod": 1,
+      "file": "M02-v0-l1.glb",
+      "sha256": "83b8becaa8c90cb084503915801b4533284df587c36c0edb77713db130905d1f",
+      "bytes": 16180,
+      "triangleCount": 200,
+      "bounds": {
+        "min": {
+          "x": -0.34,
+          "y": 0,
+          "z": -0.191
+        },
+        "max": {
+          "x": 0.34,
+          "y": 0.43,
+          "z": 0.191
+        }
+      },
+      "materialRoles": [
+        "fungusUnder",
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M02:6:-0.34,0.34,0.43"
+      }
+    },
+    {
+      "familyId": "M02",
+      "variant": 0,
+      "lod": 2,
+      "file": "M02-v0-l2.glb",
+      "sha256": "1f768c67a64ed8a3a3ab54a2ad5c7e4706e8dce57ada33957e6ab0f6496099f5",
+      "bytes": 8404,
+      "triangleCount": 92,
+      "bounds": {
+        "min": {
+          "x": -0.24,
+          "y": 0,
+          "z": -0.191
+        },
+        "max": {
+          "x": 0.24,
+          "y": 0.36,
+          "z": 0.191
+        }
+      },
+      "materialRoles": [
+        "fungusUnder",
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M02:3:-0.24,0.24,0.36"
+      }
+    },
+    {
+      "familyId": "M03",
+      "variant": 0,
+      "lod": 0,
+      "file": "M03-v0-l0.glb",
+      "sha256": "6d55d457916cebe6de597a7a87047c51c059e75c266d4295da058101415fb26c",
+      "bytes": 8800,
+      "triangleCount": 108,
+      "bounds": {
+        "min": {
+          "x": -0.2,
+          "y": 0.09,
+          "z": -0.121
+        },
+        "max": {
+          "x": 0.46,
+          "y": 0.43,
+          "z": 0.121
+        }
+      },
+      "materialRoles": [
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M03:3:-0.2,0.46,0.43"
+      }
+    },
+    {
+      "familyId": "M03",
+      "variant": 0,
+      "lod": 1,
+      "file": "M03-v0-l1.glb",
+      "sha256": "8834566bf70dee4ec906788a7afb2c5f6e8ec2b4641612149319c08fef36f5cd",
+      "bytes": 8800,
+      "triangleCount": 108,
+      "bounds": {
+        "min": {
+          "x": -0.2,
+          "y": 0.09,
+          "z": -0.121
+        },
+        "max": {
+          "x": 0.46,
+          "y": 0.43,
+          "z": 0.121
+        }
+      },
+      "materialRoles": [
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M03:3:-0.2,0.46,0.43"
+      }
+    },
+    {
+      "familyId": "M03",
+      "variant": 0,
+      "lod": 2,
+      "file": "M03-v0-l2.glb",
+      "sha256": "715154301ca1cced2efbef1ba28b4e2292c4dcba6436e8e9df0be608d8096633",
+      "bytes": 3620,
+      "triangleCount": 36,
+      "bounds": {
+        "min": {
+          "x": -0.2,
+          "y": 0.09,
+          "z": -0.121
+        },
+        "max": {
+          "x": 0.2,
+          "y": 0.21,
+          "z": 0.121
+        }
+      },
+      "materialRoles": [
+        "fungus"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "M03:1:-0.2,0.2,0.21"
+      }
+    },
+    {
+      "familyId": "R01",
+      "variant": 0,
+      "lod": 0,
+      "file": "R01-v0-l0.glb",
+      "sha256": "f26f73d3b73c7f9f7aa0ba2a7092c9447cc969eac337d5afa5ee49f30982c985",
+      "bytes": 3224,
+      "triangleCount": 30,
+      "bounds": {
+        "min": {
+          "x": -1.198,
+          "y": -0.055,
+          "z": -0.905
+        },
+        "max": {
+          "x": 1.205,
+          "y": 0.93,
+          "z": 0.806
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "R01:1:-1.198,1.205,0.93"
+      }
+    },
+    {
+      "familyId": "R01",
+      "variant": 0,
+      "lod": 1,
+      "file": "R01-v0-l1.glb",
+      "sha256": "65e537b0ff030068a0135168e48667a677eb99e8c9efc5f2ffc9921b6175c1cc",
+      "bytes": 2648,
+      "triangleCount": 22,
+      "bounds": {
+        "min": {
+          "x": -1.204,
+          "y": -0.055,
+          "z": -0.989
+        },
+        "max": {
+          "x": 1.205,
+          "y": 0.93,
+          "z": 0.792
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "R01:1:-1.204,1.205,0.93"
+      }
+    },
+    {
+      "familyId": "R01",
+      "variant": 0,
+      "lod": 2,
+      "file": "R01-v0-l2.glb",
+      "sha256": "de407b0411b992f2271a74b7119d10528a490ed107f28cb9a8d3bdfb91108a75",
+      "bytes": 2360,
+      "triangleCount": 18,
+      "bounds": {
+        "min": {
+          "x": -1.165,
+          "y": -0.055,
+          "z": -0.777
+        },
+        "max": {
+          "x": 1.205,
+          "y": 0.93,
+          "z": 0.806
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "R01:1:-1.165,1.205,0.93"
+      }
+    },
+    {
+      "familyId": "R02",
+      "variant": 0,
+      "lod": 0,
+      "file": "R02-v0-l0.glb",
+      "sha256": "89e29b838f819d85b5dd20a1ed41817692f97363331af190ebb3004ba66bf554",
+      "bytes": 3236,
+      "triangleCount": 30,
+      "bounds": {
+        "min": {
+          "x": -0.926,
+          "y": -0.055,
+          "z": -0.772
+        },
+        "max": {
+          "x": 0.931,
+          "y": 1.16,
+          "z": 0.687
+        }
+      },
+      "materialRoles": [
+        "stonePale"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "R02:1:-0.926,0.931,1.16"
+      }
+    },
+    {
+      "familyId": "R02",
+      "variant": 0,
+      "lod": 1,
+      "file": "R02-v0-l1.glb",
+      "sha256": "643a2a6506418047edec63f28f173a2153c4fcb2045d3ce20e36766206b25a9e",
+      "bytes": 2656,
+      "triangleCount": 22,
+      "bounds": {
+        "min": {
+          "x": -0.931,
+          "y": -0.055,
+          "z": -0.844
+        },
+        "max": {
+          "x": 0.931,
+          "y": 1.16,
+          "z": 0.676
+        }
+      },
+      "materialRoles": [
+        "stonePale"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "R02:1:-0.931,0.931,1.16"
+      }
+    },
+    {
+      "familyId": "R02",
+      "variant": 0,
+      "lod": 2,
+      "file": "R02-v0-l2.glb",
+      "sha256": "0c42644dcffe0799f4083d6d4cc63a67b2a0e676c0228836fe3b0cdaa8f047d3",
+      "bytes": 2368,
+      "triangleCount": 18,
+      "bounds": {
+        "min": {
+          "x": -0.9,
+          "y": -0.055,
+          "z": -0.663
+        },
+        "max": {
+          "x": 0.931,
+          "y": 1.16,
+          "z": 0.687
+        }
+      },
+      "materialRoles": [
+        "stonePale"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "lowpoly-draft-1",
+        "signature": "R02:1:-0.9,0.931,1.16"
+      }
+    },
+    {
+      "familyId": "R03",
+      "variant": 0,
+      "lod": 0,
+      "file": "R03-v0-l0.glb",
+      "sha256": "1471493f1a6e51ab69491acfe09809d3e1d7eb4a8eef51db16c81bc41803ef4a",
+      "bytes": 9896,
+      "triangleCount": 112,
+      "bounds": {
+        "min": {
+          "x": -1.024,
+          "y": -0.1,
+          "z": -0.946
+        },
+        "max": {
+          "x": 1.024,
+          "y": 0.48,
+          "z": 1.05
+        }
+      },
+      "materialRoles": [
+        "stonePale",
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R03:4:-1.024,1.024,0.48"
+      }
+    },
+    {
+      "familyId": "R03",
+      "variant": 0,
+      "lod": 1,
+      "file": "R03-v0-l1.glb",
+      "sha256": "25cfef9b6a19b4b418b6c1faa1c10a3414a876dbd369ebcf99c0beb7ced94eeb",
+      "bytes": 7596,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.999,
+          "y": -0.1,
+          "z": -0.849
+        },
+        "max": {
+          "x": 0.999,
+          "y": 0.48,
+          "z": 1.05
+        }
+      },
+      "materialRoles": [
+        "stonePale",
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R03:4:-0.999,0.999,0.48"
+      }
+    },
+    {
+      "familyId": "R03",
+      "variant": 0,
+      "lod": 2,
+      "file": "R03-v0-l2.glb",
+      "sha256": "8b3ebdafe25f986969597ebb474eb1ff86657e36adcc7880ecc63819744676e9",
+      "bytes": 4708,
+      "triangleCount": 40,
+      "bounds": {
+        "min": {
+          "x": -0.999,
+          "y": -0.1,
+          "z": -0.849
+        },
+        "max": {
+          "x": 0.999,
+          "y": 0.2,
+          "z": 1.05
+        }
+      },
+      "materialRoles": [
+        "stonePale",
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 2,
+      "gltfMeshes": 2,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R03:2:-0.999,0.999,0.2"
+      }
+    },
+    {
+      "familyId": "R04",
+      "variant": 0,
+      "lod": 0,
+      "file": "R04-v0-l0.glb",
+      "sha256": "335aee61c72098af6b8187173cb37df4e11b9e239878df6036939507c37da294",
+      "bytes": 6848,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.398,
+          "y": -0.024,
+          "z": -0.386
+        },
+        "max": {
+          "x": 0.461,
+          "y": 0.164,
+          "z": 0.346
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R04:4:-0.398,0.461,0.164"
+      }
+    },
+    {
+      "familyId": "R04",
+      "variant": 0,
+      "lod": 1,
+      "file": "R04-v0-l1.glb",
+      "sha256": "bcd2a634090429421a9c8d6c75d9e177fa7f2729cfbfccc3125ecb126c80d2b7",
+      "bytes": 6848,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.398,
+          "y": -0.024,
+          "z": -0.386
+        },
+        "max": {
+          "x": 0.461,
+          "y": 0.164,
+          "z": 0.346
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R04:4:-0.398,0.461,0.164"
+      }
+    },
+    {
+      "familyId": "R04",
+      "variant": 0,
+      "lod": 2,
+      "file": "R04-v0-l2.glb",
+      "sha256": "679a6a18b8f85edc15cebcde20410ef204248992cef629e427e4d25c5ca37a91",
+      "bytes": 3968,
+      "triangleCount": 40,
+      "bounds": {
+        "min": {
+          "x": -0.398,
+          "y": -0.024,
+          "z": -0.187
+        },
+        "max": {
+          "x": 0.461,
+          "y": 0.164,
+          "z": 0.322
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R04:2:-0.398,0.461,0.164"
+      }
+    },
+    {
+      "familyId": "R05",
+      "variant": 0,
+      "lod": 0,
+      "file": "R05-v0-l0.glb",
+      "sha256": "9cccba986b4f0a14b0504f00dbc089673f2fbc9f66e40f58c2615dbf8dc07719",
+      "bytes": 6848,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.322,
+          "y": -0.024,
+          "z": -0.31
+        },
+        "max": {
+          "x": 0.385,
+          "y": 0.164,
+          "z": 0.269
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R05:4:-0.322,0.385,0.164"
+      }
+    },
+    {
+      "familyId": "R05",
+      "variant": 0,
+      "lod": 1,
+      "file": "R05-v0-l1.glb",
+      "sha256": "f68ea3d4350d2566244857619043f5746a15057b8935adbe4396cc9fd2a970ef",
+      "bytes": 6848,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -0.322,
+          "y": -0.024,
+          "z": -0.31
+        },
+        "max": {
+          "x": 0.385,
+          "y": 0.164,
+          "z": 0.269
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R05:4:-0.322,0.385,0.164"
+      }
+    },
+    {
+      "familyId": "R05",
+      "variant": 0,
+      "lod": 2,
+      "file": "R05-v0-l2.glb",
+      "sha256": "ee5e902d0b7cacb8fc33c1d82d99d6816781fe16de0fd62131c74c7d71c1042e",
+      "bytes": 3968,
+      "triangleCount": 40,
+      "bounds": {
+        "min": {
+          "x": -0.322,
+          "y": -0.024,
+          "z": -0.111
+        },
+        "max": {
+          "x": 0.385,
+          "y": 0.164,
+          "z": 0.246
+        }
+      },
+      "materialRoles": [
+        "stone"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "R05:2:-0.322,0.385,0.164"
+      }
+    },
+    {
+      "familyId": "D01",
+      "variant": 0,
+      "lod": 0,
+      "file": "D01-v0-l0.glb",
+      "sha256": "f390c727a41740bc177a25e5d9cfa70dd95fe541b189fc4b222a856ebfdf83f7",
+      "bytes": 6292,
+      "triangleCount": 72,
+      "bounds": {
+        "min": {
+          "x": -0.241,
+          "y": 0.012,
+          "z": -0.178
+        },
+        "max": {
+          "x": 0.246,
+          "y": 0.272,
+          "z": 0.144
+        }
+      },
+      "materialRoles": [
+        "litter"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D01:3:-0.241,0.246,0.272"
+      }
+    },
+    {
+      "familyId": "D01",
+      "variant": 0,
+      "lod": 1,
+      "file": "D01-v0-l1.glb",
+      "sha256": "2b62894ece284c11f381b5bdb8c36072e8c142461beb0d823b1de9d19143278d",
+      "bytes": 4564,
+      "triangleCount": 48,
+      "bounds": {
+        "min": {
+          "x": -0.241,
+          "y": 0.012,
+          "z": -0.176
+        },
+        "max": {
+          "x": 0.246,
+          "y": 0.272,
+          "z": 0.144
+        }
+      },
+      "materialRoles": [
+        "litter"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D01:3:-0.241,0.246,0.272"
+      }
+    },
+    {
+      "familyId": "D01",
+      "variant": 0,
+      "lod": 2,
+      "file": "D01-v0-l2.glb",
+      "sha256": "49a21fa3e73e320c2db56048e5329629cbce39063a6907b40d8169b858500292",
+      "bytes": 1680,
+      "triangleCount": 8,
+      "bounds": {
+        "min": {
+          "x": 0.163,
+          "y": 0.012,
+          "z": -0.097
+        },
+        "max": {
+          "x": 0.246,
+          "y": 0.272,
+          "z": 0.021
+        }
+      },
+      "materialRoles": [
+        "litter"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D01:1:0.163,0.246,0.272"
+      }
+    },
+    {
+      "familyId": "D02",
+      "variant": 0,
+      "lod": 0,
+      "file": "D02-v0-l0.glb",
+      "sha256": "c9f0524032f133c618a6b27911d5b64b793ed7887a08731b2058c4b4a9aa4515",
+      "bytes": 4528,
+      "triangleCount": 48,
+      "bounds": {
+        "min": {
+          "x": -0.185,
+          "y": 0,
+          "z": -0.219
+        },
+        "max": {
+          "x": 0.232,
+          "y": 0.13,
+          "z": 0.187
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D02:4:-0.185,0.232,0.13"
+      }
+    },
+    {
+      "familyId": "D02",
+      "variant": 0,
+      "lod": 1,
+      "file": "D02-v0-l1.glb",
+      "sha256": "565a56855509ebe52429bdffcfd48646362cfc5260d62cc0c004b212693c96de",
+      "bytes": 3376,
+      "triangleCount": 32,
+      "bounds": {
+        "min": {
+          "x": -0.193,
+          "y": 0,
+          "z": -0.219
+        },
+        "max": {
+          "x": 0.24,
+          "y": 0.13,
+          "z": 0.187
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D02:4:-0.193,0.24,0.13"
+      }
+    },
+    {
+      "familyId": "D02",
+      "variant": 0,
+      "lod": 2,
+      "file": "D02-v0-l2.glb",
+      "sha256": "73222f88f16f520f8beeeca6e5a7fe719942f2a67f6d2ad01acaae4571203abc",
+      "bytes": 2220,
+      "triangleCount": 16,
+      "bounds": {
+        "min": {
+          "x": -0.193,
+          "y": 0,
+          "z": -0.06
+        },
+        "max": {
+          "x": 0.24,
+          "y": 0.13,
+          "z": 0.168
+        }
+      },
+      "materialRoles": [
+        "deadWood"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D02:2:-0.193,0.24,0.13"
+      }
+    },
+    {
+      "familyId": "D03",
+      "variant": 0,
+      "lod": 0,
+      "file": "D03-v0-l0.glb",
+      "sha256": "b90a917b6f1f84c3cf6c1510b34c3cf52aa7d6381bdea47920dcaa701e86a563",
+      "bytes": 11392,
+      "triangleCount": 144,
+      "bounds": {
+        "min": {
+          "x": -0.188,
+          "y": 0,
+          "z": -0.229
+        },
+        "max": {
+          "x": 0.235,
+          "y": 0.09,
+          "z": 0.196
+        }
+      },
+      "materialRoles": [
+        "litter"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D03:4:-0.188,0.235,0.09"
+      }
+    },
+    {
+      "familyId": "D03",
+      "variant": 0,
+      "lod": 1,
+      "file": "D03-v0-l1.glb",
+      "sha256": "b9d45a3d932cae974c67315a3b6ecf1fe25c295486085301fd9dbe0469ec36fc",
+      "bytes": 11392,
+      "triangleCount": 144,
+      "bounds": {
+        "min": {
+          "x": -0.188,
+          "y": 0,
+          "z": -0.229
+        },
+        "max": {
+          "x": 0.235,
+          "y": 0.09,
+          "z": 0.196
+        }
+      },
+      "materialRoles": [
+        "litter"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D03:4:-0.188,0.235,0.09"
+      }
+    },
+    {
+      "familyId": "D03",
+      "variant": 0,
+      "lod": 2,
+      "file": "D03-v0-l2.glb",
+      "sha256": "b399c933a7b22e14b75c9ac2a506c18b259d0a31b302af641418ee85d40ebc3e",
+      "bytes": 6208,
+      "triangleCount": 72,
+      "bounds": {
+        "min": {
+          "x": -0.188,
+          "y": 0,
+          "z": -0.069
+        },
+        "max": {
+          "x": 0.235,
+          "y": 0.09,
+          "z": 0.177
+        }
+      },
+      "materialRoles": [
+        "litter"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "procedural-draft-1",
+        "signature": "D03:2:-0.188,0.235,0.09"
+      }
+    },
+    {
+      "familyId": "T11",
+      "variant": 0,
+      "lod": 0,
+      "file": "T11-v0-l0.glb",
+      "sha256": "bdb0a21e3900ae921371adf5e78e966663450d40e28ea4795bd556f57cf550ac",
+      "bytes": 47672,
+      "triangleCount": 328,
+      "bounds": {
+        "min": {
+          "x": -3.266,
+          "y": -0.011,
+          "z": -2.314
+        },
+        "max": {
+          "x": 3.84,
+          "y": 7.808,
+          "z": 3.041
+        }
+      },
+      "materialRoles": [
+        "barkRidge",
+        "foliagePine",
+        "foliageUnder"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T11:6:-3.266,3.84,7.808"
+      }
+    },
+    {
+      "familyId": "T11",
+      "variant": 0,
+      "lod": 1,
+      "file": "T11-v0-l1.glb",
+      "sha256": "76aa99bcf4598e29368e039f0635616b92ad2eff8971cdb5d91dea2ef066147f",
+      "bytes": 33680,
+      "triangleCount": 222,
+      "bounds": {
+        "min": {
+          "x": -3.266,
+          "y": -0.011,
+          "z": -2.314
+        },
+        "max": {
+          "x": 3.84,
+          "y": 7.808,
+          "z": 3.041
+        }
+      },
+      "materialRoles": [
+        "barkRidge",
+        "foliagePine",
+        "foliageUnder"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T11:6:-3.266,3.84,7.808"
+      }
+    },
+    {
+      "familyId": "T11",
+      "variant": 0,
+      "lod": 2,
+      "file": "T11-v0-l2.glb",
+      "sha256": "7393cfc03d23b951a3e67e30f67122339e5740e3885681ac07aaa6136e2db2bc",
+      "bytes": 21796,
+      "triangleCount": 132,
+      "bounds": {
+        "min": {
+          "x": -3.266,
+          "y": -0.011,
+          "z": -2.314
+        },
+        "max": {
+          "x": 3.84,
+          "y": 7.8,
+          "z": 3.041
+        }
+      },
+      "materialRoles": [
+        "barkRidge",
+        "foliagePine",
+        "foliageUnder"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T11:6:-3.266,3.84,7.8"
+      }
+    },
+    {
+      "familyId": "T12",
+      "variant": 0,
+      "lod": 0,
+      "file": "T12-v0-l0.glb",
+      "sha256": "944692aa37a59e8c5910b7a26e0ab6b750160d055449a6dec96f9b37e22f8dd4",
+      "bytes": 30792,
+      "triangleCount": 200,
+      "bounds": {
+        "min": {
+          "x": -2.029,
+          "y": -0.004,
+          "z": -1.831
+        },
+        "max": {
+          "x": 2.459,
+          "y": 7.86,
+          "z": 1.644
+        }
+      },
+      "materialRoles": [
+        "barkRidge",
+        "foliageFir",
+        "foliageUnder"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T12:9:-2.029,2.459,7.86"
+      }
+    },
+    {
+      "familyId": "T12",
+      "variant": 0,
+      "lod": 1,
+      "file": "T12-v0-l1.glb",
+      "sha256": "a6ba7416b22d70e7748a57f772db96343df0ad859a0e1e5083f467c070fe8fd0",
+      "bytes": 23916,
+      "triangleCount": 148,
+      "bounds": {
+        "min": {
+          "x": -1.991,
+          "y": -0.004,
+          "z": -1.747
+        },
+        "max": {
+          "x": 2.459,
+          "y": 7.86,
+          "z": 1.89
+        }
+      },
+      "materialRoles": [
+        "barkRidge",
+        "foliageFir",
+        "foliageUnder"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T12:9:-1.991,2.459,7.86"
+      }
+    },
+    {
+      "familyId": "T12",
+      "variant": 0,
+      "lod": 2,
+      "file": "T12-v0-l2.glb",
+      "sha256": "284d004b37fce907a59bb4666cde814b33e2122970b8e0fe5c8780320116f495",
+      "bytes": 13332,
+      "triangleCount": 68,
+      "bounds": {
+        "min": {
+          "x": -1.781,
+          "y": -0.004,
+          "z": -1.831
+        },
+        "max": {
+          "x": 2.459,
+          "y": 7.86,
+          "z": 1.606
+        }
+      },
+      "materialRoles": [
+        "barkRidge",
+        "foliageFir",
+        "foliageUnder"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            2,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T12:9:-1.781,2.459,7.86"
+      }
+    },
+    {
+      "familyId": "T13",
+      "variant": 0,
+      "lod": 0,
+      "file": "T13-v0-l0.glb",
+      "sha256": "8729155bf7e4ffaa7069798da6c76d4b8b3e3605c1f7dcea83094f7807f07e94",
+      "bytes": 50008,
+      "triangleCount": 341,
+      "bounds": {
+        "min": {
+          "x": -2.692,
+          "y": -0.024,
+          "z": -1.624
+        },
+        "max": {
+          "x": 1.628,
+          "y": 4.594,
+          "z": 1.668
+        }
+      },
+      "materialRoles": [
+        "barkSilver",
+        "foliageBirch",
+        "foliageUnder",
+        "barkScar"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.378,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 4,
+      "gltfMeshes": 4,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T13:7:-2.692,1.628,4.594"
+      }
+    },
+    {
+      "familyId": "T13",
+      "variant": 0,
+      "lod": 1,
+      "file": "T13-v0-l1.glb",
+      "sha256": "52e4b0c15e0fed376cc13a63231fb2c25e9a7c2c6556668c1e6c8de4c72804d2",
+      "bytes": 35316,
+      "triangleCount": 228,
+      "bounds": {
+        "min": {
+          "x": -2.692,
+          "y": -0.021,
+          "z": -1.624
+        },
+        "max": {
+          "x": 1.628,
+          "y": 4.594,
+          "z": 1.668
+        }
+      },
+      "materialRoles": [
+        "barkSilver",
+        "foliageBirch",
+        "foliageUnder",
+        "barkScar"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.378,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 4,
+      "gltfMeshes": 4,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T13:7:-2.692,1.628,4.594"
+      }
+    },
+    {
+      "familyId": "T13",
+      "variant": 0,
+      "lod": 2,
+      "file": "T13-v0-l2.glb",
+      "sha256": "7e99b3425f0150fdac1b955caa14ac04eb69d8eb4ad1d8f529beff9fd4b6b9c0",
+      "bytes": 21276,
+      "triangleCount": 128,
+      "bounds": {
+        "min": {
+          "x": -2.692,
+          "y": -0.024,
+          "z": -1.624
+        },
+        "max": {
+          "x": 1.628,
+          "y": 4.59,
+          "z": 1.668
+        }
+      },
+      "materialRoles": [
+        "barkSilver",
+        "foliageBirch",
+        "foliageUnder"
+      ],
+      "anchors": {
+        "trunk": {
+          "position": [
+            0,
+            1.377,
+            0
+          ],
+          "stable": true,
+          "role": "sign-support"
+        }
+      },
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "T13:6:-2.692,1.628,4.59"
+      }
+    },
+    {
+      "familyId": "R06",
+      "variant": 0,
+      "lod": 0,
+      "file": "R06-v0-l0.glb",
+      "sha256": "79796c0d8c4476cb0398a4c3869d53347d951938e303917b5abb69a343374d19",
+      "bytes": 5356,
+      "triangleCount": 42,
+      "bounds": {
+        "min": {
+          "x": -1.28,
+          "y": -0.12,
+          "z": -0.95
+        },
+        "max": {
+          "x": 1.23,
+          "y": 0.94,
+          "z": 0.98
+        }
+      },
+      "materialRoles": [
+        "stoneSlab"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R06:1:-1.28,1.23,0.94"
+      }
+    },
+    {
+      "familyId": "R06",
+      "variant": 0,
+      "lod": 1,
+      "file": "R06-v0-l1.glb",
+      "sha256": "c42db947b0557c964fd065342ea02ee2ba687d944df498183a9aafd62ae4806f",
+      "bytes": 5356,
+      "triangleCount": 42,
+      "bounds": {
+        "min": {
+          "x": -1.28,
+          "y": -0.12,
+          "z": -0.95
+        },
+        "max": {
+          "x": 1.23,
+          "y": 0.94,
+          "z": 0.98
+        }
+      },
+      "materialRoles": [
+        "stoneSlab"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R06:1:-1.28,1.23,0.94"
+      }
+    },
+    {
+      "familyId": "R06",
+      "variant": 0,
+      "lod": 2,
+      "file": "R06-v0-l2.glb",
+      "sha256": "39e64ae917189546b6cdc2d206ffd34cc07086b398935cadbf516856f9e3b22a",
+      "bytes": 4012,
+      "triangleCount": 28,
+      "bounds": {
+        "min": {
+          "x": -1.2,
+          "y": -0.12,
+          "z": -0.93
+        },
+        "max": {
+          "x": 1.22,
+          "y": 0.94,
+          "z": 0.93
+        }
+      },
+      "materialRoles": [
+        "stoneSlab"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R06:1:-1.2,1.22,0.94"
+      }
+    },
+    {
+      "familyId": "G09",
+      "variant": 0,
+      "lod": 0,
+      "file": "G09-v0-l0.glb",
+      "sha256": "2a2f414f0fca37cd92e8c917ef40d89bb7c81a9f80b1d67e09743578db7e4cda",
+      "bytes": 129012,
+      "triangleCount": 1560,
+      "bounds": {
+        "min": {
+          "x": -0.437,
+          "y": -0.008,
+          "z": -0.373
+        },
+        "max": {
+          "x": 0.397,
+          "y": 0.454,
+          "z": 0.321
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G09:27:-0.437,0.397,0.454"
+      }
+    },
+    {
+      "familyId": "G09",
+      "variant": 0,
+      "lod": 1,
+      "file": "G09-v0-l1.glb",
+      "sha256": "4bcfb98806253d0dcd7b90826afcf020228668cdec30988691f04ef60499a8da",
+      "bytes": 66224,
+      "triangleCount": 768,
+      "bounds": {
+        "min": {
+          "x": -0.438,
+          "y": -0.008,
+          "z": -0.311
+        },
+        "max": {
+          "x": 0.398,
+          "y": 0.455,
+          "z": 0.322
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G09:18:-0.438,0.398,0.455"
+      }
+    },
+    {
+      "familyId": "G09",
+      "variant": 0,
+      "lod": 2,
+      "file": "G09-v0-l2.glb",
+      "sha256": "789abc80c7ba5703df79a2f0a2baeab2c61efc527738778fe5aa4a09fbb1acd7",
+      "bytes": 34640,
+      "triangleCount": 372,
+      "bounds": {
+        "min": {
+          "x": -0.438,
+          "y": -0.008,
+          "z": -0.052
+        },
+        "max": {
+          "x": 0.399,
+          "y": 0.455,
+          "z": 0.324
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G09:11:-0.438,0.399,0.455"
+      }
+    },
+    {
+      "familyId": "R07",
+      "variant": 0,
+      "lod": 0,
+      "file": "R07-v0-l0.glb",
+      "sha256": "d3d673aff4472473be8f920554ce0ce0aae71b6ba21f5f6275ca4fa4885f871a",
+      "bytes": 3648,
+      "triangleCount": 24,
+      "bounds": {
+        "min": {
+          "x": -0.58,
+          "y": -0.08,
+          "z": -0.42
+        },
+        "max": {
+          "x": 0.59,
+          "y": 0.35,
+          "z": 0.42
+        }
+      },
+      "materialRoles": [
+        "stoneChip"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R07:1:-0.58,0.59,0.35"
+      }
+    },
+    {
+      "familyId": "R07",
+      "variant": 0,
+      "lod": 1,
+      "file": "R07-v0-l1.glb",
+      "sha256": "c6572d0e278a4bae0bebaa59b0eb9fda596b5f768727ee6c485ecd6871c5dcec",
+      "bytes": 3648,
+      "triangleCount": 24,
+      "bounds": {
+        "min": {
+          "x": -0.58,
+          "y": -0.08,
+          "z": -0.42
+        },
+        "max": {
+          "x": 0.59,
+          "y": 0.35,
+          "z": 0.42
+        }
+      },
+      "materialRoles": [
+        "stoneChip"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R07:1:-0.58,0.59,0.35"
+      }
+    },
+    {
+      "familyId": "R07",
+      "variant": 0,
+      "lod": 2,
+      "file": "R07-v0-l2.glb",
+      "sha256": "9821609ea0d0ea4e73cc161b2d9cd8ccbe0627dc2e7362606bcb825c7ad13d52",
+      "bytes": 2496,
+      "triangleCount": 12,
+      "bounds": {
+        "min": {
+          "x": -0.58,
+          "y": -0.08,
+          "z": -0.42
+        },
+        "max": {
+          "x": 0.59,
+          "y": 0.35,
+          "z": 0.42
+        }
+      },
+      "materialRoles": [
+        "stoneChip"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R07:1:-0.58,0.59,0.35"
+      }
+    },
+    {
+      "familyId": "W07",
+      "variant": 0,
+      "lod": 0,
+      "file": "W07-v0-l0.glb",
+      "sha256": "a154b59035260d847a30c5222b9c70e8ae00af03c4c0a33963b9abbfe06e0a2d",
+      "bytes": 13092,
+      "triangleCount": 100,
+      "bounds": {
+        "min": {
+          "x": -1.496,
+          "y": 0.005,
+          "z": -0.342
+        },
+        "max": {
+          "x": 1.537,
+          "y": 0.565,
+          "z": 0.341
+        }
+      },
+      "materialRoles": [
+        "fallenBark",
+        "woodHeart",
+        "woodRings"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "W07:3:-1.496,1.537,0.565"
+      }
+    },
+    {
+      "familyId": "W07",
+      "variant": 0,
+      "lod": 1,
+      "file": "W07-v0-l1.glb",
+      "sha256": "589528e3f1ba121b417b1db8b9492e3acc187d315a8f0e02b567f703e7ce3146",
+      "bytes": 11164,
+      "triangleCount": 80,
+      "bounds": {
+        "min": {
+          "x": -1.498,
+          "y": 0.005,
+          "z": -0.368
+        },
+        "max": {
+          "x": 1.536,
+          "y": 0.565,
+          "z": 0.332
+        }
+      },
+      "materialRoles": [
+        "fallenBark",
+        "woodHeart",
+        "woodRings"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "W07:3:-1.498,1.536,0.565"
+      }
+    },
+    {
+      "familyId": "W07",
+      "variant": 0,
+      "lod": 2,
+      "file": "W07-v0-l2.glb",
+      "sha256": "8fab53f9fbbe9eee2d5e13ce69aa93b487c29d331e2cc12209706fc7691a0802",
+      "bytes": 9248,
+      "triangleCount": 60,
+      "bounds": {
+        "min": {
+          "x": -1.493,
+          "y": 0.005,
+          "z": -0.302
+        },
+        "max": {
+          "x": 1.535,
+          "y": 0.565,
+          "z": 0.328
+        }
+      },
+      "materialRoles": [
+        "fallenBark",
+        "woodHeart",
+        "woodRings"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "W07:3:-1.493,1.535,0.565"
+      }
+    },
+    {
+      "familyId": "R08",
+      "variant": 0,
+      "lod": 0,
+      "file": "R08-v0-l0.glb",
+      "sha256": "bb617590a72c63e892e1ff462ba87a10e6d83268e326ce3309d8b36f33f97ee5",
+      "bytes": 5376,
+      "triangleCount": 42,
+      "bounds": {
+        "min": {
+          "x": -1.17,
+          "y": -0.54,
+          "z": -1.02
+        },
+        "max": {
+          "x": 1.29,
+          "y": 1.52,
+          "z": 1.03
+        }
+      },
+      "materialRoles": [
+        "stoneSlab"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R08:1:-1.17,1.29,1.52"
+      }
+    },
+    {
+      "familyId": "R08",
+      "variant": 0,
+      "lod": 1,
+      "file": "R08-v0-l1.glb",
+      "sha256": "8f58bc963b97bb72c4d8f8b898e44670700235c67377ce2778ed99ba864f18b0",
+      "bytes": 5376,
+      "triangleCount": 42,
+      "bounds": {
+        "min": {
+          "x": -1.17,
+          "y": -0.54,
+          "z": -1.02
+        },
+        "max": {
+          "x": 1.29,
+          "y": 1.52,
+          "z": 1.03
+        }
+      },
+      "materialRoles": [
+        "stoneSlab"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R08:1:-1.17,1.29,1.52"
+      }
+    },
+    {
+      "familyId": "R08",
+      "variant": 0,
+      "lod": 2,
+      "file": "R08-v0-l2.glb",
+      "sha256": "eae169edeb25d8f643683632bcc82267d4da10949e03989580eece256e3937dc",
+      "bytes": 4028,
+      "triangleCount": 28,
+      "bounds": {
+        "min": {
+          "x": -1.17,
+          "y": -0.54,
+          "z": -1.02
+        },
+        "max": {
+          "x": 1.29,
+          "y": 1.52,
+          "z": 1.03
+        }
+      },
+      "materialRoles": [
+        "stoneSlab"
+      ],
+      "anchors": {},
+      "parts": 1,
+      "gltfMeshes": 1,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "R08:1:-1.17,1.29,1.52"
+      }
+    },
+    {
+      "familyId": "G10",
+      "variant": 0,
+      "lod": 0,
+      "file": "G10-v0-l0.glb",
+      "sha256": "707cf36d34e962c2b6fa38d96f447e90faa894d95230c4115aa9c8d493ee9379",
+      "bytes": 78712,
+      "triangleCount": 936,
+      "bounds": {
+        "min": {
+          "x": -0.377,
+          "y": -0.008,
+          "z": -0.179
+        },
+        "max": {
+          "x": 0.331,
+          "y": 0.445,
+          "z": 0.291
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernYoungLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G10:17:-0.377,0.331,0.445"
+      }
+    },
+    {
+      "familyId": "G10",
+      "variant": 0,
+      "lod": 1,
+      "file": "G10-v0-l1.glb",
+      "sha256": "c1c2c93d1d8b5687ca0d84a35e32ad7b37a26d742628e3b290063882f6742d20",
+      "bytes": 50484,
+      "triangleCount": 576,
+      "bounds": {
+        "min": {
+          "x": -0.378,
+          "y": -0.008,
+          "z": -0.176
+        },
+        "max": {
+          "x": 0.332,
+          "y": 0.447,
+          "z": 0.292
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernYoungLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G10:14:-0.378,0.332,0.447"
+      }
+    },
+    {
+      "familyId": "G10",
+      "variant": 0,
+      "lod": 2,
+      "file": "G10-v0-l2.glb",
+      "sha256": "75b5b662f31f19ea1239a68715b8f22f5a8e5d47645a55671e24e6c7fbbb10af",
+      "bytes": 24180,
+      "triangleCount": 248,
+      "bounds": {
+        "min": {
+          "x": -0.167,
+          "y": -0.007,
+          "z": -0.01
+        },
+        "max": {
+          "x": 0.333,
+          "y": 0.447,
+          "z": 0.293
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernYoungLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G10:8:-0.167,0.333,0.447"
+      }
+    },
+    {
+      "familyId": "G11",
+      "variant": 0,
+      "lod": 0,
+      "file": "G11-v0-l0.glb",
+      "sha256": "e30c1f582b076be0c373e18a1e1a13eead307219539aeb14c24c5c1b23d9a730",
+      "bytes": 179348,
+      "triangleCount": 2184,
+      "bounds": {
+        "min": {
+          "x": -0.511,
+          "y": -0.009,
+          "z": -0.531
+        },
+        "max": {
+          "x": 0.532,
+          "y": 0.539,
+          "z": 0.461
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernMatureLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G11:37:-0.511,0.532,0.539"
+      }
+    },
+    {
+      "familyId": "G11",
+      "variant": 0,
+      "lod": 1,
+      "file": "G11-v0-l1.glb",
+      "sha256": "7b3cff0e16ca33bc6e01175e70d474216a2215aecc73d57379936ec6cad67e77",
+      "bytes": 81976,
+      "triangleCount": 960,
+      "bounds": {
+        "min": {
+          "x": -0.512,
+          "y": -0.008,
+          "z": -0.531
+        },
+        "max": {
+          "x": 0.533,
+          "y": 0.541,
+          "z": 0.462
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernMatureLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G11:22:-0.512,0.533,0.541"
+      }
+    },
+    {
+      "familyId": "G11",
+      "variant": 0,
+      "lod": 2,
+      "file": "G11-v0-l2.glb",
+      "sha256": "816a4f42030634528ec2269b9a34cdaa00e9a98cc1647199f36caaaa4c9c21d3",
+      "bytes": 45108,
+      "triangleCount": 496,
+      "bounds": {
+        "min": {
+          "x": -0.512,
+          "y": -0.008,
+          "z": -0.264
+        },
+        "max": {
+          "x": 0.534,
+          "y": 0.543,
+          "z": 0.463
+        }
+      },
+      "materialRoles": [
+        "fernStem",
+        "fernMatureLeaf",
+        "fernUnder"
+      ],
+      "anchors": {},
+      "parts": 3,
+      "gltfMeshes": 3,
+      "status": "procedural-draft",
+      "provenance": {
+        "source": "src/les-v2/assets.js",
+        "assetVersion": "reference-sculpt-1",
+        "signature": "G11:14:-0.512,0.534,0.543"
+      }
+    }
+  ]
+}
