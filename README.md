@@ -1,6 +1,6 @@
 # Травинки
 
-**[Открыть демку в браузере](https://travinki-demo.pages.dev/)**
+**[Запустить на GitHub Pages](https://2fairy.github.io/travinki/)** · [Открыть на Cloudflare Pages](https://travinki-demo.pages.dev/)
 
 Музыкальная демка проекта ЛЕС. Обычная и зимняя поляны используют общий рендерер. Основной вход — `music.html`. Исходники демки находятся в `src/les-music/`, модули рендерера — в `src/les-v2/`. Библиотеки для запуска включены в `vendor/`.
 
