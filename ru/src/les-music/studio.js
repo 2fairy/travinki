@@ -244,12 +244,13 @@ function applyWinterControls(values){
   }finally{applyingPreset=false;}
   syncPresetIndicator();
 }
-function leaveWinter(keepSnow=false){
+function leaveWinter(keepSnow=false,nextMusic){
   const previous=returnSettings;
   returnSettings=null;
   const {cosmic,...controls}=previous??ordinaryControls;
-  applyWinterControls({...controls,snow:keepSnow});
-  setCosmic(cosmic??{...state.cosmic,mode:0});
+  applyWinterControls({...controls,snow:keepSnow,melody:'score'});
+  const ordinary=cosmic && cosmic.mode!==9?cosmic:{...state.cosmic,mode:0,weights:null};
+  setCosmic(nextMusic??ordinary,true,true);
 }
 function chooseWinter(allowReturn){
   const current=currentWinterControls();
@@ -349,8 +350,7 @@ function save() {
   // Loading the studio always starts a regular show. Keep the listener's
   // earlier camera and tempo when saving unrelated edits during the preset.
   const stored=returnSettings
-    ? {...state,cosmic:returnSettings.cosmic,camera:returnSettings.camera,flightIntensity:returnSettings.flightIntensity,
-      travelRate:returnSettings.travelRate,shotSeconds:returnSettings.shotSeconds,
+    ? {...state,cosmic:returnSettings.cosmic,
       sound:{...state.sound,...Object.fromEntries(['bpm','seed','characterBars',...soundKeys].map(key=>[key,returnSettings[key]]))}}:state;
   try {saveSettings(stored); $('saved').textContent='Настройки показа обновлены';}
   catch {notice('Хранилище недоступно. Настройки действуют до закрытия.');}
@@ -804,7 +804,9 @@ function frame(now) {
 
 locations.forEach((id,i)=>$('scene').add(new Option(String(i+1).padStart(2,'0')+' · '+compositionName(id),id)));
 $('scene').onchange=()=>{
-  selectScene($('scene').value);
+  const id=$('scene').value;
+  if(winterActive())leaveWinter(true);
+  selectScene(id);
 };
 const lastSideChoice=new Map();
 for(const [id,side] of [['scene-prev',-1],['scene-next',1]]){
@@ -821,6 +823,7 @@ for(const [id,side] of [['scene-prev',-1],['scene-next',1]]){
     const origin=id+activeSite.id,others=pool.filter(site=>site.key!==lastSideChoice.get(origin));
     const candidates=others.length?others:pool;
     const dest=candidates[Math.floor(Math.random()*candidates.length)].key;
+    if(winterActive())leaveWinter(true);
     lastSideChoice.set(origin,dest);selectScene(dest);
   };
 }
@@ -1001,7 +1004,11 @@ $('settings').addEventListener('beforetoggle',event=>{
 for(const id of ['cosmic-home','cosmic-mode']){
   const select=$(id);
   cosmicScenes.forEach((name,i)=>select.add(new Option(name,i)));
-  select.onchange=()=>setCosmic({...state.cosmic,mode:Number(select.value)});
+  select.onchange=()=>{
+    const mode=Number(select.value);
+    if(winterActive() && mode!==9)leaveWinter(true,{...(returnSettings?.cosmic??state.cosmic),mode});
+    else setCosmic({...state.cosmic,mode});
+  };
 }
 const cosmicRanges=['density','motion','brightness','space','noise','texture','variation'];
 const weightsFor=s=>s.weights??cosmicScenes.map((_,i)=>i===s.mode?100:0);
@@ -1337,6 +1344,7 @@ function applyVariationLight(mode){
 }
 $('vary-camera').onclick=()=>{
   if(!activeSite || referencePose)return;
+  if(winterActive())leaveWinter(true);
   if(state.camera==='clearing')clearingFamilyShift=(clearingFamilyShift+rollInt(1,3))%4;
   fixedCamera=false;selectScene(nextLocation());
 };
@@ -1345,16 +1353,17 @@ $('vary-light').onclick=()=>{
   applyVariationLight(choices[rollInt(0,choices.length-1)]);
 };
 $('vary-sound').onclick=()=>{
-  const previous=state.cosmic;
   const winter=winterActive();
+  const previous=(winter && returnSettings?.cosmic) || state.cosmic;
   const choices=cosmicScenes.map((_,i)=>i).filter(i=>i!==9 && i!==previous.mode);
-  const mode=winter?9:choices[rollInt(0,choices.length-1)];
-  let seed=(previous.seed+rollInt(1,999998)-1)%999999+1;
-  if(winter && seed%3===previous.seed%3)seed=seed%999999+1;
-  setCosmic({...previous,mode,seed},true,true);
+  const mode=choices[rollInt(0,choices.length-1)];
+  const seed=(previous.seed+rollInt(1,999998)-1)%999999+1;
+  const next={...previous,mode,seed};
+  if(winter)leaveWinter(true,next);
+  else setCosmic(next,true,true);
   if(!referenceScore){
-    const preferred=winter?['trail','neighbours','fireflies'][seed%3]:sceneLight[mode];
-    const alternatives=(winter?winterLights:Object.keys(patternFamily)).filter(id=>id!==preferred);
+    const preferred=sceneLight[mode];
+    const alternatives=Object.keys(patternFamily).filter(id=>id!==preferred);
     const target=preferred===variationEffect()?alternatives[seed%alternatives.length]:preferred;
     if(player.playing)followingLight={mode:target,at:player.playedSeconds+.85};
     else applyVariationLight(target);
@@ -1609,7 +1618,7 @@ for(const id of ['mapping','palette','color','camera']){
   $(id).onchange=()=>{
     $(id).oninput();
   
-    if(id==='camera'){fixedCamera=false;beginReframe();clearingBeatOrigin=player.scoreBeat;clearingCamera?.reset();previousClearingTake=-1;}
+    if(id==='camera'){if(winterActive())leaveWinter(true);fixedCamera=false;beginReframe();clearingBeatOrigin=player.scoreBeat;clearingCamera?.reset();previousClearingTake=-1;}
     if(id==='camera' && requestedView){
       const url=new URL(location.href);url.searchParams.set('view',state.camera);history.replaceState(null,'',url);
     }
