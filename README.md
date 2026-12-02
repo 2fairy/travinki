@@ -15,3 +15,13 @@ From the repository root, run `python3 -m http.server 8767` and open [the demo](
 ## Publishing
 
 Push updates to `main` to publish the demo on GitHub Pages. The former Cloudflare address redirects visitors to the live demo.
+
+## Стабильная демка v1.0.0
+
+Десять полян, генеративный стереоэмбиент, снег и независимая смена камеры, музыки и светового рисунка. В этой версии восстановлена тёмная ночная подсветка грунта и крон. Каталог проверенных траекторий пересчитан для текущего леса. Интерфейс отслеживает изменения текста для перевода только при включённом английском языке.
+
+![Ночная поляна в работающей демке](docs/clearing.jpg)
+
+![Зимняя версия инсталляции](docs/winter.jpg)
+
+[Какие данные использует демка и что видит хостинг](docs/privacy.md) · [Релиз и известные ограничения](https://github.com/2fairy/travinki/releases/tag/v1.0.0)

@@ -4,7 +4,7 @@ import {softenCrown} from '../les-v2/soft-crown.js';
 import {createAsset} from '../les-v2/assets.js';
 import {treeVariantForDescriptor} from '../les-v2/tree-variants.js';
 import {queryLightOccluders,queryWalk} from '../les-v2/spatial.js';
-import {ribbonCatalog} from './ribbon-catalog.js';
+import {ribbonCatalog} from './ribbon-catalog.js?v=stable1';
 
 const montage=[
   ['walk','sky','fibres','arc','flight'],

@@ -16,7 +16,7 @@ import { GLTFLoader } from '../../vendor/three/examples/jsm/loaders/GLTFLoader.j
 import { buildLightGroups, chooseLod } from './scene-data.js';
 import { createAsset, MATERIAL_ROLES, R1_FAMILY_IDS, disposeAssetCache } from './assets.js?v=forest-bough2';
 import {REFERENCE_NATURE_IDS,woodlandTreeFamilies} from './reference-nature-assets.js?v=forest-bough2';
-import {addWoodlandDetail} from './woodland-material.js?v=forest-soil2';
+import {addWoodlandDetail} from './woodland-material.js?v=stable1';
 import {makeSurfaceTexture, surfaceTextureStyle} from './reference-materials.js?v=forest-soil2';
 import {snowSurfaceMaterial} from './snow-surfaces.js';
 import { legacyPathRectangles } from './export.js';
@@ -188,7 +188,7 @@ export function createScene(canvas,{onPick=()=>{},onPickNature=()=>{},onGround=(
   if(softCrowns && role==='barkSilver')mat.color.multiplyScalar(.85);
   if(role.startsWith('foliage')){
    mat.emissive.set(role==='foliageUnder'?'#285962':spec.color);
-   mat.emissiveIntensity=(role==='foliageUnder'?.28:crown?.33:.20)*ambientScale;
+   mat.emissiveIntensity=(role==='foliageUnder'?.28:.20)*ambientScale;
   }
   if(['fernLeaf','fernYoungLeaf','fernMatureLeaf'].includes(role)){
    mat.emissive.set(spec.color);

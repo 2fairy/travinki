@@ -495,9 +495,19 @@ export function translated(text){
 }
 export function localizeStudio(){
   const originals=new WeakMap(),originalAttrs=new WeakMap();
+  const observer=new MutationObserver(changes=>{
+    for(const c of changes){
+      if(c.type==='childList'){for(const n of c.addedNodes)tree(n);}
+      else localize(c.target);
+    }
+  });
   function setLanguage(next,updateUrl){
+    observer.disconnect();
     lang=next;document.documentElement.lang=lang;
-    try{localStorage.setItem('travinki-language',lang);}catch{}
+    // Remember an explicit choice. An ordinary visit needs no language write.
+    if(updateUrl || ['ru','en'].includes(url.searchParams.get('lang'))){
+      try{localStorage.setItem('travinki-language',lang);}catch{}
+    }
     const current=new URL(location.href);
     if(updateUrl){current.searchParams.set('lang',lang);history.replaceState(null,'',current);}
     const other=lang==='en'?'ru':'en';current.searchParams.set('lang',other);
@@ -509,7 +519,9 @@ export function localizeStudio(){
         e.preventDefault();setLanguage(other,true);
       };
     }
-    tree(document.documentElement);
+    // The source interface is Russian. Only English needs live translation.
+    if(updateUrl || lang==='en')tree(document.documentElement);
+    if(lang==='en')observer.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:attrs,childList:true,characterData:true});
   }
   const attrs=['title','alt','placeholder','aria-label','data-hint'];
   function localize(node){
@@ -540,11 +552,5 @@ export function localizeStudio(){
     while(walk.nextNode())localize(walk.currentNode);
   }
   setLanguage(lang,false);
-  new MutationObserver(changes=>{
-    if(lang!=='en')return;
-    for(const c of changes){
-      if(c.type==='childList'){for(const n of c.addedNodes)tree(n);}
-      else localize(c.target);
-    }
-  }).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:attrs,childList:true,characterData:true});
+
 }

@@ -6,14 +6,14 @@ import {showLightCue,patternFamily} from './show-light.js';
 import {chooseProgram} from './show-programs.js';
 import {createProgramStage} from './program-stage.js';
 import {createWalkResponse} from './walk-response.js';
-import {localizeStudio} from './studio-language.js?v=zone-panel';
+import {localizeStudio} from './studio-language.js?v=stable1';
 import {createBandScore,destinations} from './band-score.js?v=band-editor';
 import {createVision} from './vision.js';
 import {installMenuHints} from './menu-tabs.js';
 import {mantraStorageKey,restoreMantraComposition} from './mantra-composition.js';
 import {readCubeLoop} from './cube-score.js';
 import {createPinchLens} from './camera-route.js';
-import {createRibbonCoverage,advanceRibbon,planRibbonEdit,programShotAtBeat} from './camera-ribbon.js';
+import {createRibbonCoverage,advanceRibbon,planRibbonEdit,programShotAtBeat} from './camera-ribbon.js?v=stable1';
 import {bindSceneGestures} from './scene-gestures.js';
 import {createStripInspector} from './strip-inspector.js';
 import {placeForestSpeakers,forestMix} from './forest-speakers.js';
@@ -29,7 +29,7 @@ import {prepareForestWorld,dwellSeconds,sceneStarts} from './forest-world.js?v=z
 import {compositionName} from './clearings.js?v=loose-1';
 import {referenceChoices} from '../les-v2/world-reference.js';
 import {createLightOwner} from '../les-v2/light.js';
-import {createScene} from '../les-v2/scene.js?v=forest-bough2';
+import {createScene} from '../les-v2/scene.js?v=stable1';
 import {holidayInks,applyHolidayInks} from './holiday-light.js';
 import {winterPreset,readSeasonSettings} from './winter-preset.js?v=season-camera';
 import {createClearingCamera} from './camera-clearing.js?v=waltz3';
@@ -524,6 +524,7 @@ $('preview-light').onclick=()=>{
 function accent() {
   return state.accents[state.scene] ??= {region:'',color:'#ffac76'};
 }
+// The endpoint is set by the Connect button. Only an active output follows scene changes.
 function connectOutput() {
   if (!registry || !endpoint) return;
   reportOutput('Ожидание приёмника…');
@@ -575,12 +576,16 @@ function selectScene(id,restart=false){
   lineRouting.load(next);inspector.load(project,registry);orbitPose=null;
   dwell=0;flightSeconds=0;state.scene=id;$('scene').value=id;
   $('region').replaceChildren(new Option('Без акцента',''),...project.objects.map(o=>new Option(o.name,o.id)));
-  if(!project.objects.some(o=>o.id===accent().region))accent().region='';
+  // Scene rotation is tab history. Persist settings only if a saved accent needs repair.
+  const activeAccent=accent();
+  if(activeAccent.region && !project.objects.some(o=>o.id===activeAccent.region)){
+    activeAccent.region='';save();
+  }
   $('region').value=accent().region;$('tint').value=accent().color;$('tint').disabled=!accent().region;
   syncCameraControls();
   if(fixedCamera)pose=flightPose(route(0),next.close,ground,0,'flight');
   else if(!pose)pose=currentShot().at(0);
-  dirty=true;syncTransport();save();
+  dirty=true;syncTransport();
   if(requestedScene){const url=new URL(location.href);url.searchParams.set('scene',id);history.replaceState(null,'',url);}
 }
 function stopPlayback(){
@@ -1544,6 +1549,7 @@ $('export').onclick=async()=>{
 function stopMic(){
   micRequest++;micPending=false;mic.stop();captureMessage('Выберите источник');resetSignal();syncTransport();
 }
+// Enumerate inputs only after capture succeeds. Device IDs stay in this page.
 async function listMicrophones(request){
   const devices=await navigator.mediaDevices.enumerateDevices?.().catch(()=>[]);
   if(request!==micRequest || !mic.active)return;
