@@ -17,7 +17,7 @@ export const FAMILY_IDS = Object.freeze([
   'S01','S02','S03','S04','S05',
   'G01','G02','G03','G04','G05','G06','G07','G08',
   'M01','M02','M03','R01','R02','R03','R04','R05','D01','D02','D03',
-  ...REFERENCE_NATURE_IDS,
+  'T14','G12',...REFERENCE_NATURE_IDS,
 ]);
 
 // sRGB base colours only; scene lighting and local TD response remain renderer-owned.
@@ -794,6 +794,33 @@ function finalise(id, variant, lod, parts) {
 }
 
 /** Return cached geometry draft. variant 0–2 for T01–03, 0–1 otherwise; LOD 0–2. */
+function clearingPlant(id,lod,b){
+  if(id!=='T14' && id!=='G12')return false;
+  const palm=id==='T14';
+  if(palm)b.lowpolyTaper('barkRidge',[[0,0,0],[.04,1.8,0],[.36,3.55,.09],[.52,4.7,.16]],.23,.12);
+  const leaves=palm?10:17,faces=[];
+  for(let i=0;i<leaves;i++){
+    const angle=i*2.39996,cos=Math.cos(angle),sin=Math.sin(angle);
+    const spread=palm?1.8+.35*Math.sin(i):.40+.53*(i/leaves);
+    const origin=palm?[.52,4.7,.16]:[0,.05,0];
+    const point=(r,y,w=0)=>[origin[0]+r*cos-w*sin,origin[1]+y,origin[2]+r*sin+w*cos];
+    const base=point(0,0),tip=point(spread,palm?-.32+.2*Math.cos(i):1.24-.7*i/leaves);
+    const mid=point(spread*.52,palm?.54:.42),width=palm?.26:.11;
+    const left=point(spread*.5,palm?.37:.36,width),right=point(spread*.5,palm?.37:.36,-width);
+    faces.push([base,mid,left],[left,mid,tip],[base,right,mid],[mid,right,tip]);
+    if(palm && lod<2){
+      for(let j=1;j<=5;j++){
+        const f=j/6,root=point(spread*f,.52*Math.sin(f*Math.PI)-.26*f);
+        for(const side of [-1,1])faces.push([root,point(spread*(f+.07),root[1]-origin[1],side*.09),
+          point(spread*(f+.19),root[1]-origin[1]-.25,side*.44*(1-.45*f))]);
+      }
+    }
+  }
+  // Thin leaves are visible from the path below and from aerial shots.
+  b.flatFaces(palm?'fernMatureLeaf':'fernYoungLeaf',faces.concat(faces.map(face=>[...face].reverse())));
+  return true;
+}
+
 export function createAsset(familyId, { variant = 0, lod = 0 } = {}) {
   if (!FAMILY_IDS.includes(familyId)) throw new RangeError(`Unknown nature family: ${familyId}`);
   if (!Number.isInteger(lod) || lod < 0 || lod > 2) throw new RangeError('lod must be 0, 1 or 2');
@@ -802,7 +829,7 @@ export function createAsset(familyId, { variant = 0, lod = 0 } = {}) {
   const key = `${familyId}:${variant}:${lod}`;
   if (cache.has(key)) return cache.get(key);
   const b = builder(lod);
-  if (buildReferenceNature(familyId,lod,b) || buildLowPolyProps(familyId,variant,lod,b) || buildLowPolyGround(familyId,variant,lod,b)) { /* Dedicated low-poly families. */ }
+  if (clearingPlant(familyId,lod,b) || buildReferenceNature(familyId,lod,b) || buildLowPolyProps(familyId,variant,lod,b) || buildLowPolyGround(familyId,variant,lod,b)) { /* Dedicated low-poly families. */ }
   else if (familyId.startsWith('T')) tree(familyId, variant, lod, b);
   else if (familyId.startsWith('W')) wood(familyId, variant, lod, b);
   else if (familyId.startsWith('S')) shrub(familyId, variant, lod, b);

@@ -529,3 +529,27 @@ body:has(#line-scope[open]) .stage>:not(canvas):not(.opening-still){visibility:h
  #scope-bands>div{grid-template-columns:70px 58px minmax(10px,1fr) 106px;gap:4px}
  .scope-actions{gap:4px}.scope-actions button{padding:5px 8px;min-height:36px}
 }
+
+/* Navigation, quick controls and disclosures share a text axis inside each group. */
+#settings-title{font-size:21px;line-height:1.15;letter-spacing:-.025em}
+#settings .settings-header{padding-block:var(--space-control);align-items:center}
+#settings[data-level=section] .settings-header{gap:var(--space-tight)}
+#settings #settings-back{border-radius:12px;background:var(--wash);flex:none}
+#settings .settings-link{display:grid;grid-template-columns:24px minmax(0,1fr) 14px;gap:10px;
+  min-height:48px;margin-top:14px;padding:8px 12px;border-radius:10px;background:var(--wash);
+  text-align:left;color:var(--ink);font-size:16px;line-height:1.2}
+#settings .settings-link .section-symbol{width:21px;height:21px;justify-self:center}
+#settings .settings-link svg:last-child{opacity:.68}
+#settings .program-controls{padding-bottom:0}
+#settings #home-sound{padding-bottom:0}
+#settings [data-page=home] .settings-link+.setting{margin-inline-start:24px}
+#settings .drawer-page .setting,#settings .drawer-page .setting-range{line-height:1.3}
+#settings .settings-disclosure[open]>.group-rows{padding-inline-start:var(--space-control)}
+#settings .settings-disclosure>summary{font-size:14px;font-weight:600}
+#settings [data-page=home] #home-variants{margin-block:var(--space-section) var(--space-related)}
+@media(max-width:380px){#settings [data-page=home] .settings-link+.setting{margin-inline-start:12px}}
+
+#settings .drawer-heading{flex:1;min-width:0}
+#settings .drawer-parent{display:none}
+#settings[data-level=section] .drawer-parent{display:block;color:#b1b1b1;font-size:11px;line-height:1.3}
+#settings .settings-header #settings-title{font-size:21px;font-weight:600;line-height:1.15;margin:0}

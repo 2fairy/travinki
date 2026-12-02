@@ -5,7 +5,7 @@
   <title>ЛЕС · Музыкальная студия</title><link rel="icon" href="assets/les-music/favicon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0c1b22">
-  <link rel="stylesheet" href="src/les-music/studio.css?v=band-editor">
+  <link rel="stylesheet" href="src/les-music/studio.css?v=zone-panel">
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body class="opening">
@@ -67,18 +67,18 @@
   <section class="studio-panel show-drawer" id="settings" popover="manual" aria-label="Настройки студии">
     <header class="settings-header">
       <button id="settings-back" type="button" aria-label="Назад к пульту" title="Назад к пульту" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <h2 id="settings-title" tabindex="-1">Пульт показа</h2><a class="lang-link" href="?lang=en" aria-label="English">EN</a><div id="drawer-close"></div>
+      <div class="drawer-heading"><span class="drawer-parent">Настройки</span><h2 id="settings-title" tabindex="-1">Настройки</h2></div><a class="lang-link" href="?lang=en" aria-label="English">EN</a><div id="drawer-close"></div>
     </header>
     <div class="settings-sections">
       <section class="drawer-page" data-page="home" aria-label="Пульт показа">
       <p id="external-sound-hint" class="setting-hint" hidden>Источник звука подключён извне. Чтобы настроить эмбиент, отключите его в «Подключениях».</p>
         <div class="program-controls">
           <label class="setting"><span>Режим показа</span><select id="show-program"><option value="" hidden disabled>Свой показ</option><option value="winter">Новогодняя орбита</option><option value="path">Тропа</option><option value="dialogue">Перекличка</option><option value="fibres">Волокна</option><option value="current">Течение</option></select></label>
-          <button type="button" class="row-action" id="program-variation"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Ещё вариант этого режима</button>
+          <button type="button" class="row-action" id="program-variation"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Другой вариант</button>
         </div>
         <div id="home-sound">
-          <button type="button" class="settings-link" data-open-page="music">Звук<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-          <label class="setting"><span>Музыкальная сцена</span><select id="cosmic-home"></select></label>
+          <button type="button" class="settings-link" data-open-page="music"><svg class="section-symbol" aria-hidden="true"><use href="#i-note"/></svg>Звук<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <label class="setting"><span>Композиция</span><select id="cosmic-home"></select></label>
           <div hidden>
           <label class="setting"><span>Характер звука</span><select id="sound-character" title="Автомикс меняет характер по тактам. Выберите характер, чтобы закрепить его."><option value="auto">Автомикс</option><option value="0">Воздух</option><option value="1">Пульс</option><option value="2">Масса</option><option value="custom" disabled>Свой</option></select></label>
           <p class="setting-hint" id="mix-status"><output id="character-current"></output></p>
@@ -88,12 +88,12 @@
           </div>
           </div>
         </div>
-        <button type="button" class="settings-link" data-open-page="scene">Камера и поляна<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="settings-link" data-open-page="scene"><svg class="section-symbol" aria-hidden="true"><use href="#i-camera"/></svg>Камера и поляна<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <label class="setting"><span>Ракурс</span><select id="camera" title="Автомонтаж чередует ракурсы. Выбор плана закрепляет способ съёмки."><option value="auto">Автомонтаж</option><option value="cuts" hidden>Быстрый монтаж</option><option value="clearing">Над поляной</option><option value="walk">От первого лица</option><option value="sky">С высоты</option><option value="flight">Вдоль гирлянды</option><option value="fibres">Деталь</option></select></label>
-        <button type="button" class="settings-link" data-open-page="light">Свет<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="settings-link" data-open-page="light"><svg class="section-symbol" aria-hidden="true"><use href="#i-sun"/></svg>Свет<svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <label class="setting"><span>Рисунок</span><select id="effect" title="Чередовать рисунки или закрепить один эффект"><option value="auto">Чередовать</option></select></label>
         <div id="home-variants">
-            <button id="pin-experiment" class="row-action" type="button"><svg aria-hidden="true"><use href="#i-bookmark"/></svg>Сохранить вариант показа</button>
+            <button id="pin-experiment" class="row-action" type="button"><svg aria-hidden="true"><use href="#i-bookmark"/></svg>Сохранить вариант</button>
             <details id="saved-shows" class="settings-disclosure" hidden><summary>Сохранённые варианты · <span id="saved-count"></span></summary><div id="pinned-experiments" role="group" aria-label="Сохранённые варианты"></div></details>
         </div>
         <details class="settings-disclosure"><summary>Файл настроек</summary><div class="group-rows">
@@ -104,12 +104,12 @@
         </div></details>
         <details class="settings-disclosure"><summary>Параметры показа</summary><div class="group-rows">      
           <label class="setting"><span>Строка состояния</span><input id="summary-toggle" type="checkbox"></label>
-          <button class="row-action" id="reset-show">Сбросить свет и камеру показа</button>
+          <button class="row-action" id="reset-show">Сбросить свет и камеру</button>
         </div></details>
       </section>
       <section class="drawer-page" data-page="music" aria-label="Настройки звука" hidden>
       <div id="grass-controls" hidden>
-        <label class="setting"><span>Музыкальная сцена</span><select id="cosmic-mode"></select></label>
+        <label class="setting"><span>Композиция</span><select id="cosmic-mode"></select></label>
         <div class="group-rows">
           <div class="setting-range"><label for="cosmic-density">Плотность фраз</label><output id="cosmic-density-value" for="cosmic-density"></output><input id="cosmic-density" type="range" min="0" max="100" step="1"></div>
           <div class="setting-range"><label for="cosmic-motion">Скорость развития</label><output id="cosmic-motion-value" for="cosmic-motion"></output><input id="cosmic-motion" type="range" min="0" max="100" step="1"></div>
@@ -122,7 +122,7 @@
           <button type="button" class="row-action" id="cosmic-solo">Только основная сцена</button>
         </div></details>
         <details class="settings-disclosure"><summary>Фразы инструментов</summary><div class="group-rows">
-          <div class="setting-range"><label for="cosmic-variation">Свобода перестановки</label><output id="cosmic-variation-value" for="cosmic-variation"></output><input id="cosmic-variation" type="range" min="0" max="100" step="1"></div>
+          <div class="setting-range"><label for="cosmic-variation">Вариативность</label><output id="cosmic-variation-value" for="cosmic-variation"></output><input id="cosmic-variation" type="range" min="0" max="100" step="1"></div>
           <div id="cosmic-locks" class="group-rows"></div>
         </div></details>
         <details class="settings-disclosure"><summary>Шум и фактура</summary><div class="group-rows">
@@ -130,7 +130,7 @@
         </div></details>
         <details class="settings-disclosure"><summary>Вариант и длительность</summary><div class="group-rows">
           <label class="setting"><span>После цикла</span><select id="cosmic-after"><option value="0">Повторить</option><option value="1">Новый вариант</option><option value="2">Следующая сцена</option></select></label>
-          <label class="setting"><span>Длительность цикла, с</span><input id="cosmic-seconds" type="number" min="10" max="300" step="1" inputmode="numeric"></label>
+          <label class="setting"><span>Длина цикла, с</span><input id="cosmic-seconds" type="number" min="10" max="300" step="1" inputmode="numeric"></label>
           <label class="setting"><span>Номер варианта</span><input id="cosmic-seed" type="number" min="1" max="999999" step="1" inputmode="numeric"></label>
           <button type="button" class="row-action" id="cosmic-vary"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Новый вариант</button>
           <div hidden>
@@ -235,5 +235,5 @@ build(str(folder))</pre>
 </dialog>
 
 <script type="module" src="src/les-music/presentation-controls.js?v=scope-map"></script>
-<script type="module" src="src/les-music/studio.js?v=winter-shuffle-exit" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
+<script type="module" src="src/les-music/studio.js?v=zone-panel" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
 </body></html>

@@ -1,4 +1,7 @@
 const english={
+  'Другой вариант':'Another variation','Сохранить вариант':'Save variation',
+  'Сбросить свет и камеру':'Reset lights and camera','Композиция':'Composition',
+  'Вариативность':'Variation','Длина цикла, с':'Cycle length, s','Настройки':'Settings','Камера':'Camera','Свет':'Light','Звук':'Sound','Пульт':'Studio',
   "ЛЕС · Музыкальная студия": "Travinki | A fibre-optic clearing",
   "Музыкальная световая сцена": "Fibre-optic clearing",
   "Лес с оптоволоконной инсталляцией. Чтобы осмотреться, используйте стрелки, WASD или потяните сцену.": "A forest clearing planted with optical fibres. Drag or use the arrow keys or WASD to look around.",

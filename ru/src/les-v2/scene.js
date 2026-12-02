@@ -14,7 +14,7 @@ import { ShaderPass } from '../../vendor/three/examples/jsm/postprocessing/Shade
 import { FXAAShader } from '../../vendor/three/examples/jsm/shaders/FXAAShader.js';
 import { GLTFLoader } from '../../vendor/three/examples/jsm/loaders/GLTFLoader.js';
 import { buildLightGroups, chooseLod } from './scene-data.js';
-import { createAsset, MATERIAL_ROLES, R1_FAMILY_IDS, disposeAssetCache } from './assets.js';
+import { createAsset, MATERIAL_ROLES, R1_FAMILY_IDS, disposeAssetCache } from './assets.js?v=plant-zones';
 import {REFERENCE_NATURE_IDS} from './reference-nature-assets.js';
 import {addWoodlandDetail} from './woodland-material.js?v=floor2';
 import {makeSurfaceTexture, surfaceTextureStyle} from './reference-materials.js?v=floor2';
