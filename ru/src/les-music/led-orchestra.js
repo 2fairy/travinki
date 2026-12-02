@@ -62,7 +62,7 @@ export function createLedPhrases(){
       const group=e.group??instrumentGroup(e.type),bank=notes[(group+e.seed%3)%3];
       if(bank.length===2)bank.shift();
       const duration=e.duration??(e.type==='drone'?2.08:[1.20,1.52,.54][group]);
-      bank.push({start:e.audioTime,duration,group,level:Math.min(1,Math.sqrt(e.level*4)),
+      bank.push({start:e.audioTime,duration,group,kind:e.kind,hz:e.hz,level:Math.min(1,Math.sqrt(e.level*4)),
         origin:.12+.58*((Math.log2(Math.max(1,e.hz))* .37+e.seed*.019)%1)});
     },
     frame(time){

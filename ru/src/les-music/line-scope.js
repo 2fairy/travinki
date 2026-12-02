@@ -72,8 +72,16 @@ export function createSavedLineRouting(){
   };
 }
 
-export function createFrequencyScope({toggle,panel,close,caption,list,level,destination,edges,onFocusBand}){
-  let selected=null;
+export function createFrequencyScope({toggle,panel,close,caption,list,level,keys,destination,voiceAtBand,swap,locked,edges,onFocusBand}){
+  const help=document.getElementById('scope-help'),hint='Выберите эффект справа или перетащите частоту на другую строку.';
+  const descriptions={
+    bank:'Усиливает волну света поперёк поляны.',ribbon:'Проявляет светящуюся линию вдоль волокон.',
+    spark:'Добавляет короткие искры на волокнах.',crest:'Усиливает передний край светового импульса.',
+    width:'Расширяет световую волну.',hue:'Сдвигает оттенок светящихся волокон.',
+    tree:'Усиливает искры рядом с деревьями.',sky:'Поднимает яркость леса.',tint:'Меняет тон неба.',
+    travel:'Приближает камеру к её цели.',lift:'Приподнимает камеру.',lens:'Сужает угол обзора.'
+  };
+  let selected=null,dragged=null;
   function select(index){
     if(index===selected)return;
     selected=index;
@@ -87,15 +95,31 @@ export function createFrequencyScope({toggle,panel,close,caption,list,level,dest
     const track=document.createElement('div'),fill=document.createElement('i');
     const unit=edges[i]>=1000?1000:1;
     label.textContent=format(edges[i]/unit)+'–'+format(upper/unit)+(unit===1?' Гц':' кГц');
-    row.tabIndex=0;
+    row.tabIndex=0;label.draggable=true;row.draggable=true;
+    row.ondragstart=e=>{
+      if(locked()){e.preventDefault();return;}
+      dragged=i;e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move';
+    };
+    row.ondragover=e=>{if(dragged!==null&&!locked())e.preventDefault();};
+    row.ondrop=e=>{e.preventDefault();if(dragged!==null&&!locked())swap(dragged,i);dragged=null;};
+    row.ondragend=()=>{dragged=null;};
     row.onpointerenter=e=>{if(e.pointerType!=='touch')select(i);};
     row.onpointerleave=e=>{if(e.pointerType!=='touch')select(null);};
-    row.onpointerdown=e=>{if(e.pointerType==='touch'){e.preventDefault();select(selected===i?null:i);}};
+    row.onpointerdown=e=>{if(e.pointerType==='touch'&&!e.target.closest('select')){e.preventDefault();select(selected===i?null:i);}};
     row.onfocus=()=>select(i);row.onblur=()=>select(null);
     track.className='scope-track';
-    const target=document.createElement('span');target.className='scope-target';
-    track.append(fill);row.append(label,track,target);list.append(row);
-    return {row,fill,target};
+    const target=document.createElement('select');target.className='scope-target';
+    target.setAttribute('aria-label',label.textContent);
+    for(const [key,name] of keys)target.add(new Option(name,key));
+    target.onfocus=()=>select(i);target.onblur=()=>select(null);
+    target.onchange=()=>{
+      const other=bars.findIndex((_,j)=>destination(j)===target.value);
+      if(other>=0)swap(i,other);
+    };
+    const voice=document.createElement('small');voice.className='scope-voice';
+    track.append(fill);row.append(label,voice,track,target);list.append(row);
+    return {row,fill,target,voice};
+
   });
   toggle.onclick=()=>{
     for(const popup of document.querySelectorAll(':popover-open'))popup.hidePopover();
@@ -104,20 +128,24 @@ export function createFrequencyScope({toggle,panel,close,caption,list,level,dest
   };
   close.onclick=()=>panel.close();
   panel.addEventListener('close',()=>{
-    select(null);
+    dragged=null;select(null);
     toggle.setAttribute('aria-expanded','false');
     toggle.focus({preventScroll:true});
   });
   return (frame,now,name)=>{
     if(!panel.open)return;
-    if(caption.textContent!==name)caption.textContent=name;
+    if(caption.dataset.source!==name){caption.dataset.source=name;caption.textContent=name;}
+    const detail=selected===null?hint:descriptions[destination(selected)];
+    if(help.dataset.detail!==detail){help.dataset.detail=detail;help.textContent=detail;}
 
     const db=frame?.rawRms>0?Math.round(20*Math.log10(frame.rawRms)):'−∞';
     const reading=db+' дБFS';
-    if(level.textContent!==reading)level.textContent=reading;
-    bars.forEach(({fill,target},i)=>{
+    if(level.dataset.reading!==reading){level.dataset.reading=reading;level.textContent=reading;}
+    bars.forEach(({fill,target,voice},i)=>{
       const name=destination(i);
-      if(target.textContent!==name)target.textContent=name;
+      if(target.value!==name)target.value=name;
+      target.disabled=locked();
+      const sound=voiceAtBand(i);if(voice.dataset.sound!==sound){voice.dataset.sound=sound;voice.textContent=sound;}
       fill.style.transform='scaleX('+Math.sqrt(Math.min(1,Math.max(0,frame?.bands[i]||0)))+')';
     });
   };

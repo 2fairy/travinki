@@ -1,4 +1,4 @@
-import {readAmbient} from './cosmic-score.js';
+import {readAmbient} from './cosmic-score.js?v=waltz3';
 import {arrangements} from './industrial-score.js';
 import {modes} from './light-modes.js';
 
@@ -42,8 +42,10 @@ export function decodeSettingsFile(text,scenes){
   check([0,320,640,960,1280].includes(studio.pixels)&&['mix','quad','bass','voices','keys','noise','room'].includes(studio.stem)&&typeof studio.endpoint==='string');
   check(object(studio.touch)&&Array.isArray(studio.touch.sections));
   if(show.program!==undefined)check(['path','dialogue','fibres','current'].includes(show.program)&&number(show.programSeed,1,999999)&&number(show.entry,0,Number.MAX_SAFE_INTEGER));
+  if(l.bandOrder!==undefined)check(Array.isArray(l.bandOrder)&&l.bandOrder.length===12&&new Set(l.bandOrder).size===12&&l.bandOrder.every(i=>number(i,0,11)));
   // Restore only known keys when merging into the live state.
   show.camera=Object.fromEntries(['camera','flightIntensity','shotSeconds','travelRate','smoothness','motion','skyRoll'].map(k=>[k,c[k]]));
   show.light=Object.fromEntries(['mode','snow','melody','neighbours','nightTone','contourMix','light','mapping','palette','color','solo','cadence','shuffle','bandSeed','bandOffset'].map(k=>[k,l[k]]));
+  if(l.bandOrder)show.light.bandOrder=l.bandOrder;
   return {show,studio};
 }

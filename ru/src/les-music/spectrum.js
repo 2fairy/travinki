@@ -246,6 +246,10 @@ export function createSpectrumField(registry) {
           peak=showSample.emission**2*amount*dynamics.gain;
           hue=showSample.hue;
           saturation=showSample.saturation;
+          if(features.editedMapping && dynamics.vision?.roles){
+            peak=Math.min(1,peak+.30*visionLight(dynamics.vision,coords.field,point.row)*amount*dynamics.gain*(1-peak));
+            hue+=75*dynamics.vision.roles.hue;
+          }
           profile[weights]=1;
           profile[weights+1]=showSample.shaft;
           profile[weights+2]=showSample.shaft*.96;

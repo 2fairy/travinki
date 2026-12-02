@@ -1,12 +1,13 @@
-import {createSavedLineRouting,createFrequencyScope} from './line-scope.js?v=scope-map';
+import {createSavedLineRouting,createFrequencyScope} from './line-scope.js?v=band-editor';
 import {createClearingRotation} from './clearing-rotation.js';
-import {encodeSettingsFile,decodeSettingsFile} from './settings-file.js?v=scope-map';
+import {encodeSettingsFile,decodeSettingsFile} from './settings-file.js?v=band-editor';
 import {scenes as cosmicScenes,parts as cosmicParts,readAmbient,winterBeatSeconds} from './cosmic-score.js?v=waltz3';
 import {showLightCue,patternFamily} from './show-light.js';
 import {chooseProgram} from './show-programs.js';
 import {createProgramStage} from './program-stage.js';
 import {createWalkResponse} from './walk-response.js';
-import {createBandScore} from './band-score.js';
+import {localizeStudio} from './studio-language.js';
+import {createBandScore,destinations} from './band-score.js?v=band-editor';
 import {createVision} from './vision.js';
 import {installMenuHints} from './menu-tabs.js';
 import {mantraStorageKey,restoreMantraComposition} from './mantra-composition.js';
@@ -16,9 +17,9 @@ import {createRibbonCoverage,advanceRibbon,planRibbonEdit,programShotAtBeat} fro
 import {bindSceneGestures} from './scene-gestures.js';
 import {createStripInspector} from './strip-inspector.js';
 import {placeForestSpeakers,forestMix} from './forest-speakers.js';
-import {createLedPhrases} from './led-orchestra.js';
+import {createLedPhrases} from './led-orchestra.js?v=band-editor';
 import {arrangements,characterAt,characters,soundKeys,barDuration} from './industrial-score.js';
-import {createIndustrialPlayer,exportIndustrial} from './grass-resonance.js?v=waltz3';
+import {createIndustrialPlayer,exportIndustrial} from './grass-resonance.js?v=band-editor';
 import {setupShowLog} from './show-log.js?v=holiday';
 import {createRenderQuality} from './render-quality.js?v=scene-start';
 import {bindFlightInput} from './flight-input.js?v=aim-2';
@@ -38,12 +39,13 @@ import {configureMusicFibres} from './fibres.js?v=bright-tips-2';
 import {createPlayer,createMic,encodeWav} from './audio.js?v=external-input-2';
 import {cameraSpeed} from './score.js?v=hollow-1';
 import {loadSettings,saveSettings,presentationPreset} from './storage.js?v=holiday';
-import {createSpectrumField,quiet,edges} from './spectrum.js?v=active-bands';
+import {createSpectrumField,quiet,edges} from './spectrum.js?v=band-editor';
 import {createConductor,lightRandom,modes} from './light-modes.js?v=premiere-1';
 import {woodlandBackdrop} from './woodland.js?v=scene-start';
 import {musicOutput} from './td-output.js';
 
 const $=id=>document.getElementById(id);
+localizeStudio();
 const phoneRender=matchMedia('(pointer: coarse) and (max-width: 950px), (pointer: coarse) and (max-height: 540px)').matches;
 const renderQuality=createRenderQuality(window.devicePixelRatio,phoneRender);
 const holidayTitle='Новогодняя орбита';
@@ -155,11 +157,24 @@ const presentation=!comparison && new URL(location.href).searchParams.get('show'
 if(presentation)Object.assign(state,presentationPreset,{scene:'WR-01',volume:70,palette:'spectrum',accents:{}});
 let fixedCamera=comparison;
 const lineRouting=createSavedLineRouting();
-let focusedBand=null,focusMask,focusRGB;
+let focusedBand=null,focusMask,focusRGB,scopeAim=null,scopeLook=null;
+const voiceNames={bass:'Бас',cloud:'Облако',choir:'Хор',key:'Клавиши',crystal:'Кристаллы',lead:'Солист'};
+function voiceAtBand(index){
+  if(mic.active)return inputKind==='mic'?'Микрофон':'Звук вкладки';
+  if(!player.playing)return 'Пауза';
+  let best=null;
+  for(const bank of latestNotes??[])for(const n of bank){
+    if(n.hz>=edges[index]&&n.hz<edges[index+1]&&n.kind&&(!best||n.level*(1-n.phase)>best.level*(1-best.phase)))best=n;
+  }
+  return best?voiceNames[best.kind]:'Смесь частот';
+}
 const drawFrequencyScope=createFrequencyScope({toggle:$('line-scope-toggle'),panel:$('line-scope'),close:$('scope-close'),
-  caption:$('scope-source'),list:$('scope-bands'),level:$('scope-level'),destination:i=>currentScore().destination(i)[1],edges,onFocusBand:index=>{focusedBand=index;dirty=true;}});
+  caption:$('scope-source'),list:$('scope-bands'),level:$('scope-level'),keys:destinations,destination:i=>currentScore().destination(i)[0],voiceAtBand,locked:()=>!!referenceScore,
+  swap:(a,b)=>{if(!referenceScore){bandScore.swap(a,b);dirty=true;}},edges,onFocusBand:index=>{focusedBand=index;scopeAim=null;dirty=true;}});
 let lastMeterTime=-Infinity;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+$('scope-follow').checked=!reducedMotion.matches;
+$('scope-follow').onchange=()=>{scopeAim=null;dirty=true;};
 if(comparison)Object.assign(state,{scene:'WR-01',camera:'flight',solo:false,shuffle:true});
 const requestedScene=new URL(location.href).searchParams.get('scene');
 const locations=referenceChoices().map(([id])=>id);
@@ -298,7 +313,7 @@ function restartReference(){
 }
 const currentScore=()=>referenceScore??bandScore;
 function resetSignal() {
-  bandScore=createBandScore(state.bandSeed,bandScore.offset);vision=createVision();
+  bandScore=createBandScore(state.bandSeed,bandScore.offset,null,bandScore.manualOrder);vision=createVision();
   if(referenceScore)restartReference();
   ledPhrases.clear();
   conductor=createConductor(conductor.mode,lightRandom(state.bandSeed??217),program?.effects);lastFeatures=null;levels=quiet();hasSignal=false;signalTime=0;dirty=true;world?.sites.forEach(s=>s.score?.reset());
@@ -387,14 +402,15 @@ function illuminate(dt,active) {
   if(active){
     const heard=levels.character;
     const cue=heard && heard.family!=='quiet' && heard.family!=='rustle'?heard.mode:null;
-    lastFeatures=(referenceConductor??conductor).tick(levels,dt,!referenceScore && state.shuffle,cue,false,state.cadence);
+    lastFeatures=(referenceConductor??conductor).tick(levels,dt,!referenceScore && !$('line-scope').open && state.shuffle,cue,false,state.cadence);
     lastFeatures.hueOffset=0;
     lastFeatures.program=referenceScore?null:program?.program;
     lastFeatures.arrangement=player===industrial && !mic.active?industrial.scoreArrangement:undefined;
     const previousPhrase=lastFeatures.vision?.phrase??0;
     lastFeatures.vision=vision(levels,dt);
-    const roles=currentScore().tick(levels,dt,!referenceScore && state.shuffle,state.cadence,lastFeatures.vision.phrase!==previousPhrase,lastFeatures.onset);
+    const roles=currentScore().tick(levels,dt,!referenceScore && !$('line-scope').open && state.shuffle,state.cadence,lastFeatures.vision.phrase!==previousPhrase,lastFeatures.onset);
     lastFeatures.vision.roles=roles;
+    lastFeatures.editedMapping=!!bandScore.manualOrder && !referenceScore;
     if(heard){
       lastFeatures.gain=lastFeatures.fade*lastFeatures.vision.liveGain;
       if(!referenceScore && heard.family!=='quiet' && heard.family!=='rustle'){
@@ -464,6 +480,16 @@ function illuminate(dt,active) {
     for(let i=0;i<focusMask.length;i++){
       const gain=.09+.91*focusMask[i];
       for(let c=0;c<3;c++)focusRGB[3*i+c]=full[3*i+c]*gain;
+    }
+    if($('scope-follow').checked && !referencePose){
+      let weight=0,x=0,y=0,z=0;
+      for(let i=0;i<registry.length;i++){
+        const point=registry[i].position,k=activeSite.offset+i;
+        if(!point || focusMask[k]<=0)continue;
+        const w=focusMask[k]**3*Math.max(full[3*k],full[3*k+1],full[3*k+2]);
+        weight+=w;x+=point.x*w;y+=point.y*w;z+=point.z*w;
+      }
+      scopeAim=weight?{x:x/weight,y:y/weight,z:z/weight}:null;
     }
     view.setFrame(focusRGB);
   }
@@ -701,7 +727,22 @@ function update(now) {
         p.y=Math.max(p.y,ground(p.x,p.z)+.15);
       }
       // A detail close to the eye has a shallower field than a wide forest view.
+      if(lastFeatures?.editedMapping && playing && !referencePose && !reducedMotion.matches){
+        const {travel,lift,lens}=lastFeatures.vision.roles;
+        const p=displayPose.position,t=displayPose.target;
+        displayPose={...displayPose,position:{x:p.x+(t.x-p.x)*travel*.10,
+          y:Math.max(ground(p.x,p.z)+.15,p.y+.9*lift),z:p.z+(t.z-p.z)*travel*.10},
+          fov:Math.max(28,(displayPose.fov??54)-6*lens)};
+      }
       if(referencePose)displayPose=referencePose;
+      if(!referencePose && (scopeLook || (scopeAim && $('scope-follow').checked))){
+        const following=focusedBand!==null && scopeAim && $('scope-follow').checked;
+        const target=following?scopeAim:displayPose.target;
+        scopeLook??={...displayPose.target};
+        for(const axis of ['x','y','z'])scopeLook[axis]+=(target[axis]-scopeLook[axis])*(-Math.expm1(-dt/.42));
+        if(!following && Math.hypot(...['x','y','z'].map(k=>scopeLook[k]-target[k]))<.12)scopeLook=null;
+        if(scopeLook)displayPose={...displayPose,target:{...scopeLook}};
+      }
       const eye=displayPose.position,subject=displayPose.target;
       const distance=Math.hypot(subject.x-eye.x,subject.y-eye.y,subject.z-eye.z);
       const quality=view.renderer.getPixelRatio()/Math.min(window.devicePixelRatio,1.5);
@@ -1381,7 +1422,7 @@ function renderPins(){
   }));
 }
 function captureShow(){
-  const light=Object.fromEntries(lightKeys.map(key=>[key,state[key]]));light.mode=conductor.mode;light.bandOffset=bandScore.offset;
+  const light=Object.fromEntries(lightKeys.map(key=>[key,state[key]]));light.mode=conductor.mode;light.bandOffset=bandScore.offset;if(bandScore.manualOrder)light.bandOrder=bandScore.manualOrder;
   return {scene:state.scene,camera:Object.fromEntries(['camera','flightIntensity','shotSeconds','travelRate','smoothness','motion','skyRoll'].map(key=>[key,state[key]])),sound:industrial.settings,light,trackInterval:state.trackInterval,
     ...(program?{program:program.program,programSeed:program.seed,entry:program.entry}:{}),
     accent:structuredClone(accent()),strips:structuredClone(state.stripSettings[state.scene]??{})};
@@ -1398,14 +1439,14 @@ function restoreShow(pin,done){
     if(!world || !view){state.scene=pin.scene;$('scene').value=pin.scene;}
     if(state.scene!==pin.scene)return;
     if([0,30,60,120].includes(pin.trackInterval))setOrchestraInterval(pin.trackInterval);
-    const {bandOffset,...light}=pin.light;
+    const {bandOffset,bandOrder,...light}=pin.light;
     Object.assign(state,light,readSeasonSettings(light,pin.sound),pin.camera);
     $('camera').value=state.camera;syncFlightControl();
     for(const key of ['travelRate','smoothness','motion']){$(key).value=state[key];$(key).oninput();}
     $('sky-roll').checked=state.skyRoll;
     state.bandSeed=light.bandSeed??pin.sound.seed;
     conductor=createConductor(light.mode,lightRandom(state.bandSeed),program?.effects);
-    bandScore=createBandScore(state.bandSeed,bandOffset,bandScore.field);
+    bandScore=createBandScore(state.bandSeed,bandOffset,bandScore.field,bandOrder);
     state.accents[state.scene]=structuredClone(pin.accent);
     state.stripSettings[state.scene]=structuredClone(pin.strips);refreshReceiveLevels();neighbourWave?.reset();
     $('region').value=pin.accent.region;$('tint').value=pin.accent.color;$('tint').disabled=!pin.accent.region;

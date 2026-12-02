@@ -5,7 +5,7 @@
   <title>ЛЕС · Музыкальная студия</title><link rel="icon" href="assets/les-music/favicon.svg" type="image/svg+xml">
   <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#0c1b22">
-  <link rel="stylesheet" href="src/les-music/studio.css?v=studio-icons">
+  <link rel="stylesheet" href="src/les-music/studio.css?v=band-editor">
   <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body class="opening">
@@ -67,7 +67,7 @@
   <section class="studio-panel show-drawer" id="settings" popover="manual" aria-label="Настройки студии">
     <header class="settings-header">
       <button id="settings-back" type="button" aria-label="Назад к пульту" title="Назад к пульту" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <h2 id="settings-title" tabindex="-1">Пульт показа</h2><div id="drawer-close"></div>
+      <h2 id="settings-title" tabindex="-1">Пульт показа</h2><a class="lang-link" href="?lang=en" aria-label="English">EN</a><div id="drawer-close"></div>
     </header>
     <div class="settings-sections">
       <section class="drawer-page" data-page="home" aria-label="Пульт показа">
@@ -213,8 +213,11 @@
     <div class="scope-status"><h2 id="scope-source">Пауза</h2><output id="scope-level" aria-label="Уровень входа" aria-live="off">−∞ дБFS</output></div>
     <button id="scope-close" type="button" class="icon" aria-label="Закрыть осциллограф" title="Закрыть" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
   </header>
+  <p id="scope-help">Выберите эффект справа или перетащите частоту на другую строку.</p>
   <div id="scope-bands" role="group" aria-label="Уровни по частотам"></div>
   <div class="scope-actions" role="group" aria-label="Карта частот">
+    <label class="scope-follow"><input type="checkbox" id="scope-follow" checked> Следить камерой</label>
+    <a class="lang-link" href="?lang=en" aria-label="English">EN</a>
     <button type="button" id="reference-bands" aria-pressed="false" title="Зафиксировать карту и ракурс">Зафиксировать</button>
     <button type="button" id="shuffle-bands" title="Перемешать назначения частот"><svg aria-hidden="true"><use href="#i-shuffle"/></svg>Перемешать</button>
   </div>
@@ -232,5 +235,5 @@ build(str(folder))</pre>
 </dialog>
 
 <script type="module" src="src/les-music/presentation-controls.js?v=scope-map"></script>
-<script type="module" src="src/les-music/studio.js?v=season-camera" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
+<script type="module" src="src/les-music/studio.js?v=band-editor" onerror="document.getElementById('loading').textContent='Не удалось загрузить студию. Обновите страницу.'"></script>
 </body></html>

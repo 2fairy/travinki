@@ -1,7 +1,7 @@
 import {defaults, sceneDuration, chapter, names, barDuration, beat} from './industrial-score.js';
 
 const moduleURL=new URL('./industrial-processor.js',import.meta.url);
-const cosmicURL=new URL('./cosmic-processor.js?v=waltz3',import.meta.url);
+const cosmicURL=new URL('./cosmic-processor.js?v=band-editor',import.meta.url);
 const loaded=new WeakMap(), cosmicLoaded=new WeakMap();
 function prepare(ctx,cosmic=false){
   const cache=cosmic?cosmicLoaded:loaded;

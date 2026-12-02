@@ -73,7 +73,7 @@ class CosmicProcessor extends AudioWorkletProcessor{
     const fadeProgress=this.fadeStart===null?1:Math.min(1,(this.frame+index-this.fadeStart)/(sampleRate*this.fadeSpan));
     this.notes.push({...e,age,far,struck,group,send:far?1.45:e.kind==='bass'?.07:struck?.36:.52,
       table:far?this.table(e):null,phase0:e.phase*size,release:null,entry:age>0?0:fadeProgress,entrySpan:this.fadeSpan});
-    if(notify&&!this.exporting)this.port.postMessage({strike:true,group,type:lampFor[e.kind],hz:e.hz,level:e.g,
+    if(notify&&!this.exporting)this.port.postMessage({strike:true,group,kind:e.kind,type:lampFor[e.kind],hz:e.hz,level:e.g,
       duration:Math.min(e.d,8),seed:this.s.seed,pan:e.pan,audioTime:currentTime+index/sampleRate});
   }
   process(inputs,outputs){
