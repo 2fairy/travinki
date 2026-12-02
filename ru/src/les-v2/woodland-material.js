@@ -32,14 +32,17 @@ export function addWoodlandDetail(material, kind, texture) {
       vec3 bed = mix(vec3(1.02,.84,.73),vec3(.86,1.08,.82),moss);
       bed = mix(bed,vec3(1.22,1.01,.76),litter*.62);
       diffuseColor.rgb *= bed * (.72 + humus*.52 + litter*.36);`;
+    const detailChannel=kind==='bark'?'g':'r';
     shader.fragmentShader = shader.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       vec3 p = woodlandPoint;
-      ${kind === 'soil' ? floorDetail : `float grain = texture2D(woodlandTile, (${coordinates}) * .45).r;`}
+      ${kind === 'soil' ? floorDetail : `float grain = texture2D(woodlandTile, (${coordinates}) * .45).${detailChannel};`}
+      ${kind==='bark'?'diffuseColor.rgb *= .70 + .43*smoothstep(.22,.80,grain);':''}
       ${gaps}`);
+
     if (kind === 'crown') return;
     // A weak cool sky return on exposed faces. Ground vertex colours include
     // the existing contact shade beneath trunks and stones.
-    const tint = kind === 'soil' ? 'vec3(.009, .011, .012) * vColor.rgb'
+    const tint = kind === 'soil' ? 'vec3(.041, .040, .032) * vColor.rgb'
       : kind === 'bark' ? 'vec3(.010, .013, .015)' : 'vec3(.015, .018, .020)';
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
       float skyFacing = dot(normal, normalize(mat3(viewMatrix)*vec3(-.44,.78,.45)));

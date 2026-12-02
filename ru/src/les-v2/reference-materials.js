@@ -41,11 +41,12 @@ function forestFloorTexture(){
   }
   for(let n=0;n<640;n++){
     const x=sample(n,0,1241)*size,y=sample(n,1,723)*size;
-    const angle=sample(n,2,1751)*Math.PI*2,dx=Math.cos(angle),dy=Math.sin(angle);
-    const length=2+sample(n,3,677)*5,width=n%6===0?1.7:.65;
+    const angle=sample(n,2,1751)*2.5+3*pattern(x/size,y/size,4,4,131),dx=Math.cos(angle),dy=Math.sin(angle);
+    const leaf=n%6===0,length=leaf?3+sample(n,3,677)*4:2+sample(n,3,677)*6,width=leaf?2.45:.65;
     for(let j=Math.floor(y-length);j<=y+length;j++)for(let k=Math.floor(x-length);k<=x+length;k++){
       const along=((k-x)*dx+(j-y)*dy)/length,across=(-(k-x)*dy+(j-y)*dx)/width;
-      const ink=Math.max(0,1-along*along-across*across);
+      const taper=leaf?Math.max(.05,1-Math.abs(along)):.86;
+      const ink=Math.max(0,1-along*along-(across/taper)**2);
       const i=(((j+size)%size)*size+(k+size)%size)*4+2;
       data[i]=Math.max(data[i],Math.round(ink*220));
     }
@@ -64,6 +65,9 @@ export function makeSurfaceTexture(style) {
       const tone=.65*pattern(u,v,6,7,811)+.35*pattern(u,v,19,21,733);
       const offset=(j*size+i)*4;
       data[offset]=Math.round(255*tone);
+      // Directional fissures share the detail tile with the foliage mask.
+      const ridge=pattern(u,v,24,3,471)+.24*pattern(u,v,47,9,639);
+      data[offset+1]=Math.round(255*Math.min(1,ridge));
       data[offset+3]=255;
     }
     return {data,size};

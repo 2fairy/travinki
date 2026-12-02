@@ -46,34 +46,25 @@ export function distantStands(project){
   return stands;
 }
 
-// Two broad areas of forest floor, baked once into the terrain's existing vertex colours.
-export function tintForestFloor(geometry,seed,sites){
+// Bake habitat-scale colour into the existing grid. Neighbouring clearings
+// share the field, so crossing a site boundary cannot restart a pattern.
+export function tintForestFloor(geometry,seed){
   let hash=2166136261;
   for(const c of String(seed))hash=Math.imul(hash^c.charCodeAt(0),16777619);
-  const angle=(hash>>>0)/4294967296*Math.PI*2;
-  const sin=Math.sin(angle),cos=Math.cos(angle);
+  const phase=(hash>>>0)/4294967296*Math.PI*2;
   const {position,color}=geometry.attributes;
-  function patch(x,z,rx,rz){
-    const d=x*x/(rx*rx)+z*z/(rz*rz);
-    const t=Math.max(0,1-d);
-    return t*t*(3-2*t);
-  }
+  const stride=geometry.parameters.widthSegments+1;
   for(let i=0;i<position.count;i++){
-    let x=position.getX(i),z=-position.getY(i)+3;
-    if(sites){
-      let nearest,dist=Infinity;
-      for(const site of sites.values()){
-        const d=(x-site.x)**2+(z-site.z)**2;
-        if(d<dist){nearest=site;dist=d;}
-      }
-      x-=nearest.x;z-=nearest.z;
-    }
-    const u=x*cos+z*sin,v=z*cos-x*sin;
-    const bend=1.4*Math.sin(v*.23);
-    const moss=patch(u+4+bend,v-1,7,13);
-    const soil=patch(u-6+bend,v+4,6,10);
-    color.setXYZ(i,color.getX(i)*(1+.40*moss+.12*soil),
-      color.getY(i)*(1+.28*moss-.17*soil),color.getZ(i)*(1-.13*moss-.30*soil));
+    const x=position.getX(i),z=-position.getY(i),h=position.getZ(i);
+    const left=i%stride===0?i:i-1,right=i%stride===stride-1?i:i+1;
+    const up=i<stride?i:i-stride,down=i+stride>=position.count?i:i+stride;
+    const hollow=(position.getZ(left)+position.getZ(right)+position.getZ(up)+position.getZ(down))*.25-h;
+    const patch=Math.sin(.24*x+phase+.9*Math.sin(.13*z))*.24+Math.cos(.16*z-.10*x)*.20;
+    const moss=Math.min(1,Math.max(0,.40+patch+3*hollow));
+    // Broad exposed soil reads between the strips even at walking height.
+    const cover=moss*moss*(3-2*moss);
+    color.setXYZ(i,color.getX(i)*(1.74-.94*cover),color.getY(i)*(.46+.72*cover),
+      color.getZ(i)*(.29+.47*cover));
   }
   color.needsUpdate=true;
 }
@@ -100,7 +91,13 @@ export function shadeGround(geometry,base,descriptors){
       const weight=Math.max(0,1-dx*dx-dz*dz);
       const shade=1-(tree ? .45 : .36)*weight*weight;
       const at=(z*stride+x)*3;
-      for(let c=0;c<3;c++)colors.array[at+c]=Math.max(base[at+c]*.46,colors.array[at+c]*shade);
+      const contact=weight*weight;
+      // Warm fallen needles under trees; damp green margins around stones.
+      const r=tree?1+.09*contact:1-.08*contact;
+      const g=tree?1-.035*contact:1+.10*contact;
+      colors.array[at]=Math.max(base[at]*.46,colors.array[at]*shade*r);
+      colors.array[at+1]=Math.max(base[at+1]*.46,colors.array[at+1]*shade*g);
+      colors.array[at+2]=Math.max(base[at+2]*.42,colors.array[at+2]*shade*(1-.12*contact));
     }
   }
   colors.needsUpdate=true;

@@ -2,7 +2,7 @@ import {treeSparks} from './tree-sparks.js';
 // The sky samples one baked panorama; each clearing uses one ground-detail mesh.
 import * as THREE from 'three';
 import {queryWalk} from '../les-v2/spatial.js';
-import {shadeGround,tintForestFloor} from './depth-forest.js?v=moss-1';
+import {shadeGround,tintForestFloor} from './depth-forest.js?v=forest-soil2';
 import {snowSurfaceMaterial} from '../les-v2/snow-surfaces.js';
 
 const tau=Math.PI*2;
@@ -156,7 +156,7 @@ export function woodlandBackdrop(scene,ground,sites,index,skyEnergy,skylight,ton
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
   const patches=Array.from(sites.values(),site=>groundCover(site,ground,random,material,index,compact?48:105));
   scene.add(...patches);
-  return {bounce,shadeGround,tintForestFloor:(grid,terrainSeed)=>tintForestFloor(grid,terrainSeed,sites),
+  return {bounce,shadeGround,tintForestFloor,
     setSnowOnSurfaces(enabled){
       if(enabled && !snowMaterial)snowMaterial=snowSurfaceMaterial(material,'groundCover');
       for(const patch of patches)patch.material=enabled?snowMaterial:material;

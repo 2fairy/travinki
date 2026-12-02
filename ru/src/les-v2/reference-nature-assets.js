@@ -12,24 +12,53 @@ export const REFERENCE_NATURE_SOLIDS = Object.freeze({
   ]},
 });
 
-function pine(b) {
+// Separate boughs share the existing foliage and underside batches. The same
+// branch tips anchor every LOD; only the number of rim facets changes.
+export const woodlandTreeFamilies = new Set(['T11','T12','T13']);
+function bough(b,role,x,y,z,rx,rz,height,angle,lod){
+  // Each spray narrows to a hanging tip. The gaps between neighbouring
+  // sprays remain in the silhouette even when the foliage texture mips out.
+  const count=[7,6,4][lod],faces=[],under=[];
+  const axis=[x,y+.76*height,z],base=[x,y+.19*height,z];
+  const point=(a,r,h)=>[x+Math.cos(a)*rx*r,y+h*height,z+Math.sin(a)*rz*r];
+  for(let i=0;i<count;i++){
+    const a=angle+i*2*Math.PI/count;
+    const spread=.88+.16*Math.cos(3*a+angle);
+    const fork=.90*Math.PI/count;
+    const left=point(a-fork,.54,.22),right=point(a+fork,.56,.27);
+    const tip=point(a+.06,spread,-.03+.16*Math.sin(3*a));
+    faces.push([axis,right,tip],[axis,tip,left]);
+    under.push([base,tip,right],[base,left,tip]);
+  }
+  b.flatFaces(role,faces);b.flatFaces('foliageUnder',under);
+}
+
+function pine(b,lod,woodland) {
   const bark='barkRidge';
-  b.lowpolyTaper(bark,[[0,0,0],[.05,2.4,0],[.48,5.1,.10],[.86,6.96,.35]],.52,.19);
+  b.lowpolyTaper(bark,[[0,0,0],[.05,2.4,0],[.48,5.1,.10],[.86,6.96,.35]],.52,.19,woodland);
   b.lowpolyTaper(bark,[[.24,3.35,.06],[1.07,4.68,.03],[2.35,5.66,-.62],[3.13,6.39,-.62]],.26,.045);
   b.lowpolyTaper(bark,[[.48,4.82,.14],[-.41,5.28,.27],[-1.65,6.05,.31],[-2.56,6.56,.48]],.21,.038);
   b.lowpolyTaper(bark,[[.36,4.16,.08],[.38,5.10,.52],[.43,5.77,1.43],[.4,6.46,2.13]],.18,.035);
+  if(woodland){
+    bough(b,'foliagePine',-1.95,6.12,.42,1.58,1.35,1.03,.22,lod);
+    bough(b,'foliagePine',2.45,5.94,-.55,1.54,1.27,1.16,.83,lod);
+    bough(b,'foliagePine',.66,6.79,.65,2.13,1.70,1.27,1.44,lod);
+    return;
+  }
   b.lowpolyCrown('foliagePine',{x:.61,z:.19,bottom:6.18,height:1.62,rx:3.60,rz:2.38,rotation:.18,sides:13,profile:4,undersideRole:'foliageUnder'});
 }
 
-function spruce(b, lod) {
-  b.lowpolyTaper('barkRidge',[[0,0,0],[.03,2.2,0],[-.14,5.4,.03],[.11,7.64,.06]],.33,.05);
+function spruce(b, lod,woodland) {
+  b.lowpolyTaper('barkRidge',[[0,0,0],[.03,2.2,0],[-.14,5.4,.03],[.11,7.64,.06]],.33,.05,woodland);
   const tiers=[[1.62,2.51,2.12],[3.24,2.04,1.73],[4.73,1.80,1.27],[6.03,1.83,.92]];
   tiers.forEach(([bottom,height,radius],i)=>{
     const facets=lod===0?9:lod===1?7:6;
     const rim=Array.from({length:facets},(_,j)=>{
       const angle=i*.43 + j*Math.PI*2/facets;
       const irregular=1+.16*Math.cos(angle*3+i*.8)+.10*Math.sin(angle*5+i);
-      return [Math.cos(angle)*radius*irregular, bottom+.22*Math.sin(angle*2+i), Math.sin(angle)*radius*.80*irregular];
+      const droop=woodland ? .34*radius*Math.cos(3*angle+i):0;
+      const reach=woodland?1+.16*Math.cos(3*angle+i):1;
+      return [Math.cos(angle)*radius*irregular*reach,bottom+.22*Math.sin(angle*2+i)-droop,Math.sin(angle)*radius*.80*irregular*reach];
     });
     const tip=[.10*Math.sin(i+1),bottom+height,.08*Math.cos(i)];
     const underside=[0,bottom+.20,0];
@@ -46,14 +75,18 @@ function spruce(b, lod) {
   });
 }
 
-function birch(b, lod) {
+function birch(b, lod,woodland) {
   const bark='barkSilver';
-  const taper=(points,root,tip)=>b.lowpolyTaper(bark,points.map(([x,y,z])=>[x,y*.77,z]),root,tip);
-  const rings=taper([[0,0,0],[-.16,1.32,.02],[-.40,3.7,-.05],[-.37,5.28,.08]],.154,.028);
+  const taper=(points,root,tip,flare=false)=>b.lowpolyTaper(bark,points.map(([x,y,z])=>[x,y*.77,z]),root,tip,flare);
+  const rings=taper([[0,0,0],[-.16,1.32,.02],[-.40,3.7,-.05],[-.37,5.28,.08]],.154,.028,woodland);
   taper([[-.24,2.60,-.02],[-.52,3.36,-.05],[-1.03,4.24,-.13],[-1.10,5.02,-.15]],.087,.021);
   taper([[-.34,3.50,.01],[-.23,4.0,.06],[.41,4.56,.10],[.62,5.06,.18]],.059,.016);
   taper([[-.65,3.81,-.10],[-.91,4.03,-.06],[-1.46,4.38,.23],[-1.83,4.79,.28]],.048,.012);
-  b.lowpolyCrown('foliageBirch',{x:-.55,z:.09,bottom:3.73,height:.86,rx:1.88,rz:1.57,rotation:.26,sides:12,profile:6,undersideRole:'foliageUnder'});
+  if(woodland){
+    bough(b,'foliageBirch',-1.54,3.55,.29,.90,.76,.98,.31,lod);
+    bough(b,'foliageBirch',.41,3.62,.11,.99,.85,1.07,1.16,lod);
+    bough(b,'foliageBirch',-.53,4.12,-.16,1.10,.96,.96,.68,lod);
+  }else b.lowpolyCrown('foliageBirch',{x:-.55,z:.09,bottom:3.73,height:.86,rx:1.88,rz:1.57,rotation:.26,sides:12,profile:6,undersideRole:'foliageUnder'});
 
   if (lod === 2) return;
   const faces=[];
@@ -190,10 +223,10 @@ function felledLog(b,lod) {
   b.flatFaces('woodRings',ringsOnCut);
 }
 
-export function buildReferenceNature(id, lod, builder) {
-  if(id==='T11') pine(builder);
-  else if(id==='T12') spruce(builder,lod);
-  else if(id==='T13') birch(builder,lod);
+export function buildReferenceNature(id, lod, builder, woodland=false) {
+  if(id==='T11') pine(builder,lod,woodland);
+  else if(id==='T12') spruce(builder,lod,woodland);
+  else if(id==='T13') birch(builder,lod,woodland);
   else if(id==='R06') slab(builder,lod);
   else if(Object.hasOwn(fernForms,id)) fern(builder,lod,fernForms[id]);
   else if(id==='R07') chip(builder,lod);

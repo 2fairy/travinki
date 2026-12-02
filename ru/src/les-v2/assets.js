@@ -1,7 +1,7 @@
 import {buildLowPolyProps} from './lowpoly-props.js';
 import {buildLowPolyGround} from './lowpoly-ground.js';
 import {treeProxyForVariant} from './tree-variants.js';
-import {buildReferenceNature, REFERENCE_NATURE_IDS} from './reference-nature-assets.js';
+import {buildReferenceNature, REFERENCE_NATURE_IDS} from './reference-nature-assets.js?v=forest-bough2';
 import {surfaceTextureStyle, textureCoordinates} from './reference-materials.js';
 import * as THREE from '../../vendor/three/build/three.module.js';
 import { proxyForFamily } from './world.js';
@@ -153,7 +153,7 @@ function builder(lod) {
     geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
     add(geometry,role);
   }
-  function lowpolyTaper(role, points, rootRadius, tipRadius) {
+  function lowpolyTaper(role, points, rootRadius, tipRadius, rootFlare=false) {
     const curve=new THREE.CubicBezierCurve3(...points.map(p=>new THREE.Vector3(...p)));
     const sides=lod===0?6:lod===1?5:4, segments=lod===0?4:lod===1?3:2;
     const up=new THREE.Vector3(0,1,0),rings=[];
@@ -161,7 +161,9 @@ function builder(lod) {
       const t=i/segments,center=curve.getPoint(t),tangent=curve.getTangent(t).normalize();
       const orient=new THREE.Quaternion().setFromUnitVectors(up,tangent),radius=rootRadius*(1-t)+tipRadius*t;
       const ring=[];for(let j=0;j<sides;j++){
-        const angle=2*Math.PI*j/sides,offset=new THREE.Vector3(Math.cos(angle)*radius,0,Math.sin(angle)*radius).applyQuaternion(orient);
+        const angle=2*Math.PI*j/sides;
+        const foot=rootFlare && i===0 ? 1.10+.26*(.5+.5*Math.cos(3*angle+.4)) : 1;
+        const offset=new THREE.Vector3(Math.cos(angle)*radius*foot,0,Math.sin(angle)*radius*foot).applyQuaternion(orient);
         ring.push(center.clone().add(offset).toArray());
       }rings.push(ring);
     }
@@ -821,15 +823,15 @@ function clearingPlant(id,lod,b){
   return true;
 }
 
-export function createAsset(familyId, { variant = 0, lod = 0 } = {}) {
+export function createAsset(familyId, { variant = 0, lod = 0, woodland = false } = {}) {
   if (!FAMILY_IDS.includes(familyId)) throw new RangeError(`Unknown nature family: ${familyId}`);
   if (!Number.isInteger(lod) || lod < 0 || lod > 2) throw new RangeError('lod must be 0, 1 or 2');
   const variants = ['T01', 'T02', 'T03'].includes(familyId) ? 3 : REFERENCE_NATURE_IDS.includes(familyId) ? 1 : 2;
   if (!Number.isInteger(variant) || variant < 0 || variant >= variants) throw new RangeError(`variant must be 0–${variants - 1}`);
-  const key = `${familyId}:${variant}:${lod}`;
+  const key = `${familyId}:${variant}:${lod}:${woodland}`;
   if (cache.has(key)) return cache.get(key);
   const b = builder(lod);
-  if (clearingPlant(familyId,lod,b) || buildReferenceNature(familyId,lod,b) || buildLowPolyProps(familyId,variant,lod,b) || buildLowPolyGround(familyId,variant,lod,b)) { /* Dedicated low-poly families. */ }
+  if (clearingPlant(familyId,lod,b) || buildReferenceNature(familyId,lod,b,woodland) || buildLowPolyProps(familyId,variant,lod,b) || buildLowPolyGround(familyId,variant,lod,b)) { /* Dedicated low-poly families. */ }
   else if (familyId.startsWith('T')) tree(familyId, variant, lod, b);
   else if (familyId.startsWith('W')) wood(familyId, variant, lod, b);
   else if (familyId.startsWith('S')) shrub(familyId, variant, lod, b);
