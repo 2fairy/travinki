@@ -13,7 +13,7 @@ import {installMenuHints} from './menu-tabs.js';
 import {mantraStorageKey,restoreMantraComposition} from './mantra-composition.js';
 import {readCubeLoop} from './cube-score.js';
 import {createPinchLens} from './camera-route.js';
-import {createRibbonCoverage,advanceRibbon,planRibbonEdit,programShotAtBeat} from './camera-ribbon.js?v=brush-stroke-1';
+import {createRibbonCoverage,advanceRibbon,planRibbonEdit,programShotAtBeat} from './camera-ribbon.js?v=brush-stroke-rails-1';
 import {bindSceneGestures} from './scene-gestures.js';
 import {createStripInspector} from './strip-inspector.js';
 import {placeForestSpeakers,forestMix} from './forest-speakers.js';
