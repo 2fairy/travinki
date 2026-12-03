@@ -369,6 +369,8 @@ const english={
   "Передняя искра справа": "Front right spark",
   "Рассыпание": "Scatter",
   "Спектр": "Spectrum",
+  "Волна по поляне": "Clearing swell",
+  "Широкая волна проходит через поляну. За светлым гребнем медленно гаснет свет.": "A broad wave crosses the clearing. Light fades slowly behind its crest.",
   "Прилив": "Tide",
   "Круги": "Ripples",
   "Бегущая лента": "Running light",

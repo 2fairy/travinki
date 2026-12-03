@@ -39,8 +39,8 @@ import {configureMusicFibres} from './fibres.js?v=brush-stroke-1';
 import {createPlayer,createMic,encodeWav} from './audio.js?v=external-input-2';
 import {cameraSpeed} from './score.js?v=hollow-1';
 import {loadSettings,saveSettings,presentationPreset} from './storage.js?v=holiday';
-import {createSpectrumField,quiet,edges} from './spectrum.js?v=band-editor';
-import {createConductor,lightRandom,modes} from './light-modes.js?v=premiere-1';
+import {createSpectrumField,quiet,edges} from './spectrum.js?v=swell-1';
+import {createConductor,lightRandom,modes} from './light-modes.js?v=swell-1';
 import {woodlandBackdrop} from './woodland.js?v=forest-soil2';
 import {musicOutput} from './td-output.js';
 
@@ -105,6 +105,7 @@ document.addEventListener('keydown',event=>{
   else openSettingsPage('home');
 });
 const effectHint={
+  swell:'Широкая волна проходит через поляну. За светлым гребнем медленно гаснет свет.',
   bloom:'Удар рождается на одном диоде, распространяется вдоль ленты и передаётся соседней фигуре.',
   spectrum:'Частотные полосы зажигают разные участки.',tide:'Свет заполняет ленту и отступает.',
   rings:'От удара расходятся кольца света.',chase:'Световой импульс бежит вдоль изгибов.',

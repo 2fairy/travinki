@@ -2,7 +2,7 @@
 export const modes={
   bloom:'Рассыпание', spectrum:'Спектр', tide:'Прилив', rings:'Круги', chase:'Бегущая лента',
   fireflies:'Светляки', banks:'Перекличка', peaks:'Вершины', trail:'Шлейф по волокну',
-  voices:'Два голоса', taps:'Короткие штрихи',
+  voices:'Два голоса', taps:'Короткие штрихи', swell:'Волна по поляне',
 };
 const ids=Object.keys(modes);
 const unit=x=>Math.max(0,Math.min(1,x));
@@ -88,6 +88,13 @@ export function patternLevel(mode,u,point,band,features) {
       const slot=(beat*3+point.stripBank*2)%7;
       const mark=unit(1-Math.abs(point.coords.strip*7-slot-.5)*1.8);
       return mark*(features.attackLevel??level)*unit(1-age/.23)**2*2.4;
+    }
+    case 'swell': {
+      // Signed distance to a parallel crest, in installation metres. Time drives
+      // travel continuously; a new note brightens the water without resetting it.
+      const d=(fraction((clock*1.18-point.swellMetres)/8+.5)-.5)*8;
+      const t=unit(1-Math.abs(d)/(d<0?.65:2.55));
+      return t*t*(3-2*t)*(.50*level+.34*bass);
     }
     case 'tide': {
       const edge=.5+.52*Math.sin(clock*.63+.22*Math.sin(clock*.21));

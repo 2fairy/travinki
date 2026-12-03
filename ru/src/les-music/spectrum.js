@@ -2,7 +2,7 @@ import {sampleShowLight} from './show-light.js';
 import {visionLight} from './vision.js';
 import {createLedLayout,noteBrightness} from './led-orchestra.js';
 import {createAddressFront} from './address-front.js';
-import {lightRandom,patternLevel} from './light-modes.js?v=atlas-1';
+import {lightRandom,patternLevel} from './light-modes.js?v=swell-1';
 // Logarithmic bands, from the fundamental of a low bass note to bright transients.
 const orchestralHues=[
   [202,38,302], [92,175,46], [215,278,165], [353,47,204], [282,29,151],
@@ -74,6 +74,7 @@ export function createSpectrumField(registry) {
     const contour=p.groups?.find(g=>g.startsWith('music-contour/'))?.split('/');
     const address=(p.address??1)-1;
     point.contour=contour?(100*Number(contour[1])+address)/(100*Number(contour[2])-1):address/99;
+    point.swellMetres=.8*p.position.x+.6*p.position.z;
     point.row=.15+.8*extents.y(p.position.y);
     point.bank=x+.19*Math.sin(5*z)>.5?1:0;
     point.radii=[[.2,.3],[.75,.72],[.38,.8]].map(([cx,cz])=>Math.hypot(x-cx,z-cz));
@@ -240,7 +241,12 @@ export function createSpectrumField(registry) {
         const u=coords[settings.mapping],band=u*(bandCount-1),delay=rate*.29*u;
         const weights=4*i;
         let peak=0,hue,saturation=spectralSaturation;
-        if(show && !local?.mode){
+        if(mode==='swell'){
+          peak=Math.min(1,patternLevel(mode,u,point,0,dynamics)*amount*1.65)*dynamics.gain;
+          hue=192+toneOffset*.20+palettePhase*.22;
+          saturation=.72-.20*Math.min(1,peak);
+          profile[weights]=1;profile[weights+1]=.78;profile[weights+2]=.70;profile[weights+3]=.65;
+        }else if(show && !local?.mode){
           const note=notes ? noteBrightness(notes[point.ledBank],point.ledPosition,point.grain) : 0;
           sampleShowLight(show,point,settings.mapping==='strip'?point.contour:u,note,globalWaveMix,showSample);
           peak=showSample.emission**2*amount*dynamics.gain;
