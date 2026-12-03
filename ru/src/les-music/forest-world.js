@@ -145,31 +145,6 @@ function* buildForestWorld(){
     const familyId=['T01','T02','T03'][i%3];
     descriptors.push({id:'forest-tree-'+i,familyId,x,z,y:ground(x,z),rotation:random()*6.28,scale:.72+random()*.5,proxy:proxyForFamily(familyId)});
   }
-  // Classify by physical position, including stands laid out by neighbouring clearings.
-  const planting={
-    'WR-01':['T11','T01',.86], 'WR-02':['T13','T03',.76],
-    'WR-03':['T12','T11',.90], 'WR-04':['T12','T02',.98],
-    'WR-05':['T11','T13',.24], 'WR-06':['T14','T14',.74],
-    'WR-07':['G12','G12',.80], 'WR-08':['T09','G12',.34],
-    'WR-09':['T13','T11',.15], 'WR-10':['T14','G12',.53]
-  };
-  for(let i=descriptors.length-1;i>=0;i--){
-    const plant=descriptors[i];
-    if(!/^[TSGM]/.test(plant.familyId))continue;
-    let nearest,minimum=Infinity;
-    for(const site of siteList){
-      const distance=(plant.x-site.x)**2+(plant.z-site.z+5)**2;
-      if(distance<minimum){nearest=site;minimum=distance;}
-    }
-    const [main,secondary,density]=planting[nearest.id];
-    if(random()>density){descriptors.splice(i,1);continue;}
-    const canopy=plant.familyId.startsWith('T');
-    if(!canopy && main!=='G12' && main!=='T14')continue;
-    plant.familyId=canopy?(random()<.82?main:secondary):'G12';
-    plant.scale=(canopy?.74:.46)+random()*.42;
-    plant.proxy=plant.familyId==='T14'?{...proxyForFamily('T13'),radius:.3,height:5.2}:proxyForFamily(plant.familyId);
-    delete plant.variant;
-  }
   const originalIndex=createSpatialIndex({objects:descriptors,terrainSampler:ground});
   const intrusions=new Map(),protectedSpaces=[];
   const walkingSpace={shape:'cylinder',radius:.43,height:1.7,blocksPlacementFor:['nature']};
@@ -196,21 +171,6 @@ function* buildForestWorld(){
   }
   // Small cells keep dense fibre sockets out of neighbouring tree queries.
   const reserved=createSpatialIndex({objects:protectedSpaces,cellSize:1});
-  // Dry clearings carry small colonies at their margins, clear of sockets and walking lanes.
-  for(const [id,count] of [['WR-07',6],['WR-08',3],['WR-10',3]]){
-    const site=sites.get(id);
-    for(let patch=0;patch<count;patch++){
-      const angle=patch*2.39996+.4,reach=4+2*random();
-      const cx=site.x+Math.cos(angle)*reach,cz=site.z-5+Math.sin(angle)*reach;
-      for(let j=0;j<4;j++){
-        const x=cx+(random()-.5)*2,z=cz+(random()-.5)*2;
-        const candidate={id:id+'-rosette-'+patch+'-'+j,familyId:'G12',x,z,y:ground(x,z),
-          scale:.38+random()*.45,rotation:random()*Math.PI*2};
-        const footprint={...candidate,proxy:{shape:'cylinder',radius:.85,height:1.3,blocksPlacementFor:['nature']}};
-        if(queryPlacement(reserved,footprint).ok)descriptors.push(candidate);
-      }
-    }
-  }
   yield;
   for(const d of descriptors)if(/^[TW]/.test(d.familyId))d.proxy=descriptorProxy(d);
   // Only the handful of trees touching a reserved volume move during layout.
