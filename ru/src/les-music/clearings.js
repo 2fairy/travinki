@@ -76,18 +76,93 @@ function loosenContour(points,metres,seed){
     return [x-dz*bend/span,z+dx*bend/span];
   });
 }
-// Give each mounting point a little play across and along the laid contour.
-function staggerSockets(points,seed){
+// Peak half-width, typical distance between centre crossings, and scale of
+// the slow pressure change, all in metres along the original drawing.
+const brush={
+  author:[.77,.33,5.2],orbits:[.52,.32,6.1],river:[.96,.28,5.6],
+  crown:[.72,.34,4.7],pulsar:[.83,.32,4.5],garden:[1.02,.29,3.8],
+  rain:[.59,.34,5.6],fracture:[.90,.32,3.9],mirror:[.78,.30,5.9],
+  velvet:[1.16,.27,5.2]
+};
+
+// Keep the total cable run while varying successive intervals independently.
+// Cap long intervals, then give their excess to the remaining intervals.
+function scatterAlong(curve,arc,n,random){
+  const run=arc.at(-1),minimum=Math.min(.012,run/n);
+  const weights=Array.from({length:n},()=>.035+random()**3),gaps=new Array(n);
+  let remaining=run-n*minimum,active=weights.map((_,i)=>i);
+  while(active.length){
+    const sum=active.reduce((a,i)=>a+weights[i],0);
+    const long=active.filter(i=>remaining*weights[i]/sum>.285-minimum);
+    if(!long.length){for(const i of active)gaps[i]=minimum+remaining*weights[i]/sum;break;}
+    for(const i of long){gaps[i]=.285;remaining-=.285-minimum;}
+    active=active.filter(i=>gaps[i]===undefined);
+  }
+  const points=[];
+  let at=0,k=1;
+  for(const gap of gaps){
+    while(k<arc.length-1 && arc[k]<at)k++;
+    const t=(at-arc[k-1])/(arc[k]-arc[k-1]||1),a=curve[k-1],b=curve[k];
+    points.push([a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])]);at+=gap;
+  }
+  return points;
+}
+function brushStroke(axis,original,profile,seed,project,from,to){
+  const [radius,pitch,period]=profile,metres=length(axis);
+  const grid=sample(axis,Math.max(3,Math.ceil(metres/.06)+1));
   let state=seed;
-  const signed=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/2147483648-1;};
-  return points.map(([x,z],i)=>{
-    const a=points[Math.max(0,i-1)],b=points[Math.min(i+1,points.length-1)];
-    const dx=b[0]-a[0],dz=b[1]-a[1],span=Math.hypot(dx,dz);
-    if(span<.00001)return [x,z];
-    const pitch=span/(i===0 || i===points.length-1?1:2);
-    const across=signed()*Math.min(.048,pitch*.45);
-    const along=signed()*Math.min(.016,pitch*.16);
-    return [x+(dx*along-dz*across)/span,z+(dz*along+dx*across)/span];
+  const random=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+  const phase=random()*6.28,second=random()*6.28;
+  function point(s,offset){
+    const u=Math.min(grid.length-1,Math.max(0,s/metres*(grid.length-1)));
+    const k=Math.min(grid.length-2,Math.floor(u)),t=u-k,a=grid[k],b=grid[k+1];
+    const dx=b[0]-a[0],dz=b[1]-a[1],d=Math.hypot(dx,dz)||1;
+    return [a[0]+t*dx-offset*dz/d,a[1]+t*dz+offset*dx/d];
+  }
+  const lobes=[];
+  let total=0,side=1;
+  for(let a=from;a<to-1e-7;){
+    const b=Math.min(to,a+pitch*(.72+.65*random()));
+    const m=(a+b)/2;
+    const pressure=(.5+.5*Math.sin(m*2*Math.PI/period+phase+.76*Math.sin(.63*m+second)))**1.25;
+    const width=radius*(.07+.93*pressure)*(.79+.38*random())*Math.min(1,(b-a)/pitch);
+    const skew=.84+.35*random();
+    const curve=Array.from({length:15},(_,j)=>{
+      const t=j/14;
+      return point(a+(b-a)*t,side*width*Math.sin(Math.PI*t**skew));
+    });
+    const heights=curve.map(([x,z])=>terrainHeight(x,z,project.seed,project.world.terrain)),arc=[0];
+    for(let i=1;i<curve.length;i++)arc.push(arc[i-1]+Math.hypot(curve[i][0]-curve[i-1][0],
+      curve[i][1]-curve[i-1][1],heights[i]-heights[i-1]));
+    const run=arc.at(-1);lobes.push({curve,arc,run});total+=run;side=-side;a=b;
+  }
+  // Expand a continuous cable into 100-address physical strips. Distribute
+  // sockets by cable length, including every crossing for a smooth camera rail.
+  const count=Math.max(2,Math.ceil(total/14)),sockets=[],rail=[];
+  let used=0,base=0,weight=0,cumulative=0;
+  for(const lobe of lobes){
+    lobe.minimum=Math.ceil(lobe.run/.245);base+=lobe.minimum;
+    lobe.density=lobe.run*(.18+2.5*random()**2);weight+=lobe.density;
+  }
+  const extras=count*100-1-base;
+  if(extras<0)throw Error('Insufficient sockets for brush stroke');
+  for(const lobe of lobes){
+    const next=cumulative+lobe.density;
+    const steps=lobe.minimum+Math.round(extras*next/weight)-Math.round(extras*cumulative/weight);
+    rail.push(used);sockets.push(...scatterAlong(lobe.curve,lobe.arc,steps,random));
+    used+=steps;cumulative=next;
+  }
+  rail.push(used);sockets.push(point(to,0));
+  const indices=new Set(rail);
+  return Array.from({length:count},(_,s)=>{
+    const strip=s===0?original:{...original,id:original.id+'-pass-'+s,pixels:original.pixels.map(p=>({...p}))};
+    strip.cameraTrack=original.id;strip.cameraSpine=[];
+    strip.pixels.forEach((p,i)=>{
+      const k=s*100+i,[x,z]=sockets[k];
+      p.position={x,z,y:terrainHeight(x,z,project.seed,project.world.terrain)};
+      if(indices.has(k))strip.cameraSpine.push(i);
+    });
+    return strip;
   });
 }
 function composeInstallation(project,id){
@@ -114,35 +189,23 @@ function composeInstallation(project,id){
     next.count++;
   }
   let index=0;
+  const expanded=new Map();
   for(const f of figures){
     const seed=Number(id.slice(-2))*7919+index*283;
-    const centre=sample(f.path,100*f.count);
-    const loose=loosenContour(centre,f.metres,seed);
-    // A tight turn can exhaust the slack in a physical link. Ease the whole
-    // contour back together, keeping its strip junctions continuous.
-    let positions;
-    for(const amount of [1,.65,.35,0]){
-      const layout=amount===1?loose:centre.map(([x,z],i)=>[
-        x+(loose[i][0]-x)*amount,z+(loose[i][1]-z)*amount]);
-      positions=staggerSockets(layout,seed).map(([x,z])=>({
-        x,y:terrainHeight(x,z,project.seed,project.world.terrain),z
-      }));
-      if(positions.every((p,i)=>{
-        if(i%100===0)return true;
-        const prev=positions[i-1],strip=strips[index+Math.floor(i/100)];
-        return Math.hypot(p.x-prev.x,p.y-prev.y,p.z-prev.z)<=strip.connectionLengthMetres;
-      }))break;
-    }
+    const axis=loosenContour(sample(f.path,100*f.count),f.metres,seed),metres=length(axis),parts=[];
     for(let s=0;s<f.count;s++){
-      const strip=strips[index++];
-      strip.name=f.name;
-      strip.groupIds=[...(strip.groupIds??[]),`music-contour/${s}/${f.count}`];
-      strip.pixels.forEach((pixel,i)=>{
-        pixel.position=positions[100*s+i];
-      });
+      const original=strips[index++];
+      const batch=brushStroke(axis,original,brush[preset.id],seed,project,
+        metres*s/f.count+.025,metres*(s+1)/f.count-.025);
+      expanded.set(original,batch);parts.push(...batch);
     }
+    parts.forEach((strip,i)=>{
+      strip.name=f.name;
+      strip.groupIds=[...(strip.groupIds??[]),`music-contour/${i}/${parts.length}`];
+    });
   }
   for(const object of project.objects){
+    object.strips=object.strips.flatMap(s=>expanded.get(s));
     const names=[...new Set(object.strips.map(strip=>strip.name))];
     object.name=names.length===1?names[0]:names[0]+' · '+names.at(-1);
   }

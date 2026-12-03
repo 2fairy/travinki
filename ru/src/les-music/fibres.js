@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // Keep the socket at its installation coordinate. The exposed strand can lean
 // across it, turn again above its knee, and end at a different height.
-export function hollowFibre(index, position) {
+export function hollowFibre(index, position, heading) {
   function noise(salt) {
     let bits = Math.imul(index + 1, 0x85ebca6b) ^ Math.imul(salt, 0xc2b2ae35);
     bits = Math.imul(bits ^ bits >>> 16, 0x27d4eb2d);
@@ -11,7 +11,8 @@ export function hollowFibre(index, position) {
   const row = Math.floor(index/100);
   const field = .95*Math.sin(row*2.4 + position.z*.7) + .58*Math.sin(position.x*1.8);
   return {
-    yaw: field + (noise(1)-.5)*3.4 + (noise(2)<.14 ? Math.PI : 0),
+    yaw: Number.isFinite(heading) ? heading+.42*field+(noise(1)-.5)*1.12 :
+      field+(noise(1)-.5)*3.4+(noise(2)<.14?Math.PI:0),
     height: .80 + .42*noise(3), sweep: .36 + 1.22*noise(4),
     kink: (noise(5)-.5)*.127, knee: .39 + .38*noise(6),
     lean: (noise(7)-.5)*.43,
@@ -42,7 +43,14 @@ export function configureMusicFibres({project,geometry,material,placed,bufferHei
   const corners=new Float32Array((count+6)*2);
   corners.set([-1,-1,1,-1,1,1,-1,-1,1,1,-1,1],count*2);
   geometry.setAttribute('cutCorner',new THREE.BufferAttribute(corners,2));
-  const shapes=placed.map(({index,pixel})=>hollowFibre(index,pixel.position));
+  // Neighbours lean with the laid cable. Individual sweep and kink keep the
+  // patch loose without flipping adjacent fibres at random in a straight run.
+  const shapes=placed.map(({index,pixel},i)=>{
+    const neighbour=j=>placed[j]?.pixel.stripId===pixel.stripId?placed[j]?.pixel.position:null;
+    const a=neighbour(i-1)??pixel.position,b=neighbour(i+1)??pixel.position;
+    const heading=live && pixel.stripId && a!==b?Math.atan2(a.z-b.z,b.x-a.x):undefined;
+    return hollowFibre(index,pixel.position,heading);
+  });
   geometry.setAttribute('fibreBend',new THREE.InstancedBufferAttribute(
     Float32Array.from(shapes.flatMap(s=>[s.sweep,s.kink,s.knee])),3));
   const levels=new THREE.InstancedBufferAttribute(new Float32Array(placed.length*4).fill(1),4);

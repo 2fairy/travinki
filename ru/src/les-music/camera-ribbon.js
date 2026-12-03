@@ -4,7 +4,7 @@ import {softenCrown} from '../les-v2/soft-crown.js';
 import {createAsset} from '../les-v2/assets.js';
 import {treeVariantForDescriptor} from '../les-v2/tree-variants.js';
 import {queryLightOccluders,queryWalk} from '../les-v2/spatial.js';
-import {ribbonCatalog} from './ribbon-catalog.js?v=forest101';
+import {ribbonCatalog} from './ribbon-catalog.js?v=brush-stroke-1';
 
 const montage=[
   ['walk','sky','fibres','arc','flight'],
@@ -253,8 +253,14 @@ export function createRibbonCoverage(site,index,ground,getAspect=()=>16/9,catalo
     ? catalog.views : null;
   const sockets=site.registry.filter(p=>p.status==='used' && p.position && (p.address-1)%8===0)
     .map(p=>({...p.position,y:p.position.y+.17,group:p.objectId}));
-  const tracks=site.local.objects.flatMap(o=>o.strips)
-    .filter(strip=>strip.pixels.length>=2).map((strip,id)=>Object.assign(makeTrack(strip.pixels),{id}));
+  const spines=new Map();
+  for(const strip of site.local.objects.flatMap(o=>o.strips)){
+    const key=strip.cameraTrack??strip.id;
+    if(!spines.has(key))spines.set(key,[]);
+    spines.get(key).push(...(strip.cameraSpine?.map(i=>strip.pixels[i])??strip.pixels));
+  }
+  const tracks=[...spines.values()].filter(pixels=>pixels.length>=2)
+    .map((pixels,id)=>Object.assign(makeTrack(pixels),{id}));
   const trees=index.objects.filter(o=>o.familyId?.startsWith('T') && Math.hypot(o.x-site.x,o.z-site.z)<36);
   let crowns;
   function skylight(shot){
@@ -277,12 +283,12 @@ export function createRibbonCoverage(site,index,ground,getAspect=()=>16/9,catalo
   }
   const library=new Map();
   let aspect=0;
-  function coverage(mode,altitude=0){
+  function coverage(mode,altitude=0,extra=false){
     if(library.has(mode))return library.get(mode);
     const nearest=verifiedCatalog && Object.keys(verifiedCatalog).map(Number)
       .sort((a,b)=>Math.abs(a-aspect)-Math.abs(b-aspect))[0];
     const saved=Math.abs(nearest-aspect)<=.14 ? verifiedCatalog?.[nearest]?.[mode] : null;
-    if(saved){
+    if(saved?.length){
       const restored=saved.map(([track,start,end,side,altitude,score,clearance,lowCrane])=>{
         const shot=shotFor(tracks[track],start,end,side,mode,ground,altitude);
         if(shot)Object.assign(shot,{score,clearance,lowCrane});
@@ -295,7 +301,7 @@ export function createRibbonCoverage(site,index,ground,getAspect=()=>16/9,catalo
       const span=Math.min(20,track.length);
       // A complete take, the far end, and a section through the middle. A new
       // entry can start farther along the same physical installation.
-      for(const [fraction,portion] of [[0,1],[1,.72],[.46,.72],[.08,.65]]){
+      for(const [fraction,portion] of (extra?[[.18,.85],[.72,.92],[.32,.62],[.64,.65],[.88,.59]]:[[0,1],[1,.72],[.46,.72],[.08,.65]])){
         const sides=new Map();
         for(const scale of [1,.78,.55]){
           const length=span*scale*portion,start=(track.length-length)*fraction;
@@ -317,7 +323,8 @@ export function createRibbonCoverage(site,index,ground,getAspect=()=>16/9,catalo
         shots.push(...sides.values());
       }
     }
-    if(!shots.length && ((mode==='sky' && altitude<2) || (mode==='flight' && altitude===0)))return coverage(mode,altitude+1);
+    if(!shots.length && ((mode==='sky' && altitude<2) || (mode==='flight' && altitude===0)))return coverage(mode,altitude+1,extra);
+    if(!shots.length && mode==='sky' && !extra)return coverage(mode,0,true);
     shots.sort((a,b)=>b.score-a.score || b.length-a.length);
     // Retain alternative entries and refrain from revisiting the emptiest
     // shots simply because a random ordinal happens to select one.

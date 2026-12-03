@@ -5,7 +5,7 @@ import {sampleTerrainTriangles,TERRAIN_SIZE,TERRAIN_SEGMENTS} from '../les-v2/re
 import {createSpatialIndex,queryWalk,queryPlacement} from '../les-v2/spatial.js';
 import {createReferenceDemoRoute} from '../les-v2/reference-demo-route.js';
 import {compilePixelRegistry} from '../les-v2/light.js';
-import {musicClearing} from './clearings.js?v=loose-1';
+import {musicClearing} from './clearings.js?v=brush-stroke-1';
 import {closeFibreView} from './fibre-view.js';
 
 const step=TERRAIN_SIZE/TERRAIN_SEGMENTS,half=TERRAIN_SIZE/2;
