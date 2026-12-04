@@ -81,7 +81,7 @@ function twilightDome(texture){
   return mesh;
 }
 
-function groundCover(site,ground,random,material,index,countPatches){
+export function groundCover(site,ground,random,material,index,countPatches){
   const positions=[],colors=[];
   const foliage=new THREE.Color(),highlight=new THREE.Color();
   const sockets=site.registry.filter(p=>p.position && p.status==='used');
@@ -134,9 +134,38 @@ function groundCover(site,ground,random,material,index,countPatches){
       }
     }
   }
+  // Bake open sprays into the existing ground-cover batch.
+  const floorVertices=positions.length/3;
+  if(sockets.length){
+    // Preserve the reviewed WR-09 layout while giving each clearing its own seed.
+    let state=5723+((Number(site.id.slice(-2))||9)-9)*7919;
+    const r=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+    let planted=0;
+    for(let n=0;n<150 && planted<(countPatches<60?10:17);n++){
+      const anchor=sockets[Math.floor(r()*sockets.length)].position,a=r()*tau,d=1.4+3*r();
+      const x=anchor.x+Math.cos(a)*d,z=anchor.z+Math.sin(a)*d,y=ground(x,z);
+      const kind=planted%3,h=[.33,.68,1.12][kind]*(.85+.30*r()),w=[.66,.47,.42][kind];
+      if(sockets.some(p=>(p.position.x-x)**2+(p.position.z-z)**2<(w+.34)**2)
+        || !queryWalk(index,{x,y,z},{radius:w+.12,height:h}).ok)continue;
+      planted++;
+      for(let j=0;j<[12,15,10][kind];j++){
+        const a=tau*(j*.618+r()*.13),dx=Math.cos(a),dz=Math.sin(a),reach=w*(.5+.5*r()),rise=h*(.55+.45*r());
+        const pos=(u,side,lift)=>[x+dx*reach*u-dz*side,y+rise*u**.78+lift,z+dz*reach*u+dx*side];
+        foliage.set('#665547');triangle(pos(0,-.013,0),pos(0,.013,0),pos(1,0,0),foliage);
+        for(let l=0;l<6;l++){
+          const u=.29+l*.105,side=l%2?1:-1,breadth=(.10+.07*r())*(1.15-u*.58);
+          foliage.set(l%3?'#566148':'#424e3f');highlight.copy(foliage).multiplyScalar(1.32);
+          const base=pos(u,0,0),tip=pos(u+.11,side*breadth,.035),rib=pos(u+.08,side*breadth*.48,.052);
+          triangle(base,pos(u-.02,side*breadth*.55,.018),rib,foliage,highlight);
+          triangle(rib,pos(u-.02,side*breadth*.55,.018),tip,foliage,highlight);
+        }
+      }
+    }
+  }
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geo.userData.floorVertices=floorVertices;
   geo.computeVertexNormals();geo.computeBoundingSphere();
   return new THREE.Mesh(geo,material);
 }
