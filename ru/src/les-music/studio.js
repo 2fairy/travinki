@@ -30,7 +30,7 @@ import {prepareForestWorld,dwellSeconds,sceneStarts} from './forest-world.js?v=b
 import {compositionName} from './clearings.js?v=brush-stroke-1';
 import {referenceChoices} from '../les-v2/world-reference.js';
 import {createLightOwner} from '../les-v2/light.js';
-import {createScene} from '../les-v2/scene.js?v=forest102';
+import {createScene} from '../les-v2/scene.js?v=night-detail-4';
 import {holidayInks,applyHolidayInks} from './holiday-light.js';
 import {winterPreset,readSeasonSettings} from './winter-preset.js?v=season-camera';
 import {createClearingCamera} from './camera-clearing.js';
@@ -1776,7 +1776,8 @@ async function openScene(){
     if(!comparison && !pendingPlayback && !player.playing && !mic.active && !micPending)void startPlayback(true);
   }catch(error){
     console.error(error);route=null;
-    $('loading').textContent='Не удалось открыть сцену. Обновите страницу.';
+    document.body.classList.add('opening-error');
+    $('loading').textContent=document.documentElement.lang==='en'?'Could not open the scene. Reload the page.':'Не удалось открыть сцену. Обновите страницу.';
   }
 }
 if(!comparison && !presentation && !requestedScene && !requestedView)changeProgram(undefined,true);

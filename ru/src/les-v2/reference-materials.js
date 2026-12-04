@@ -1,4 +1,5 @@
 const roles = {
+  bark:'bark', barkPale:'beresta', deadWood:'bark', stone:'slate', stonePale:'slate',
   barkRidge:'bark', barkSilver:'beresta', foliagePine:'needles',
   foliageFir:'needles', foliageBirch:'leaves', foliageUnder:'needles', stoneSlab:'slate',
   fernLeaf:'leaves', fernYoungLeaf:'leaves', fernMatureLeaf:'leaves', fernUnder:'leaves', fallenBark:'bark', woodHeart:'beresta',

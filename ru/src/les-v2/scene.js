@@ -16,8 +16,8 @@ import { GLTFLoader } from '../../vendor/three/examples/jsm/loaders/GLTFLoader.j
 import { buildLightGroups, chooseLod } from './scene-data.js';
 import { createAsset, MATERIAL_ROLES, R1_FAMILY_IDS, disposeAssetCache } from './assets.js?v=forest-bough2';
 import {REFERENCE_NATURE_IDS} from './reference-nature-assets.js?v=forest-bough2';
-import {addWoodlandDetail} from './woodland-material.js';
-import {makeSurfaceTexture, surfaceTextureStyle} from './reference-materials.js';
+import {addWoodlandDetail} from './woodland-material.js?v=night-detail-4';
+import {makeSurfaceTexture, surfaceTextureStyle} from './reference-materials.js?v=night-detail-4';
 import {snowSurfaceMaterial} from './snow-surfaces.js';
 import { legacyPathRectangles } from './export.js';
 import { terrainHeight } from './world.js';
@@ -167,6 +167,20 @@ export function createScene(canvas,{onPick=()=>{},onPickNature=()=>{},onGround=(
  }
  colors.needsUpdate=true;attr.needsUpdate=true;ground.geometry.computeVertexNormals();ground.geometry.computeBoundingSphere();ground.geometry.computeBoundingBox();if(lastProject && refreshProject)setProject(lastProject);if(lastGameTargets){gameSignature='';setGameTargets(lastGameTargets);}need=true;}
  function disposeGroup(g){g.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry&&!Object.values(geometry).includes(o.geometry)&&!assetGeometries.has(o.geometry))o.geometry.dispose();if(o.material&&!Array.isArray(o.material)&&![trunkMat,leafMat,stoneMat,grassMat,shadowMaterial].includes(o.material)&&![...assetMaterials.values()].includes(o.material)&&![...snowMaterials.values()].includes(o.material))o.material.dispose();});g.clear();}
+ function ensureLegacySurfaceUV(geometry, role) {
+  if (geometry.hasAttribute('uv') || !surfaceTextureStyle(role)) return;
+  const positions=geometry.getAttribute('position'), normals=geometry.getAttribute('normal');
+  const uv=new Float32Array(positions.count*2), vertical=role.startsWith('bark')||role==='deadWood';
+  for(let i=0;i<positions.count;i++){
+   const x=positions.getX(i), y=positions.getY(i), z=positions.getZ(i);
+   const nx=Math.abs(normals.getX(i)), ny=Math.abs(normals.getY(i)), nz=Math.abs(normals.getZ(i));
+   if(vertical){uv[i*2]=(nx>nz?z:x)*1.9;uv[i*2+1]=y*.47;}
+   else if(ny>=nx&&ny>=nz){uv[i*2]=x*.65;uv[i*2+1]=z*.65;}
+   else if(nx>=nz){uv[i*2]=z*.65;uv[i*2+1]=y*.65;}
+   else{uv[i*2]=x*.65;uv[i*2+1]=y*.65;}
+  }
+  geometry.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+ }
  function assetMaterial(role, vertexColors, crown=false) {
   const key=role+(vertexColors?':vertex':'')+(crown?':crown':'');
   if(assetMaterials.has(key))return assetMaterials.get(key);
@@ -215,7 +229,7 @@ export function createScene(canvas,{onPick=()=>{},onPickNature=()=>{},onGround=(
  for(const d of list){if(!rendersNature(d))continue;nextRendered.add(d.id);const variant=variantFor(d),lod=lodFor(d),key=`${d.familyId}-v${variant}-l${lod}`;let asset;try{asset=loadedAssets.get(key)??createAsset(d.familyId,{variant,lod});}catch{continue;}trans.set(d.x,d.y||0,d.z);quat.setFromAxisAngle(new THREE.Vector3(0,1,0),d.rotation||0);scale.setScalar(d.scale||1);rootMatrix.compose(trans,quat,scale);
   asset.parts.forEach((part,i)=>{assetGeometries.add(part.geometry);const key=`${d.familyId}:${variant}:${lod}:${i}`;if(!batches.has(key))batches.set(key,{part,role:part.materialRole,matrices:[],positions:[],ids:[],familyId:d.familyId});const batch=batches.get(key);if(part.assetMatrix)partMatrix.copy(part.assetMatrix);else{partQuat.setFromEuler(new THREE.Euler(...part.rotation));partMatrix.compose(new THREE.Vector3(...part.position),partQuat,new THREE.Vector3(...part.scale));}batch.matrices.push(rootMatrix.clone().multiply(partMatrix));batch.positions.push(trans.clone());batch.ids.push(d.id);});selectable.set(d.id,[{x:d.x,y:d.y||0,z:d.z}]);}
  for(const batch of batches.values()){
-  const original=batch.part.geometry,crown=softCrowns && batch.familyId.startsWith('T') && batch.role.startsWith('foliage');
+  const original=batch.part.geometry;ensureLegacySurfaceUV(original,batch.role);const crown=softCrowns && batch.familyId.startsWith('T') && batch.role.startsWith('foliage');
   if(crown && !crownGeometries.has(original)){
     const rounded=softenCrown(original);crownGeometries.set(original,rounded);assetGeometries.add(rounded);
   }
