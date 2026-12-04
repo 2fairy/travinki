@@ -1,8 +1,9 @@
 // Fixed world coordinates keep surface features in place when tree LODs change.
-export function addWoodlandDetail(material, kind, texture) {
+export function addWoodlandDetail(material, kind, texture, skyReturn = 1) {
+  const fill = skyReturn.toFixed(2);
   const previous = material.onBeforeCompile;
   const previousKey = material.customProgramCacheKey();
-  material.customProgramCacheKey = () => previousKey + '|woodland:' + kind;
+  material.customProgramCacheKey = () => previousKey + '|woodland:' + kind + ':' + skyReturn;
   material.onBeforeCompile = shader => {
     previous.call(material, shader);
     shader.uniforms.woodlandTile = {value: texture};
@@ -39,14 +40,20 @@ export function addWoodlandDetail(material, kind, texture) {
       ${kind==='bark'?'diffuseColor.rgb *= .70 + .43*smoothstep(.22,.80,grain);':''}
       ${gaps}`);
 
-    if (kind === 'crown') return;
+    if (kind === 'crown') {
+      if (skyReturn > 1) shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+        float skyFacing = dot(normal, normalize(mat3(viewMatrix)*vec3(-.44,.78,.45)));
+        outgoingLight += vec3(.015,.021,.020) * ${(skyReturn - 1).toFixed(2)} * max(0.,skyFacing) * grain * grain;
+        #include <opaque_fragment>`);
+      return;
+    }
     // A weak cool sky return on exposed faces. Ground vertex colours include
     // the existing contact shade beneath trunks and stones.
     const tint = kind === 'soil' ? 'vec3(.009, .011, .012) * vColor.rgb'
       : kind === 'bark' ? 'vec3(.010, .013, .015)' : 'vec3(.015, .018, .020)';
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
       float skyFacing = dot(normal, normalize(mat3(viewMatrix)*vec3(-.44,.78,.45)));
-      outgoingLight += ${tint} * (.08 + .92*max(0.,skyFacing)) * grain * grain;
+      outgoingLight += ${tint} * ${fill} * (.08 + .92*max(0.,skyFacing)) * grain * grain;
       #include <opaque_fragment>`);
   };
 }

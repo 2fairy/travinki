@@ -1,12 +1,13 @@
+import {clearingShrubs} from './clearing-shrubs.js';
 import {createSavedLineRouting,createFrequencyScope} from './line-scope.js?v=band-editor';
 import {createClearingRotation} from './clearing-rotation.js';
 import {encodeSettingsFile,decodeSettingsFile} from './settings-file.js?v=band-editor';
-import {scenes as cosmicScenes,parts as cosmicParts,readAmbient,winterBeatSeconds} from './cosmic-score.js?v=waltz3';
+import {scenes as cosmicScenes,parts as cosmicParts,readAmbient,winterBeatSeconds} from './cosmic-score.js';
 import {showLightCue,patternFamily} from './show-light.js';
 import {chooseProgram} from './show-programs.js';
 import {createProgramStage} from './program-stage.js';
 import {createWalkResponse} from './walk-response.js';
-import {localizeStudio} from './studio-language.js?v=stable1';
+import {localizeStudio} from './studio-language.js?v=swell-relay-1';
 import {createBandScore,destinations} from './band-score.js?v=band-editor';
 import {createVision} from './vision.js';
 import {installMenuHints} from './menu-tabs.js';
@@ -29,19 +30,19 @@ import {prepareForestWorld,dwellSeconds,sceneStarts} from './forest-world.js?v=b
 import {compositionName} from './clearings.js?v=brush-stroke-1';
 import {referenceChoices} from '../les-v2/world-reference.js';
 import {createLightOwner} from '../les-v2/light.js';
-import {createScene} from '../les-v2/scene.js?v=forest101';
+import {createScene} from '../les-v2/scene.js?v=forest102';
 import {holidayInks,applyHolidayInks} from './holiday-light.js';
 import {winterPreset,readSeasonSettings} from './winter-preset.js?v=season-camera';
-import {createClearingCamera} from './camera-clearing.js?v=waltz3';
+import {createClearingCamera} from './camera-clearing.js';
 import {createNeighbourWave} from './neighbour-wave.js';
 import {createSnowCover} from './snow-cover.js';
 import {configureMusicFibres} from './fibres.js?v=brush-stroke-1';
 import {createPlayer,createMic,encodeWav} from './audio.js?v=external-input-2';
 import {cameraSpeed} from './score.js?v=hollow-1';
 import {loadSettings,saveSettings,presentationPreset} from './storage.js?v=holiday';
-import {createSpectrumField,quiet,edges} from './spectrum.js?v=swell-1';
-import {createConductor,lightRandom,modes} from './light-modes.js?v=swell-1';
-import {woodlandBackdrop} from './woodland.js?v=understory-1';
+import {createSpectrumField,quiet,edges} from './spectrum.js?v=swell-relay-1';
+import {createConductor,lightRandom,modes} from './light-modes.js?v=swell-relay-1';
+import {woodlandBackdrop} from './woodland.js?v=understory-2';
 import {musicOutput} from './td-output.js';
 
 const $=id=>document.getElementById(id);
@@ -105,7 +106,7 @@ document.addEventListener('keydown',event=>{
   else openSettingsPage('home');
 });
 const effectHint={
-  swell:'Широкая волна проходит через поляну. За светлым гребнем медленно гаснет свет.',
+  swell:'Свет перебегает от пучка к пучку. Соседние волокна вспыхивают по очереди и мягко гаснут.',
   bloom:'Удар рождается на одном диоде, распространяется вдоль ленты и передаётся соседней фигуре.',
   spectrum:'Частотные полосы зажигают разные участки.',tide:'Свет заполняет ленту и отступает.',
   rings:'От удара расходятся кольца света.',chase:'Световой импульс бежит вдоль изгибов.',
@@ -1732,7 +1733,7 @@ async function openScene(){
     }
     world.speakers=placeForestSpeakers(world);
     performance.mark('music:scene-start');
-    view=createScene($('forest'),{beforeSceneRender:()=>snowCover?.updateLight(),onDispose:()=>snowCover?.dispose(),compactRender:phoneRender,initialPixelRatio:renderQuality.initialRatio,immersiveLens:true,focusLens:true,softCrowns:true,ambientScale,sampleGround:ground,createBackdrop:(scene,sampleGround,skylight)=>{return woodland=woodlandBackdrop(scene,sampleGround,world.sites,world.index,()=>player.playing || mic.active?levels.energy:0,skylight,()=>state.nightTone/100,world.descriptors,()=>player.playing || mic.active?lastFeatures?.vision?.roles:null,phoneRender);},spillScale:.05,spillReach:.4,
+    view=createScene($('forest'),{beforeSceneRender:()=>snowCover?.updateLight(),onDispose:()=>snowCover?.dispose(),compactRender:phoneRender,initialPixelRatio:renderQuality.initialRatio,immersiveLens:true,focusLens:true,softCrowns:true,ambientScale,nightNatureReturn:2.75,sampleGround:ground,createBackdrop:(scene,sampleGround,skylight)=>{return woodland=woodlandBackdrop(scene,sampleGround,world.sites,world.index,()=>player.playing || mic.active?levels.energy:0,skylight,()=>state.nightTone/100,world.descriptors,()=>player.playing || mic.active?lastFeatures?.vision?.roles:null,phoneRender);},spillScale:.05,spillReach:.4,
       configureFibres:params=>configureMusicFibres(params,{live:true,emissionGain:fibreEmissionGain,bounce:woodland.bounce,bind:writer=>profileWriters.push(writer)})});
     performance.mark('music:scene-end');
     applyGraphicsQuality();
@@ -1749,7 +1750,7 @@ async function openScene(){
     performance.mark('music:project-end');
     await yieldStartup();
     performance.mark('music:nature-start');
-    view.setWorld(world.descriptors);
+    view.setWorld([...world.descriptors,...clearingShrubs(world)]);
     snowCover=createSnowCover(view,ground,phoneRender,world);
     syncSeason();
     performance.mark('music:nature-end');

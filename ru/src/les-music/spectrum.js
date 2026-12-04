@@ -1,8 +1,9 @@
+import {laySwell} from './swell.js';
 import {sampleShowLight} from './show-light.js';
 import {visionLight} from './vision.js';
 import {createLedLayout,noteBrightness} from './led-orchestra.js';
 import {createAddressFront} from './address-front.js';
-import {lightRandom,patternLevel} from './light-modes.js?v=swell-1';
+import {lightRandom,patternLevel} from './light-modes.js?v=swell-relay-1';
 // Logarithmic bands, from the fundamental of a low bass note to bright transients.
 const orchestralHues=[
   [202,38,302], [92,175,46], [215,278,165], [353,47,204], [282,29,151],
@@ -74,13 +75,13 @@ export function createSpectrumField(registry) {
     const contour=p.groups?.find(g=>g.startsWith('music-contour/'))?.split('/');
     const address=(p.address??1)-1;
     point.contour=contour?(100*Number(contour[1])+address)/(100*Number(contour[2])-1):address/99;
-    point.swellMetres=.8*p.position.x+.6*p.position.z;
     point.row=.15+.8*extents.y(p.position.y);
     point.bank=x+.19*Math.sin(5*z)>.5?1:0;
     point.radii=[[.2,.3],[.75,.72],[.38,.8]].map(([cx,cz])=>Math.hypot(x-cx,z-cz));
     point.coords={field:dx>dz ? .82*x+.18*z : .82*(1-z)+.18*x,
       relief:extents.y(p.position.y),strip:Number.isInteger(p.address)?(p.address-1)/99:0};
   }
+  laySwell(points);
   // The director looks at actual emitting sockets on the same paths as the note
   // renderer. Keep at most 96 candidates per bank for bounded camera work.
   const cameraSockets=[0,1,2].map(bank=>{

@@ -1,4 +1,4 @@
-import {readAmbient} from './cosmic-score.js?v=waltz3';
+import {readAmbient} from './cosmic-score.js';
 import {arrangements} from './industrial-score.js';
 import {modes} from './light-modes.js';
 

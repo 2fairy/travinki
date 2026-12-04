@@ -107,14 +107,14 @@ export function groundCover(site,ground,random,material,index,countPatches){
       };
       if(type<.44){ // Folded leaves, warm litter and cooler undersides.
         foliage.set(random()<.5?'#73634e':'#675940').multiplyScalar(.68+random()*.55);
-        highlight.copy(foliage).multiplyScalar(1.3);
+        highlight.copy(foliage).multiplyScalar(1.55);
         const root=point(0,0,0),tip=point(size,0,.018),rib=point(size*.5,0,.034);
         for(const side of [-1,1]){
           const edge=point(size*.4,side*size*.26,.012);
           triangle(root,edge,rib,foliage,highlight);triangle(rib,edge,tip,foliage);
         }
       }else if(type<.70){ // Sedge fans with a shared root and bent tips.
-        foliage.set('#52684d');highlight.set('#879074');
+        foliage.set('#52684d');highlight.set('#a2a989');
         for(let blade=0;blade<5;blade++){
           const w=(blade-2)*size*.27,tip=point(size*(.25+random()*.6),w,size*(.35+random()));
           triangle(point(0,-.011,0),point(0,.011,0),tip,foliage,highlight);
@@ -125,7 +125,7 @@ export function groundCover(site,ground,random,material,index,countPatches){
         triangle(point(0,-.018,.012),point(0,.018,.012),end,foliage,highlight);
         triangle(point(size,-.013,.019),point(size,.014,.019),point(size*1.65,size*.44,.036),foliage);
       }else{ // Low moss cushions, each with a slightly uneven silhouette.
-        foliage.set('#526249').multiplyScalar(.7+random()*.42);highlight.copy(foliage).multiplyScalar(1.35);
+        foliage.set('#526249').multiplyScalar(.7+random()*.42);highlight.copy(foliage).multiplyScalar(1.55);
         const top=point(.01,0,size*.35);
         for(let k=0;k<6;k++){
           const a=k*tau/6,b=(k+1)*tau/6;
@@ -154,7 +154,7 @@ export function groundCover(site,ground,random,material,index,countPatches){
         foliage.set('#665547');triangle(pos(0,-.013,0),pos(0,.013,0),pos(1,0,0),foliage);
         for(let l=0;l<6;l++){
           const u=.29+l*.105,side=l%2?1:-1,breadth=(.10+.07*r())*(1.15-u*.58);
-          foliage.set(l%3?'#566148':'#424e3f');highlight.copy(foliage).multiplyScalar(1.32);
+          foliage.set(l%3?'#667455':'#4c6048');highlight.copy(foliage).multiplyScalar(1.55);
           const base=pos(u,0,0),tip=pos(u+.11,side*breadth,.035),rib=pos(u+.08,side*breadth*.48,.052);
           triangle(base,pos(u-.02,side*breadth*.55,.018),rib,foliage,highlight);
           triangle(rib,pos(u-.02,side*breadth*.55,.018),tip,foliage,highlight);

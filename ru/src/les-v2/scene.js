@@ -16,8 +16,8 @@ import { GLTFLoader } from '../../vendor/three/examples/jsm/loaders/GLTFLoader.j
 import { buildLightGroups, chooseLod } from './scene-data.js';
 import { createAsset, MATERIAL_ROLES, R1_FAMILY_IDS, disposeAssetCache } from './assets.js?v=forest-bough2';
 import {REFERENCE_NATURE_IDS} from './reference-nature-assets.js?v=forest-bough2';
-import {addWoodlandDetail} from './woodland-material.js?v=stable1';
-import {makeSurfaceTexture, surfaceTextureStyle} from './reference-materials.js?v=forest-soil2';
+import {addWoodlandDetail} from './woodland-material.js';
+import {makeSurfaceTexture, surfaceTextureStyle} from './reference-materials.js';
 import {snowSurfaceMaterial} from './snow-surfaces.js';
 import { legacyPathRectangles } from './export.js';
 import { terrainHeight } from './world.js';
@@ -57,7 +57,7 @@ const focusFXAA={
   }
   void main() {`).replace('ApplyFXAA( tDiffuse, resolution.xy, sourceUV(vUv) )','focusSample(vUv)')
 };
-export function createScene(canvas,{onPick=()=>{},onPickNature=()=>{},onGround=()=>{},onAssetStatus=()=>{},configureFibres,createBackdrop,sampleGround,beforeSceneRender,onDispose,centerMobileLens=false,immersiveLens=false,focusLens=false,softCrowns=false,compactRender=false,initialPixelRatio=Math.min(devicePixelRatio,1.5),ambientScale=1,spillScale=1,spillReach=1}={}) {
+export function createScene(canvas,{onPick=()=>{},onPickNature=()=>{},onGround=()=>{},onAssetStatus=()=>{},configureFibres,createBackdrop,sampleGround,beforeSceneRender,onDispose,centerMobileLens=false,immersiveLens=false,focusLens=false,softCrowns=false,compactRender=false,initialPixelRatio=Math.min(devicePixelRatio,1.5),ambientScale=1,nightNatureReturn=1,spillScale=1,spillReach=1}={}) {
  const renderer=new THREE.WebGLRenderer({canvas,antialias:!compactRender,preserveDrawingBuffer:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(initialPixelRatio);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
@@ -196,7 +196,7 @@ export function createScene(canvas,{onPick=()=>{},onPickNature=()=>{},onGround=(
   }
   if(softCrowns){
    const kind=crown?'crown':role.startsWith('stone')?'stone':role.startsWith('bark')||role==='fallenBark'?'bark':null;
-   if(kind)addWoodlandDetail(mat,kind,surfaceMap('woodland'));
+   if(kind)addWoodlandDetail(mat,kind,surfaceMap('woodland'),nightNatureReturn);
   }
   assetMaterials.set(key,mat);
   return mat;

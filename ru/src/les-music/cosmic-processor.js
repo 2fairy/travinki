@@ -1,4 +1,4 @@
-import {cosmicScore,readAmbient} from './cosmic-score.js?v=waltz3';
+import {cosmicScore,readAmbient} from './cosmic-score.js';
 
 const size=2048, mask=size-1;
 const noiseBusGain=0.16; // Keep broadband texture behind the pitched voices, including in saved mixes.

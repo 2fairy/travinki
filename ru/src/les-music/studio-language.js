@@ -370,7 +370,7 @@ const english={
   "Рассыпание": "Scatter",
   "Спектр": "Spectrum",
   "Волна по поляне": "Clearing swell",
-  "Широкая волна проходит через поляну. За светлым гребнем медленно гаснет свет.": "A broad wave crosses the clearing. Light fades slowly behind its crest.",
+  "Свет перебегает от пучка к пучку. Соседние волокна вспыхивают по очереди и мягко гаснут.": "Light travels from tuft to tuft. Neighbouring fibres flare in turn and fade softly.",
   "Прилив": "Tide",
   "Круги": "Ripples",
   "Бегущая лента": "Running light",
