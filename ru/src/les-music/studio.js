@@ -1733,7 +1733,7 @@ async function openScene(){
     }
     world.speakers=placeForestSpeakers(world);
     performance.mark('music:scene-start');
-    view=createScene($('forest'),{beforeSceneRender:()=>snowCover?.updateLight(),onDispose:()=>snowCover?.dispose(),compactRender:phoneRender,initialPixelRatio:renderQuality.initialRatio,immersiveLens:true,focusLens:true,softCrowns:true,ambientScale,nightNatureReturn:2.75,sampleGround:ground,createBackdrop:(scene,sampleGround,skylight)=>{return woodland=woodlandBackdrop(scene,sampleGround,world.sites,world.index,()=>player.playing || mic.active?levels.energy:0,skylight,()=>state.nightTone/100,world.descriptors,()=>player.playing || mic.active?lastFeatures?.vision?.roles:null,phoneRender);},spillScale:.05,spillReach:.4,
+    view=createScene($('forest'),{beforeSceneRender:()=>snowCover?.updateLight(),onDispose:()=>snowCover?.dispose(),compactRender:phoneRender,initialPixelRatio:renderQuality.initialRatio,immersiveLens:true,focusLens:true,softCrowns:true,ambientScale,nightNatureReturn:1,sampleGround:ground,createBackdrop:(scene,sampleGround,skylight)=>{return woodland=woodlandBackdrop(scene,sampleGround,world.sites,world.index,()=>player.playing || mic.active?levels.energy:0,skylight,()=>state.nightTone/100,world.descriptors,()=>player.playing || mic.active?lastFeatures?.vision?.roles:null,phoneRender);},spillScale:.05,spillReach:.4,
       configureFibres:params=>configureMusicFibres(params,{live:true,emissionGain:fibreEmissionGain,bounce:woodland.bounce,bind:writer=>profileWriters.push(writer)})});
     performance.mark('music:scene-end');
     applyGraphicsQuality();

@@ -51,7 +51,7 @@ export function addWoodlandDetail(material, kind, texture, skyReturn = 1) {
     // A weak cool sky return on exposed faces. Ground vertex colours include
     // the existing contact shade beneath trunks and stones.
     const tint = kind === 'soil' ? 'vec3(.009, .011, .012) * vColor.rgb'
-      : kind === 'bark' ? 'vec3(.021, .026, .029)' : 'vec3(.024, .029, .032)';
+      : kind === 'bark' ? 'vec3(.010, .013, .015)' : 'vec3(.015, .018, .020)';
     shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
       float skyFacing = dot(normal, normalize(mat3(viewMatrix)*vec3(-.44,.78,.45)));
       ${kind === 'soil' ? `outgoingLight += ${tint} * ${fill} * (.08 + .92*max(0.,skyFacing)) * grain * grain;` : `float nightNeed = 1. - smoothstep(.025,.19,dot(outgoingLight,vec3(.2126,.7152,.0722)));\n      outgoingLight += ${tint} * ${fill} * nightNeed * (.28 + .72*max(0.,skyFacing)) * (.16 + 1.85*smoothstep(.22,.78,grain));`}
