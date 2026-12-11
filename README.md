@@ -1,27 +1,27 @@
-# Travinki
+# Travinki · Травинки
 
-Travinki is a fibre-optic light installation for outdoor spaces. Each fibre rises from the ground like a blade of grass. As light moves from one blade to the next, a path or a patch of open ground comes into view.
+Travinki is an interactive audiovisual forest inspired by fibre-optic light ribbons. In this browser demo, each fibre looks like a blade of grass. Music sends patches of light across ten virtual clearings. The scene lets light artists and creative coders explore how a pattern might feel outdoors, from a single glowing tip to a wave moving between the trees.
 
-This interactive demo shows one way to plant a clearing with these fibres. Follow a pulse through the grass, switch on snow to see how the same lights read in winter, or change the music and watch a different pattern emerge.
+**[Play the demo in English](https://2fairy.github.io/travinki/ru/?lang=en) · [Открыть демо на русском](https://2fairy.github.io/travinki/ru/?lang=ru)**
 
-**[Русский](https://2fairy.github.io/travinki/ru/?lang=ru) · [English](https://2fairy.github.io/travinki/ru/?lang=en)**
+![A night clearing lit by fibre-optic grass in the Travinki browser demo](docs/clearing.jpg)
 
-[Короткая ссылка на ту же демку](https://travinki-demo.pages.dev/)
+## Explore the forest
+
+Press **Play** to start the generative ambient soundtrack. Follow one pulse from the foreground to the trees. Try another light pattern with the same music, switch clearings, or turn on snow to see how a brighter ground changes the shape of the light.
+
+## TouchDesigner preview
+
+For artists working with TouchDesigner, the repository includes a local preview toolkit. The [TouchDesigner ZIP](https://github.com/2fairy/travinki/raw/refs/heads/main/touchdesigner.zip) contains two Python scripts. In a new TouchDesigner project, follow the Textport example at the top of `build_project.py` and use the folder containing both extracted scripts. The builder creates a Web Server DAT and its callbacks at `ws://127.0.0.1:9980`. This setup is for previewing data locally. Physical LED output requires a separate hardware setup.
 
 ## Run locally
 
-From the repository root, run `python3 -m http.server 8767` and open [the demo](http://localhost:8767/music.html). Press Play to start the music.
+From the repository root, run `python3 -m http.server 8767 --bind 127.0.0.1`, then open [the local forest](http://127.0.0.1:8767/music.html) and press **Play**.
 
-## Publishing
+## О проекте
 
-Push updates to `main` to publish the demo on GitHub Pages. The former Cloudflare address redirects visitors to the live demo.
+«Травинки» — интерактивный лес в браузере. В его основе — настоящие оптоволоконные ленты, похожие на траву. В цифровой сцене можно попробовать, как свет пройдёт через поляну под музыку и как изменится рисунок, если включить снег или выбрать другой ракурс. Для экспериментов с TouchDesigner выше есть архив со скриптами локального предпросмотра.
 
-## Стабильная демка v1.0.0
+![The same lighting material against snow in the winter scene](docs/winter.jpg)
 
-Десять полян, генеративный стереоэмбиент, снег и независимая смена камеры, музыки и светового рисунка. В этой версии восстановлена тёмная ночная подсветка грунта и крон. Каталог проверенных траекторий пересчитан для текущего леса. Интерфейс отслеживает изменения текста для перевода только при включённом английском языке.
-
-![Ночная поляна в работающей демке](docs/clearing.jpg)
-
-![Зимняя версия инсталляции](docs/winter.jpg)
-
-[Какие данные использует демка и что видит хостинг](docs/privacy.md) · [Релиз и известные ограничения](https://github.com/2fairy/travinki/releases/tag/v1.0.0)
+[Release notes and known limitations (v1.0.0)](https://github.com/2fairy/travinki/releases/tag/v1.0.0) · [Privacy](docs/privacy.md)
